@@ -273,8 +273,12 @@ def lookup_spline_fit(
             "role": "non_centering_clearance",
             "hub_zone": fit_cfg["d_hub_zone"],
             "hub_iso286": hub_zone_d,
-            "shaft_max_mm": row["d1_min_mm"],
-            "shaft_note": f"Non-centering shaft root diameter d <= d1 = {row['d1_min_mm']} mm (Table 4.6 & 4.14).",
+            "shaft_root_min_mm": row["d1_min_mm"],
+            "shaft_note": (
+                f"Non-centering shaft root diameter must satisfy d1_min <= d_root < d "
+                f"(>= {row['d1_min_mm']} mm per Ninh Duc Ton Bang 4.6 & 4.14 'Khong nho hon', "
+                f"with radial clearance below hub bore d = {d_val:g} mm)."
+            ),
         }
         d_callout = f"{d_val:g} {fit_cfg['d_hub_zone']}"
 
@@ -336,11 +340,14 @@ def lookup_spline_fit(
 # ---------------------------------------------------------------------------
 # 3. Cylindrical Gear Accuracy Solver (TCVN 1067:1984 / ISO 1328-1)
 # ---------------------------------------------------------------------------
+_GEAR_STD_SUFFIX = (
+    r"(?:\s+(?i:TCVN\s*1067(?:[-:]\d{2,4})?|GOST\s*1643(?:[-:]\d{2,4})?|ISO\s*1328(?:[-:]\d+)?))"
+)
 _GEAR_SPEC_3_RE = re.compile(
-    r"^\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\s*[-–]\s*([A-Za-z])([a-z])?(?:\s+.*)?$"
+    rf"^(\d{{1,2}})\s*[-–]\s*(\d{{1,2}})\s*[-–]\s*(\d{{1,2}})\s*[-–]\s*([A-Za-z])([a-z])?{_GEAR_STD_SUFFIX}?$"
 )
 _GEAR_SPEC_1_RE = re.compile(
-    r"^\s*(\d{1,2})\s*(?:[-–]\s*([A-Za-z])([a-z])?)?(?:\s+.*)?$"
+    rf"^(\d{{1,2}})(?:\s*[-–]\s*([A-Za-z])([a-z])?)?{_GEAR_STD_SUFFIX}?$"
 )
 
 _GEAR_TYPE_MAP: dict[str, str] = {
@@ -359,8 +366,8 @@ _GEAR_TYPE_MAP: dict[str, str] = {
 
 def _parse_gear_spec(spec: str, gear_data: dict[str, Any]) -> dict[str, Any]:
     s = spec.strip()
-    m3 = _GEAR_SPEC_3_RE.match(s)
-    m1 = _GEAR_SPEC_1_RE.match(s) if not m3 else None
+    m3 = _GEAR_SPEC_3_RE.fullmatch(s)
+    m1 = _GEAR_SPEC_1_RE.fullmatch(s) if not m3 else None
 
     if m3:
         g_kin = int(m3.group(1))

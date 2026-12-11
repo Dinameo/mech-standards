@@ -132,7 +132,7 @@
             "D_fit": "H7/f7",
             "b_fit": "F8/f7",
             "alternatives": {"D": ["H7/g6"], "b": ["F8/f8", "D9/f7"]},
-            "note": "Sliding spline centered on major diameter D; shaft minor d <= d1_min (Trinh Chat T2 p.126; Ninh Duc Ton Bang 4.9-4.10, p.141-142)."
+            "note": "Sliding spline centered on major diameter D; non-centering shaft root diameter must satisfy d1_min <= d_root < d (minimum >= d1_min per Ninh Duc Ton Bang 4.6 & 4.14 'Khong nho hon', with radial clearance below hub bore d; Trinh Chat T2 p.126; Ninh Duc Ton Bang 4.9-4.10, p.141-142)."
           },
           "removable": {
             "d_hub_zone": "H11",

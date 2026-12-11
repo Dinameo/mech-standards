@@ -5,7 +5,7 @@
 [![Python 3.13+](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![MCP 2.x](https://img.shields.io/badge/MCP-2.x-111827)](https://modelcontextprotocol.io/)
 [![Standards: TCVN · ISO GPS · ASME Y14.5-2018](https://img.shields.io/badge/Standards-TCVN%20%C2%B7%20ISO%20GPS%20%C2%B7%20ASME%20Y14.5--2018-0B5394)](#supported-standards--high-risk-code-traps)
-[![Tests: 329/329 Passing](https://img.shields.io/badge/Tests-329%2F329%20Passing-16A34A)](#verification--golden-benchmark)
+[![Tests: 338/338 Passing](https://img.shields.io/badge/Tests-338%2F338%20Passing-16A34A)](#verification--golden-benchmark)
 [![Lint: Ruff Clean](https://img.shields.io/badge/Lint-Ruff%20Clean-16A34A)](#verification--golden-benchmark)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4B5563)](pyproject.toml)
 
@@ -157,7 +157,7 @@ uv pip install -e ".[dev]"
 uv pip install -e ".[dev,cad]"
 ```
 
-The `[cad]` extra (`cadquery-ocp>=7.8`, `ezdxf>=1.4.0`, `matplotlib>=3.9.0`) is lazily imported — all 20 core & P0/P1 mechanical design tools, CLI commands, and 316 non-CAD tests remain 100% functional without CAD packages installed.
+The `[cad]` extra (`cadquery-ocp>=7.8`, `ezdxf>=1.4.0`, `matplotlib>=3.9.0`) is lazily imported — all 20 core & P0/P1 mechanical design tools, CLI commands, and 325 non-CAD tests remain 100% functional without CAD packages installed.
 
 Run tests and linter:
 
@@ -417,10 +417,10 @@ Copy or symlink `skill/mechanical-drawing-standards/` into your agent's skills d
 
 ## Verification & Golden Benchmark
 
-Every release is verified against a **329-test deterministic benchmark and integration suite** and `ruff` static analysis:
+Every release is verified against a **338-test deterministic benchmark and integration suite** and `ruff` static analysis:
 
 ```bash
-pytest -v          # 329 passed
+pytest -v          # 338 passed
 ruff check .       # All checks passed!
 ```
 
@@ -435,8 +435,8 @@ ruff check .       # All checks passed!
 | **CLI Smoke & Live MCP Stdio Integration** | 3 | Subprocess CLI verification, live JSON-RPC stdio MCP handshake (`22 tools`, `2 resources`, `1 prompt`), informative `ToolError` propagation |
 | **3D STEP-to-2D CAD Pipeline (`[cad]`)** | 13 | OpenCASCADE STEP fixtures (L-bracket, 1:10 taper stepped shaft, flanged plate, stepped mounting block, coaxial counterbore), HLR projections, TCVN/ISO & ASME A3/A4 entity-level zero-collision audits (up to 4 stacked GD&T frames), 0-error DXF audit, SVG/PDF verification, invalid GD&T rejection, CLI & live MCP stdio CAD E2E |
 | **Stage 1 (P0) Mechanical Design Solvers** | 90 | Dimension chains (forward worst-case + RSS, inverse equal-IT & equal-tolerance), ISO metric coarse & fine threads (`ISO 965-1`, tap drills, `ISO 273`, `DIN 912`), `DIN 6885-A` parallel keys + live `ISO 286`, `ISO 492` bearing fits, standard tapers, materials, HCMUTE checklist, expanded bilingual FTS5 clauses, CLI & live MCP stdio E2E |
-| **Stage 2 (P1) Vietnamese Handbook Solvers** | 77 | Gearbox/machine joint fits (`H7/k6`, `H7/m6`, `H7/e8`, `H7/s6` + live `ISO 286`), `TCVN 2324` / `ISO 14` straight-sided splines (Light/Medium/Heavy), `TCVN 1067:1984` / `ISO 1328-1` cylindrical gear accuracy & tolerances (`F_p`, `F_r`, `f_pt`, `f_f`, `F_beta`, `j_nmin`, `±f_a`), Trịnh Chất T2 Table 18-1..18-7 cast housing sizing, 42-rule checklist, 57 bilingual FTS5 clauses, CLI & live 22-tool MCP stdio E2E |
-| **Total** | **329** | **329/329 Passing · 0 Ruff Issues** |
+| **Stage 2 (P1) Vietnamese Handbook Solvers** | 86 | Gearbox/machine joint fits (`H7/k6`, `H7/m6`, `H7/e8`, `H7/s6` + live `ISO 286`), `TCVN 2324` / `ISO 14` straight-sided splines (Light/Medium/Heavy), `TCVN 1067:1984` / `ISO 1328-1` cylindrical gear accuracy & tolerances (`F_p`, `F_r`, `f_pt`, `f_f`, `F_beta`, `j_nmin`, `±f_a`), Trịnh Chất T2 Table 18-1..18-7 cast housing sizing, 42-rule checklist, 57 bilingual FTS5 clauses, CLI & live 22-tool MCP stdio E2E |
+| **Total** | **338** | **338/338 Passing · 0 Ruff Issues** |
 
 ---
 

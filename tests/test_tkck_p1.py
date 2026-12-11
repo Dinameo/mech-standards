@@ -175,6 +175,29 @@ def test_spline_fit_geometry_and_iso286_golden(
         assert tols["minor_d"]["role"] == "non_centering_clearance"
         assert tols["minor_d"]["hub_zone"] == "H11"
         assert tols["minor_d"]["hub_iso286"]["lower_um"] == 0
+        assert "shaft_max_mm" not in tols["minor_d"]
+        assert tols["minor_d"]["shaft_root_min_mm"] == pytest.approx(geom["shaft_root_d1_min_mm"])
+        assert "d1_min <= d_root < d" in tols["minor_d"]["shaft_note"]
+        assert "Khong nho hon" in tols["minor_d"]["shaft_note"]
+
+
+def test_spline_non_centering_d1_lower_bound_regression() -> None:
+    """QA M1 regression: non-centering shaft root d1 is a lower bound (Khong nho hon), not an upper bound."""
+    res_D = lookup_spline_fit(36, series="medium", centering="major_D", fit_type="sliding")
+    minor_D = res_D["tolerances"]["minor_d"]
+    assert minor_D["shaft_root_min_mm"] == pytest.approx(33.5)
+    assert "shaft_max_mm" not in minor_D
+    assert "d1_min <= d_root < d" in minor_D["shaft_note"]
+    assert ">= 33.5 mm" in minor_D["shaft_note"]
+    assert "d <= d1" not in minor_D["shaft_note"]
+    assert "d1_min <= d_root < d" in res_D["note"]
+
+    res_b = lookup_spline_fit(52, series="light", centering="flank_b", fit_type="fixed")
+    minor_b = res_b["tolerances"]["minor_d"]
+    assert minor_b["shaft_root_min_mm"] == pytest.approx(49.7)
+    assert "shaft_max_mm" not in minor_b
+    assert "d1_min <= d_root < d" in minor_b["shaft_note"]
+    assert ">= 49.7 mm" in minor_b["shaft_note"]
 
 
 def test_spline_fit_exact_iso286_values_and_validation() -> None:
@@ -308,6 +331,25 @@ def test_gear_accuracy_validation_and_warnings() -> None:
         lookup_gear_accuracy(accuracy_spec="7-7-7-Q")
     with pytest.raises(ValueError, match="Invalid gear_type"):
         lookup_gear_accuracy(peripheral_velocity_ms=5.0, gear_type="worm")
+
+
+@pytest.mark.parametrize(
+    "bad_spec",
+    [
+        "7-7-7-B-EXTRA",
+        "7-7-7-Bxyz",
+        "7-7-7-B GARBAGE",
+        "7-7-7-BA",
+        "8-7-7-Q",
+        "7-7-7-Bq",
+        "7 foo",
+        "7-B-extra",
+    ],
+)
+def test_gear_accuracy_rejects_malformed_specs_regression(bad_spec: str) -> None:
+    """QA m1 regression: strict fullmatch gear accuracy regex must reject trailing junk & invalid codes."""
+    with pytest.raises(ValueError):
+        lookup_gear_accuracy(accuracy_spec=bad_spec)
 
 
 # ===========================================================================
