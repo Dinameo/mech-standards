@@ -13,6 +13,15 @@ from typing import Any
 from mech_standards.db import query_standard_by_code, search_clauses
 from mech_standards.iso286 import lookup_fit as _iso286_lookup_fit
 from mech_standards.iso286 import lookup_tolerance_zone as _iso286_lookup_zone
+from mech_standards.p0_solvers import (
+    get_drawing_review_checklist,
+    lookup_bearing_fit,
+    lookup_key_keyway,
+    lookup_material,
+    lookup_metric_thread,
+    lookup_standard_taper,
+    solve_dimension_chain,
+)
 
 
 @lru_cache(maxsize=4)
@@ -655,3 +664,23 @@ def search_standards_clauses(
 ) -> dict[str, Any]:
     """Search verified standard clauses using SQLite FTS5 BM25 + exact standard-code boosting."""
     return search_clauses(query=query, system=system, domain=domain, limit=limit, db_path=db_path)
+
+
+__all__ = [
+    "calc_bonus_tolerance",
+    "calc_taper",
+    "get_drawing_review_checklist",
+    "lookup_bearing_fit",
+    "lookup_fit",
+    "lookup_general_tolerance",
+    "lookup_key_keyway",
+    "lookup_material",
+    "lookup_metric_thread",
+    "lookup_standard_taper",
+    "lookup_surface_texture",
+    "lookup_tolerance_zone",
+    "resolve_standard",
+    "search_standards_clauses",
+    "solve_dimension_chain",
+    "verify_gdt_frame",
+]

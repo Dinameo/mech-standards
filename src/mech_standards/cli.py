@@ -12,12 +12,19 @@ from mech_standards.db import build_database
 from mech_standards.engine import (
     calc_bonus_tolerance,
     calc_taper,
+    get_drawing_review_checklist,
+    lookup_bearing_fit,
     lookup_fit,
     lookup_general_tolerance,
+    lookup_key_keyway,
+    lookup_material,
+    lookup_metric_thread,
+    lookup_standard_taper,
     lookup_surface_texture,
     lookup_tolerance_zone,
     resolve_standard,
     search_standards_clauses,
+    solve_dimension_chain,
     verify_gdt_frame,
 )
 
@@ -120,6 +127,37 @@ def build_parser() -> argparse.ArgumentParser:
     p_db = sub.add_parser("build-db", help="Build or rebuild the cached SQLite FTS5 knowledge base.")
     p_db.add_argument("--rebuild", action="store_true", help="Force rebuild of cached database.")
 
+    p_chain = sub.add_parser("chain", help="Solve linear dimension chain (forward worst-case/RSS or inverse allocation).")
+    p_chain.add_argument("--links", required=True, help="JSON list of chain link dicts.")
+    p_chain.add_argument("--mode", default="forward", choices=("forward", "inverse", "allocation"))
+    p_chain.add_argument("--target-tol", dest="target_closing_tol_mm", type=float, default=None, help="Target closing tolerance in mm (inverse mode).")
+    p_chain.add_argument("--method", dest="allocation_method", default="equal_it", choices=("equal_it", "equal_tolerance"))
+    p_chain.add_argument("--k", dest="confidence_k", type=float, default=1.0, help="RSS confidence factor k (default 1.0).")
+
+    p_thread = sub.add_parser("thread", help="Look up ISO metric thread profile, ISO 965-1 limits, tap drill, ISO 273 clearance, DIN 912 counterbore.")
+    p_thread.add_argument("designation", help="Thread designation (e.g., 'M10', 'M12x1.25', 'M20').")
+    p_thread.add_argument("--class", dest="tolerance_class", default="6H/6g", help="ISO 965-1 tolerance class (default: 6H/6g).")
+
+    p_keyway = sub.add_parser("keyway", help="Look up DIN 6885-A / TCVN 2261 parallel key & keyway with live ISO 286 width limits.")
+    p_keyway.add_argument("shaft_diameter_mm", type=float, help="Shaft diameter in mm (6 < d <= 500).")
+    p_keyway.add_argument("--fit", dest="fit_type", default="normal", choices=("free", "normal", "tight"))
+
+    p_bearing = sub.add_parser("bearing-fit", help="Select rolling bearing shaft & housing ISO 286 fits (ISO 492 / TCVN 1484).")
+    p_bearing.add_argument("bore_mm", type=float, help="Bearing bore diameter d in mm.")
+    p_bearing.add_argument("--od", dest="outer_diameter_mm", type=float, default=None, help="Optional bearing outer diameter D in mm.")
+    p_bearing.add_argument("--load-type", default="rotating_inner", choices=("rotating_inner", "rotating_outer", "indeterminate"))
+    p_bearing.add_argument("--load-intensity", default="normal", choices=("light", "normal", "heavy"))
+    p_bearing.add_argument("--bearing-type", default="ball", choices=("ball", "roller"))
+
+    p_staper = sub.add_parser("std-taper", help="Look up standard machine tool taper (MT0-MT7, ISO30-ISO50, BS1-BS12, ME4-ME200).")
+    p_staper.add_argument("designation", help="Standard taper designation (e.g., 'MT2', 'ISO40', 'BS10', 'ME80').")
+
+    p_mat = sub.add_parser("material", help="Look up standard mechanical engineering material properties.")
+    p_mat.add_argument("query", help="Material code or alias (e.g., 'C45', 'SUS304', 'Al6061-T6', 'GX20-40').")
+
+    p_chk = sub.add_parser("checklist", help="Return HCMUTE + TCVN/ISO structured drawing review checklist.")
+    p_chk.add_argument("--type", dest="drawing_type", default="all", help="all, general, manufacturing, assembly, or schematic.")
+
     return parser
 
 
@@ -185,13 +223,49 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "build-db":
             path = build_database(rebuild=args.rebuild)
             res = {"status": "ok", "db_path": str(path), "rebuilt": args.rebuild}
+        elif args.command == "chain":
+            try:
+                parsed_links = json.loads(args.links)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Invalid JSON in --links: {exc}") from exc
+            res = solve_dimension_chain(
+                links=parsed_links,
+                mode=args.mode,
+                target_closing_tol_mm=args.target_closing_tol_mm,
+                allocation_method=args.allocation_method,
+                confidence_k=args.confidence_k,
+            )
+        elif args.command == "thread":
+            res = lookup_metric_thread(
+                designation=args.designation,
+                tolerance_class=args.tolerance_class,
+            )
+        elif args.command == "keyway":
+            res = lookup_key_keyway(
+                shaft_diameter_mm=args.shaft_diameter_mm,
+                fit_type=args.fit_type,
+            )
+        elif args.command == "bearing-fit":
+            res = lookup_bearing_fit(
+                bore_mm=args.bore_mm,
+                outer_diameter_mm=args.outer_diameter_mm,
+                load_type=args.load_type,
+                load_intensity=args.load_intensity,
+                bearing_type=args.bearing_type,
+            )
+        elif args.command == "std-taper":
+            res = lookup_standard_taper(args.designation)
+        elif args.command == "material":
+            res = lookup_material(args.query)
+        elif args.command == "checklist":
+            res = get_drawing_review_checklist(args.drawing_type)
         else:
             parser.error(f"Unknown command: {args.command}")
             return 2
 
         _print_result(res, args.format)
         return 0
-    except ValueError as exc:
+    except (ValueError, TypeError) as exc:
         err = {"error": str(exc), "command": args.command}
         print(json.dumps(err, ensure_ascii=False, indent=2), file=sys.stderr)
         return 1

@@ -110,12 +110,19 @@ def test_mcp_stdio_live_end_to_end() -> None:
     assert out["tool_names"] == [
         "calc_bonus_tolerance",
         "calc_taper",
+        "get_drawing_review_checklist",
+        "lookup_bearing_fit",
         "lookup_fit",
         "lookup_general_tolerance",
+        "lookup_key_keyway",
+        "lookup_material",
+        "lookup_metric_thread",
+        "lookup_standard_taper",
         "lookup_surface_texture",
         "lookup_tolerance_zone",
         "resolve_standard",
         "search_standards_clauses",
+        "solve_dimension_chain",
         "verify_gdt_frame",
     ]
     assert "mech-standards://registry/summary" in out["resource_uris"]

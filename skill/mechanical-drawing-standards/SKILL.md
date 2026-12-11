@@ -36,6 +36,13 @@ LLMs must **NEVER** recall tolerance table values, fit limits, general tolerance
 | Validate a GD&T feature control frame (`ISO` vs `ASME`) | `verify_gdt_frame` | `mech-standards gdt <char> <tol> --system <ISO\|ASME> ...` |
 | Surface texture (`Ra`, `N`-grade, `lr/ln`, legacy class) | `lookup_surface_texture` | `mech-standards surface --ra ...` |
 | Search & cite verified standard clauses (EN/VI, FTS5) | `search_standards_clauses` | `mech-standards search "<query>" --system <sys>` |
+| Solve 1D dimension chain (worst-case, RSS, equal-IT allocation) | `solve_dimension_chain` | `mech-standards chain --links '<json>' --mode <forward\|inverse>` |
+| ISO metric threads (`M1.6`–`M64`, fine, ISO 965-1, tap drill, ISO 273, DIN 912) | `lookup_metric_thread` | `mech-standards thread <M10\|M12x1.25> --class 6H/6g` |
+| Parallel keys & keyways (`DIN 6885-A` / `TCVN 2261` + live ISO 286) | `lookup_key_keyway` | `mech-standards keyway <d_mm> --fit <free\|normal\|tight>` |
+| Rolling bearing shaft & housing fits (`ISO 492` / `TCVN 1484` + ISO 286) | `lookup_bearing_fit` | `mech-standards bearing-fit <d_mm> --od <D_mm> --load-type ...` |
+| Standard machine tapers (`MT0`–`MT7`, `ISO30`–`ISO50`, `BS1`–`BS12`, `ME4`–`ME200`) | `lookup_standard_taper` | `mech-standards std-taper <MT2\|ISO40\|BS10\|ME80>` |
+| Standard engineering materials (`C45`, `CT3`, `SUS304`, `GX20-40`, `Al6061-T6`...) | `lookup_material` | `mech-standards material "<query>"` |
+| Structured HCMUTE + TCVN/ISO drawing review checklist | `get_drawing_review_checklist` | `mech-standards checklist --type <all\|general\|manufacturing\|assembly\|schematic>` |
 
 ### 3. Mandatory Citation & Warning Format
 Whenever citing a Vietnamese or international standard, ALWAYS report all 5 fields from `resolve_standard`:

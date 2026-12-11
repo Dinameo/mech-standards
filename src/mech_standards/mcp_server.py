@@ -1,4 +1,4 @@
-"""MCP stdio server (`mech-standards-mcp`) exposing all 9 deterministic mechanical standards tools."""
+"""MCP stdio server (`mech-standards-mcp`) exposing all 16 deterministic mechanical standards tools."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def _invoke_tool(fn: Any, *args: Any, **kwargs: Any) -> Any:
     """Invoke a deterministic engine function, surfacing ValueError as MCP ToolError with full diagnostics."""
     try:
         return fn(*args, **kwargs)
-    except ValueError as exc:
+    except (ValueError, TypeError) as exc:
         raise _ToolError(str(exc)) from exc
 
 from mech_standards import __version__
@@ -29,10 +29,28 @@ from mech_standards.engine import (
     calc_taper as _calc_taper,
 )
 from mech_standards.engine import (
+    get_drawing_review_checklist as _get_drawing_review_checklist,
+)
+from mech_standards.engine import (
+    lookup_bearing_fit as _lookup_bearing_fit,
+)
+from mech_standards.engine import (
     lookup_fit as _lookup_fit,
 )
 from mech_standards.engine import (
     lookup_general_tolerance as _lookup_general_tolerance,
+)
+from mech_standards.engine import (
+    lookup_key_keyway as _lookup_key_keyway,
+)
+from mech_standards.engine import (
+    lookup_material as _lookup_material,
+)
+from mech_standards.engine import (
+    lookup_metric_thread as _lookup_metric_thread,
+)
+from mech_standards.engine import (
+    lookup_standard_taper as _lookup_standard_taper,
 )
 from mech_standards.engine import (
     lookup_surface_texture as _lookup_surface_texture,
@@ -47,6 +65,9 @@ from mech_standards.engine import (
     search_standards_clauses as _search_standards_clauses,
 )
 from mech_standards.engine import (
+    solve_dimension_chain as _solve_dimension_chain,
+)
+from mech_standards.engine import (
     verify_gdt_frame as _verify_gdt_frame,
 )
 
@@ -59,7 +80,7 @@ SERVER_INSTRUCTIONS = (
 
 
 def create_server() -> Any:
-    """Create and configure the mech-standards MCP server with all 9 tools, resources, and prompts."""
+    """Create and configure the mech-standards MCP server with all 16 tools, resources, and prompts."""
     server = _BaseMCPServer(
         name="mech-standards",
         version=__version__,
@@ -203,6 +224,81 @@ def create_server() -> Any:
             domain=domain,
             limit=limit,
         )
+
+    @server.tool()
+    def solve_dimension_chain(
+        links: list[dict[str, Any]],
+        mode: str = "forward",
+        target_closing_tol_mm: float | None = None,
+        allocation_method: str = "equal_it",
+        confidence_k: float = 1.0,
+    ) -> dict[str, Any]:
+        """Solve a 1D linear dimension chain: forward mode computes exact worst-case (ES_sigma, EI_sigma, T_sigma) and probabilistic RSS; inverse mode allocates tolerances by equal_it (with compensating link) or equal_tolerance."""
+        return _invoke_tool(
+            _solve_dimension_chain,
+            links=links,
+            mode=mode,
+            target_closing_tol_mm=target_closing_tol_mm,
+            allocation_method=allocation_method,
+            confidence_k=confidence_k,
+        )
+
+    @server.tool()
+    def lookup_metric_thread(
+        designation: str,
+        tolerance_class: str = "6H/6g",
+    ) -> dict[str, Any]:
+        """Look up ISO metric screw thread basic profile (d2, d1, H1), ISO 965-1 / TCVN 1917 nut & bolt limit dimensions (6H/6g, 6H/6h, 7H/6g, 6G/6e, 5H/4h), tap drill size, ISO 273 clearance holes, and DIN 912 / ISO 4762 counterbore dimensions."""
+        return _invoke_tool(
+            _lookup_metric_thread,
+            designation=designation,
+            tolerance_class=tolerance_class,
+        )
+
+    @server.tool()
+    def lookup_key_keyway(
+        shaft_diameter_mm: float,
+        fit_type: str = "normal",
+    ) -> dict[str, Any]:
+        """Look up DIN 6885-A / TCVN 2261 parallel key size (b x h), shaft/hub keyway depths (t1, t2) with tolerances, and live ISO 286 width limits for free (H9/D10), normal (N9/JS9), or tight (P9/P9) keyway fits."""
+        return _invoke_tool(
+            _lookup_key_keyway,
+            shaft_diameter_mm=shaft_diameter_mm,
+            fit_type=fit_type,
+        )
+
+    @server.tool()
+    def lookup_bearing_fit(
+        bore_mm: float,
+        outer_diameter_mm: float | None = None,
+        load_type: str = "rotating_inner",
+        load_intensity: str = "normal",
+        bearing_type: str = "ball",
+    ) -> dict[str, Any]:
+        """Select recommended rolling bearing shaft and housing ISO 286 tolerance zones (ISO 492 / TCVN 1484) with live um/mm limits based on load_type (rotating_inner/rotating_outer/indeterminate), load_intensity (light/normal/heavy), and bearing_type (ball/roller)."""
+        return _invoke_tool(
+            _lookup_bearing_fit,
+            bore_mm=bore_mm,
+            outer_diameter_mm=outer_diameter_mm,
+            load_type=load_type,
+            load_intensity=load_intensity,
+            bearing_type=bearing_type,
+        )
+
+    @server.tool()
+    def lookup_standard_taper(designation: str) -> dict[str, Any]:
+        """Look up standard machine tool tapers: Morse (MT0-MT7), ISO 7:24 Steep (ISO30/40/45/50), Brown & Sharpe (BS1-BS12), and Metric 1:20 (ME4-ME200) with exact taper ratio, included/half angles, and gauge diameters."""
+        return _invoke_tool(_lookup_standard_taper, designation=designation)
+
+    @server.tool()
+    def lookup_material(query: str) -> dict[str, Any]:
+        """Look up density, Young's modulus, Poisson's ratio, yield strength, UTS, typical hardness, and applications for common engineering materials (C45, CT3, 40Cr, SUS304, SUS316, GX15-32, GX20-40, Al6061-T6, Al7075-T6, CuZn37, CuSn10)."""
+        return _invoke_tool(_lookup_material, query=query)
+
+    @server.tool()
+    def get_drawing_review_checklist(drawing_type: str = "all") -> dict[str, Any]:
+        """Return structured HCMUTE + TCVN/ISO mechanical drawing review checklist rules filtered by drawing_type ('all', 'general', 'manufacturing', 'assembly', or 'schematic')."""
+        return _invoke_tool(_get_drawing_review_checklist, drawing_type=drawing_type)
 
     @server.resource(
         "mech-standards://registry/summary",

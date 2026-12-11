@@ -1,0 +1,366 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "description": "Structured mechanical drawing audit & review checklist synthesized from HCMUTE FMD Dept. guidelines (Mai Duc Dai, Rev00) and TCVN/ISO technical drawing standards.",
+    "categories": ["general", "manufacturing", "assembly", "schematic"],
+    "severities": ["critical", "major", "minor"],
+    "sources": [
+      "Mai Duc Dai (2021), Design Calculation & Technical Drawing Guidelines, FMD Dept. HCMUTE, Rev00",
+      "TCVN 7285:2003 (ISO 5457) / TCVN 3821:2008 (ISO 7200) / TCVN 3824:2008 (ISO 7573)",
+      "TCVN 8-24:2002 (ISO 128-24) / TCVN 8-44:2003 (ISO 128-44) / TCVN 7582-2:2006 (ISO 5456-2)",
+      "TCVN 7583-1:2006 (ISO 129-1) / TCVN 2263-1,2:2007 (ISO 2768) / TCVN 5906:2007 (ISO 1101) / TCVN 5707:2007 (ISO 21920)"
+    ]
+  },
+  "rules": [
+    {
+      "id": "GEN-01",
+      "category": "general",
+      "severity": "critical",
+      "rule_vi": "Bản vẽ phải đáp ứng 4 trụ cột bắt buộc: Chức năng (Functionality), Khả năng chế tạo kinh tế (Manufacturability), Khả năng kiểm tra đo lường (Inspectability) và Tuân thủ tiêu chuẩn (Conform to standards).",
+      "rule_en": "Every technical drawing must fulfill four core pillars: Functionality (highest priority), Manufacturability (economic production), Inspectability (QA measurement), and Standards compliance.",
+      "standard_ref": "ISO 8015:2011; TCVN 7583-1:2006",
+      "common_defect": "Drawing geometrically describes a CAD model but cannot be manufactured or inspected economically on the shop floor.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.17)"
+    },
+    {
+      "id": "GEN-02",
+      "category": "general",
+      "severity": "critical",
+      "rule_vi": "Khung tên và khổ giấy đúng chuẩn A0-A4 (lề trái đóng gáy 20 mm, các lề khác 10 mm), điền đủ mã bản vẽ, tên chi tiết, vật liệu, tỷ lệ, khối lượng, người vẽ/kiểm tra và ký hiệu phép chiếu góc thứ nhất (Method E) hoặc góc thứ ba (Method A).",
+      "rule_en": "Use standard ISO-A sheet sizes (20 mm left filing margin, 10 mm other borders) with complete title block metadata (drawing ID, title, material, scale, mass, author/checker) and an explicit projection method symbol.",
+      "standard_ref": "TCVN 7285:2003 (ISO 5457); TCVN 3821:2008 (ISO 7200); TCVN 7582-2:2006 (ISO 5456-2)",
+      "common_defect": "Missing projection symbol, empty material/scale fields, or non-standard sheet border margins.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.14, 21); TCVN 3821:2008"
+    },
+    {
+      "id": "GEN-03",
+      "category": "general",
+      "severity": "major",
+      "rule_vi": "Quy ước đặt tên và mã hóa chi tiết/cụm lắp (Product Structure) phải ngắn gọn, thống nhất toàn máy và KHÔNG sử dụng dấu tiếng Việt trong tên file/mã chi tiết CAD.",
+      "rule_en": "Product structure part names and part numbers must be concise, globally consistent across assemblies/sub-assemblies/parts, and strictly free of Vietnamese diacritics.",
+      "standard_ref": "ISO 7200:2004; PDM/CAD Naming Best Practice",
+      "common_defect": "Vietnamese accented filenames breaking CAD/CAM/PLM links or inconsistent numbering between BOM and title block.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.15-16)"
+    },
+    {
+      "id": "GEN-04",
+      "category": "general",
+      "severity": "major",
+      "rule_vi": "Không lạm dụng chức năng xuất hình chiếu và ghi kích thước tự động của phần mềm CAD 3D một cách máy móc; mọi hình chiếu, nét vẽ và kích thước phải được biên tập theo tiêu chuẩn vẽ kỹ thuật.",
+      "rule_en": "Do not blindly accept automated CAD 2D view generation or auto-dimensioning; manually curate views, line weights, and functional dimensions to comply with drafting standards.",
+      "standard_ref": "TCVN 7583-1:2006 (ISO 129-1); TCVN 8-24:2002 (ISO 128-24)",
+      "common_defect": "Cluttered CAD auto-dimensions, overlapping leaders, and redundant dimensions from sketch constraints.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.14)"
+    },
+    {
+      "id": "GEN-05",
+      "category": "general",
+      "severity": "major",
+      "rule_vi": "Phân biệt rõ tỷ lệ bề rộng nét đậm và nét mảnh đúng 2:1 (ví dụ 0.5/0.25 mm hoặc 0.7/0.35 mm): nét liền đậm cho đường bao thấy, nét liền mảnh cho kích thước/gạch mặt cắt, nét đứt cho cạnh khuất, nét gạch chấm mảnh cho đường tâm.",
+      "rule_en": "Maintain strict 2:1 thick-to-thin line width ratio (e.g., 0.5/0.25 mm or 0.7/0.35 mm): continuous wide for visible outlines, continuous narrow for dimensions/hatching, dashed narrow for hidden edges, long-dashed dotted narrow for centerlines.",
+      "standard_ref": "TCVN 8-24:2002 (ISO 128-24 / ISO 128-2:2022)",
+      "common_defect": "Uniform line weight across outlines, centerlines, and dimension lines making prints unreadable.",
+      "source": "TCVN 8-24:2002; Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.4, 21)"
+    },
+    {
+      "id": "GEN-06",
+      "category": "general",
+      "severity": "critical",
+      "rule_vi": "Không ghi chuỗi kích thước khép kín thừa (over-dimensioned closed chain); mỗi kích thước chỉ ghi một lần duy nhất trên hình biểu diễn rõ nhất, kích thước tham khảo phải đặt trong ngoặc đơn.",
+      "rule_en": "Never create over-constrained closed dimension chains; dimension each feature once on its clearest view and enclose any auxiliary reference dimension in parentheses.",
+      "standard_ref": "TCVN 7583-1:2006 (ISO 129-1:2018)",
+      "common_defect": "All chain links plus overall length dimensioned with tolerances simultaneously, creating contradictory tolerance stack-ups.",
+      "source": "TCVN 7583-1:2006; Dung sai lap ghep (Ch. 5, p.352-353)"
+    },
+    {
+      "id": "GEN-07",
+      "category": "general",
+      "severity": "major",
+      "rule_vi": "Số lượng hình biểu diễn (hình chiếu chính, hình chiếu phụ, hình chiếu riêng phần, cắt toàn phần, nửa cắt, hình cắt phụ) phải đủ để mô tả trọn vẹn vật thể nhưng tối giản, không dư thừa.",
+      "rule_en": "Select the minimum sufficient set of views (principal, auxiliary, partial, full/half/auxiliary sections) to define the part unambiguously without redundant projections.",
+      "standard_ref": "TCVN 8-30:2003; TCVN 8-44:2003 (ISO 128-3:2022)",
+      "common_defect": "Adding unnecessary third or isometric views that duplicate already defined cylindrical geometry while omitting critical section views.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.20-21)"
+    },
+    {
+      "id": "GEN-08",
+      "category": "general",
+      "severity": "major",
+      "rule_vi": "Ghi rõ dung sai chung cho các kích thước không ghi dung sai riêng trong khung tên hoặc yêu cầu kỹ thuật (ví dụ ISO 2768-mK / TCVN 2263-1:2007 cấp m, lưu ý ISO 2768-2 đã được thay bằng ISO 22081:2021 ở cấp ISO).",
+      "rule_en": "Specify general tolerances for untoleranced dimensions in the title block or general notes (e.g., TCVN 2263-1 / ISO 2768-m; note ISO 2768-2 is replaced by ISO 22081:2021 internationally).",
+      "standard_ref": "TCVN 2263-1:2007 (ISO 2768-1); TCVN 2263-2:2007; ISO 22081:2021",
+      "common_defect": "Omitting general tolerance callout, leaving all untoleranced dimensions legally ambiguous.",
+      "source": "TCVN 2263-1/2:2007; Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.10, 21)"
+    },
+    {
+      "id": "GEN-09",
+      "category": "general",
+      "severity": "major",
+      "rule_vi": "Không quy định dung sai kích thước, dung sai hình học và nhám bề mặt quá khắt khe khi điều kiện làm việc không yêu cầu, nhằm tránh đẩy cao giá thành chế tạo.",
+      "rule_en": "Avoid over-specifying tight dimensional tolerances, GD&T, or fine surface roughness on non-functional surfaces to keep manufacturing costs competitive.",
+      "standard_ref": "ISO 8015:2011; TCVN 5707:2007 (ISO 21920-1:2021)",
+      "common_defect": "Applying Ra 0.8 or IT6 tolerances globally to clearance surfaces that only require rough machining (Ra 6.3-12.5, ISO 2768-m).",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.10)"
+    },
+    {
+      "id": "GEN-10",
+      "category": "general",
+      "severity": "minor",
+      "rule_vi": "Khi in và gấp bản vẽ khổ lớn (A0, A1, A2, A3), phải gấp đúng quy chuẩn về khổ A4 (210x297 mm) sao cho khung tên luôn nằm ở mặt ngoài góc dưới bên phải và có mép đóng gáy 20 mm.",
+      "rule_en": "Fold large drawing sheets (A0, A1, A2, A3) strictly to A4 (210x297 mm) filing format so the title block remains visible on the front lower-right corner with the 20 mm filing strip intact.",
+      "standard_ref": "TCVN 7285:2003 (ISO 5457); DIN 824",
+      "common_defect": "Folding drawings with the title block hidden inside or perforating through the drawing field.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.21, 35-37)"
+    },
+    {
+      "id": "MFG-01",
+      "category": "manufacturing",
+      "severity": "critical",
+      "rule_vi": "Ghi đầy đủ kích thước chế tạo theo đúng trình tự gia công và chuẩn công nghệ/chuẩn thiết kế; ưu tiên kích thước tiêu chuẩn (đường kính trục, rãnh then, bước ren, môđun bánh răng).",
+      "rule_en": "Dimension manufacturing drawings from functional/datum references aligned with machining sequence, and use standard preferred sizes for shafts, keyways, threads, and gear modules.",
+      "standard_ref": "TCVN 7583-1:2006 (ISO 129-1); TCVN 7584:2006 (ISO 54)",
+      "common_defect": "Dimensioning internal features from inaccessible imaginary points or choosing non-standard diameters/pitches requiring special tooling.",
+      "source": "Dung sai lap ghep (Ch. 5, p.353); Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.27-34)"
+    },
+    {
+      "id": "MFG-02",
+      "category": "manufacturing",
+      "severity": "critical",
+      "rule_vi": "Tất cả các bề mặt lắp ghép (ngõng trục lắp ổ lăn, lỗ lắp bạc, rãnh then, lỗ lắp chốt định vị) phải ghi rõ miền dung sai ISO 286 (ví dụ Ø30k6, Ø62H7, 8N9) hoặc sai lệch giới hạn tường minh.",
+      "rule_en": "Explicitly specify ISO 286 tolerance zones (e.g., Ø30k6, Ø62H7, 8N9) or bilateral limit deviations on all mating surfaces (bearing seats, bushings, keyways, dowel holes).",
+      "standard_ref": "TCVN 2244:1999; TCVN 2245:1999 (ISO 286-1/2:2010)",
+      "common_defect": "Bearing journal or keyway width left with nominal size only, causing assembly failure or fretting corrosion.",
+      "source": "Dung sai lap ghep (Ch. 4, p.331-333); Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.30-31)"
+    },
+    {
+      "id": "MFG-03",
+      "category": "manufacturing",
+      "severity": "critical",
+      "rule_vi": "Bản vẽ chi tiết trục (shaft) phải có các yếu tố công nghệ đầy đủ: vát mép đầu trục để lắp ổ lăn, rãnh thoát đá mài tại các vai trục mài, bán kính góc lượn chuyển bậc, lỗ tâm hai đầu (nếu mài/tiện chống tâm) và trích chi tiết rãnh then.",
+      "rule_en": "Shaft manufacturing drawings must specify assembly chamfers, grinding relief undercuts at ground shoulders, fillet radii at step transitions, center holes where required, and a local section for each keyway.",
+      "standard_ref": "DIN 509; DIN 6885-A; TCVN 2261:1977",
+      "common_defect": "Sharp internal corners at shaft shoulders (high stress concentration) or missing grinding undercuts causing interference with bearing inner rings.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.30-31)"
+    },
+    {
+      "id": "MFG-04",
+      "category": "manufacturing",
+      "severity": "major",
+      "rule_vi": "Ghi đầy đủ dung sai hình dạng và vị trí tương quan (GD&T) cho các bề mặt chuẩn và bề mặt làm việc: độ đảo hướng kính/mặt đầu ở vai trục lắp ổ lăn, độ trụ/độ tròn, độ đồng tâm, độ vuông góc mặt bích; xác định rõ hệ chuẩn (Datum A, B, C).",
+      "rule_en": "Specify necessary GD&T controls (radial/axial runout at bearing seats, cylindricity, coaxiality, perpendicularity of shoulders/flanges) referenced to a clear, inspectable datum system (A, B, C).",
+      "standard_ref": "TCVN 5906:2007 (ISO 1101:2017); ISO 5459:2024",
+      "common_defect": "Attaching datums to form tolerances (flatness/cylindricity) or omitting datum references on runout/perpendicularity frames.",
+      "source": "TCVN 5906:2007; Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.21, 30-31)"
+    },
+    {
+      "id": "MFG-05",
+      "category": "manufacturing",
+      "severity": "major",
+      "rule_vi": "Ghi ký hiệu nhám bề mặt đầy đủ (nhám chung góc trên bên phải bản vẽ kèm ngoặc đơn cho bề mặt có nhám riêng) theo TCVN 5707:2007 (Ra/Rz) hoặc ISO 21920-1:2021; tránh dùng cấp nhám cũ TCVN 2511:1995 (cấp 1..14) trên bản vẽ mới.",
+      "rule_en": "Indicate default surface roughness in the upper-right corner (with exceptions in parentheses) and individual functional Ra/Rz values per TCVN 5707:2007 or ISO 21920-1:2021; avoid superseded TCVN 2511:1995 class numbers.",
+      "standard_ref": "TCVN 5707:2007 (ISO 1302); ISO 21920-1:2021",
+      "common_defect": "Missing default roughness symbol or specifying Ra 0.4 on rough-cast/unmachined surfaces.",
+      "source": "TCVN 5707:2007; Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.10, 30)"
+    },
+    {
+      "id": "MFG-06",
+      "category": "manufacturing",
+      "severity": "major",
+      "rule_vi": "Bản vẽ chế tạo bánh răng (trụ, côn, trục vít/bánh vít) phải kèm bảng thông số chế tạo và kiểm tra góc trên bên phải: môđun m, số răng z, góc ăn khớp α, góc nghiêng β (nếu có), hệ số dịch chỉnh x, cấp chính xác & dạng đối tiếp (TCVN 1067 / ISO 1328), khoảng pháp tuyến chung W hoặc kích thước đo qua chốt.",
+      "rule_en": "Gear manufacturing drawings (spur, helical, bevel, worm) must include a gear data table in the upper-right corner: module m, tooth count z, pressure angle, helix angle, profile shift x, accuracy grade/backlash class (TCVN 1067 / ISO 1328), and span/over-pin inspection dimensions.",
+      "standard_ref": "TCVN 13:2008 (ISO 2203); TCVN 7584:2006 (ISO 54); TCVN 1067:1984 (ISO 1328)",
+      "common_defect": "Drawing gear tooth profiles in CAD instead of conventional pitch/tip/root circles or omitting inspection span measurement W and accuracy class.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.27-29); Dung sai lap ghep (Ch. 4 V, p.344-346)"
+    },
+    {
+      "id": "MFG-07",
+      "category": "manufacturing",
+      "severity": "major",
+      "rule_vi": "Bản vẽ chi tiết tấm (sheet metal — cắt laser, chấn gấp) phải ghi rõ chiều dày vật liệu, hướng uốn/góc uốn, bán kính uốn trong, kích thước tổng thể sau chấn và hình trải phẳng (flat pattern) với kích thước bao phôi.",
+      "rule_en": "Sheet metal part drawings (laser cutting, bending) must state stock thickness, bend angles, bend directions, inside bend radii, formed envelope dimensions, and a flat pattern view with blank dimensions.",
+      "standard_ref": "ISO 128-3:2022; ISO 2768-mK",
+      "common_defect": "Omitting inside bend radius or flat pattern dimensions, causing bend-allowance errors on the press brake.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.32-33)"
+    },
+    {
+      "id": "MFG-08",
+      "category": "manufacturing",
+      "severity": "major",
+      "rule_vi": "Chi tiết đúc (vỏ hộp, thân máy) phải ghi rõ chiều dày thành đúc đồng đều, góc thoát khuôn (draft angle), bán kính lượn đúc chưa ghi (R), lượng dư gia công và yêu cầu ủ khử ứng suất dư trước khi gia công tinh.",
+      "rule_en": "Cast part drawings (housings, frames) must specify uniform wall thicknesses, draft angles, unspecified casting fillet radii, machined surfaces vs as-cast surfaces, and stress-relief annealing notes.",
+      "standard_ref": "ISO 8062-3; TCVN 7583-1:2006",
+      "common_defect": "Omitting draft angles and casting fillets or failing to distinguish machined datum pads from raw cast surfaces.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.4)"
+    },
+    {
+      "id": "MFG-09",
+      "category": "manufacturing",
+      "severity": "major",
+      "rule_vi": "Biểu diễn ren đúng quy ước TCVN 5907:1995 (ISO 6410-1): đỉnh ren nét liền đậm, chân ren nét liền mảnh (vòng 3/4 ở hình chiếu cạnh), ghi đầy đủ ký hiệu ren, bước ren (nếu ren mịn), chiều dài ren hữu ích, chiều sâu lỗ khoan (lỗ ren bít) và miền dung sai (ví dụ M12-6H hoặc M12x1.25-6g).",
+      "rule_en": "Represent threads per TCVN 5907 / ISO 6410-1 (crests wide, roots narrow, 3/4 circle in end view) with complete callouts: designation, pitch (if fine), effective thread depth, tap-drill depth for blind holes, and ISO 965 tolerance class (e.g., M12-6H, M12x1.25-6g).",
+      "standard_ref": "TCVN 5907:1995 (ISO 6410-1:2021); TCVN 1917:1993 (ISO 965-1)",
+      "common_defect": "Missing tap-drill depth on blind tapped holes or drawing full 360-degree root circles instead of 3/4 circles.",
+      "source": "TCVN 5907:1995; Dung sai lap ghep (Ch. 4 IV, p.342-343)"
+    },
+    {
+      "id": "MFG-10",
+      "category": "manufacturing",
+      "severity": "minor",
+      "rule_vi": "Yêu cầu kỹ thuật (Technical Notes) phía trên khung tên phải đầy đủ và ngắn gọn: nhiệt luyện/độ cứng (HRC/HB), xử lý bề mặt/mạ/sơn (coating), làm tù cạnh sắc (ba-via / ISO 13715), bán kính góc lượn và vát mép chưa ghi.",
+      "rule_en": "Include concise technical notes above the title block specifying heat treatment/hardness (HRC/HB), surface coating/plating, deburring/edge breaking (ISO 13715), and unspecified radii/chamfers.",
+      "standard_ref": "ISO 13715:2017; TCVN 3821:2008",
+      "common_defect": "Omitting hardness requirements on shafts/gears or leaving sharp edges unspecified.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.10, 21)"
+    },
+    {
+      "id": "ASM-01",
+      "category": "assembly",
+      "severity": "critical",
+      "rule_vi": "Bản vẽ lắp phải có đầy đủ Bảng kê chi tiết (Parts List / BOM) theo TCVN 3824:2008 (ISO 7573) gồm STT, Mã/Ký hiệu, Tên gọi, Số lượng, Vật liệu và Ghi chú (chi tiết tiêu chuẩn ghi rõ tiêu chuẩn/nhà sản xuất, ví dụ 6210 SKF, DIN 912 M8x25).",
+      "rule_en": "Assembly drawings must include a complete Parts List (BOM) per TCVN 3824:2008 (ISO 7573) listing item number, part number, description, quantity, material, and standard/vendor designation (e.g., 6210 SKF, DIN 912 M8x25).",
+      "standard_ref": "TCVN 3824:2008 (ISO 7573:2008)",
+      "common_defect": "Item balloons on drawing do not match BOM rows, or purchased/standard components lack size and standard codes.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.16, 21-25); TCVN 3824:2008"
+    },
+    {
+      "id": "ASM-02",
+      "category": "assembly",
+      "severity": "critical",
+      "rule_vi": "Ghi đủ 4 nhóm kích thước trên bản vẽ lắp: (1) Kích thước khuôn khổ bao ngoài (L×W×H), (2) Kích thước lắp đặt/gắn kết với nền móng hoặc máy khác, (3) Kích thước lắp ghép kèm kiểu lắp (ví dụ Ø50 H7/k6, Ø110 H7/h6), (4) Kích thước đặc trưng làm việc (khoảng cách trục, hành trình, cỡ nối).",
+      "rule_en": "Dimension all four required assembly groups: (1) overall envelope (L×W×H), (2) mounting/interface dimensions, (3) mating fits with ISO 286 fit symbols (e.g., Ø50 H7/k6), and (4) functional operating dimensions (center distances, strokes).",
+      "standard_ref": "TCVN 7583-1:2006 (ISO 129-1); TCVN 2245:1999 (ISO 286-2)",
+      "common_defect": "Cluttering assembly drawings with individual part manufacturing dimensions while omitting mating fits or overall dimensions.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.22-24); Dung sai lap ghep (p.331-333)"
+    },
+    {
+      "id": "ASM-03",
+      "category": "assembly",
+      "severity": "critical",
+      "rule_vi": "Trong hình cắt dọc của bản vẽ lắp, KHÔNG gạch mặt cắt đối với trục đặc, bulông, đai ốc, vít, vòng đệm, chốt, then, gân tăng cứng và răng bánh răng khi mặt phẳng cắt đi qua trục đối xứng của chúng.",
+      "rule_en": "In longitudinal assembly sections, do NOT hatch solid shafts, bolts, nuts, screws, washers, pins, keys, ribs/webs, or gear teeth when cut along their central axis.",
+      "standard_ref": "TCVN 8-44:2003 (ISO 128-44 / ISO 128-3:2022)",
+      "common_defect": "Default CAD section view hatching right through shafts, bolts, keys, and bearings.",
+      "source": "TCVN 8-44:2003; Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.14, 22)"
+    },
+    {
+      "id": "ASM-04",
+      "category": "assembly",
+      "severity": "major",
+      "rule_vi": "Các chi tiết liền kề nhau trên mặt cắt lắp phải được gạch mặt cắt ngược chiều (45° và 135°) hoặc khác bước gạch; cùng một chi tiết trên mọi hình cắt phải giữ đồng nhất hướng và bước gạch.",
+      "rule_en": "Adjacent sectioned parts must use opposite hatching angles (45° vs 135°) or distinct pitch, while every sectioned area of the same part must keep identical hatching angle and spacing.",
+      "standard_ref": "TCVN 8-50:2005 (ISO 128-50 / ISO 128-3:2022)",
+      "common_defect": "Two mating parts hatched in the same direction and pitch, merging visually into a single solid.",
+      "source": "TCVN 8-50:2005; Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.22)"
+    },
+    {
+      "id": "ASM-05",
+      "category": "assembly",
+      "severity": "major",
+      "rule_vi": "Đánh số vị trí (item balloons) gọn gàng theo hàng ngang/cột dọc ngoài đường bao hình chiếu, sắp xếp tăng dần theo chiều kim đồng hồ hoặc ngược chiều kim đồng hồ, đường dẫn không cắt nhau và chấm tròn bên trong bề mặt chi tiết (mũi tên nếu chỉ vào cạnh mảnh).",
+      "rule_en": "Arrange item balloons neatly in horizontal/vertical rows outside the view outline in sequential order, with non-crossing leader lines ending in dots inside part areas (or arrows on thin edges).",
+      "standard_ref": "ISO 6433:2012; TCVN 3824:2008",
+      "common_defect": "Randomly scattered item balloons with intersecting leader lines.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.22-24)"
+    },
+    {
+      "id": "ASM-06",
+      "category": "assembly",
+      "severity": "major",
+      "rule_vi": "Kiểm tra tính lắp ráp và tháo lắp thực tế (DFMA & bảo trì): có đủ không gian vặn cờ lê/lục giác, chốt định vị hai chi tiết vỏ hộp, khe hở tránh chạm gờ, phương án bôi trơn/làm kín (phớt chắn dầu, nút xả/thăm dầu) và điều chỉnh khe hở ổ lăn.",
+      "rule_en": "Verify practical assembly and maintenance feasibility: wrench/hex clearance, locating dowels for split housings, seal/lubrication provisions (oil seals, drain/level plugs), and axial bearing clearance adjustment.",
+      "standard_ref": "ISO 286; Design for Assembly & Maintenance",
+      "common_defect": "Captive fasteners impossible to tighten with a tool, bearings over-constrained axially (both fixed), or missing oil seals/drain plugs.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.10-11, 15)"
+    },
+    {
+      "id": "ASM-07",
+      "category": "assembly",
+      "severity": "major",
+      "rule_vi": "Cụm kết cấu hàn (welded assembly) là mối ghép không tháo được, thường tích hợp trực tiếp bảng kê phôi/chi tiết hàn trên bản vẽ, ghi đầy đủ ký hiệu mối hàn theo TCVN 3746:1983 / ISO 2553:2019 (KHÔNG nhầm sang TCVN 3743), và được xem như một chi tiết đơn lẻ cho cụm lắp cấp trên.",
+      "rule_en": "Welded assemblies are permanent sub-assemblies that typically carry their cut-list/BOM directly on the sheet, show complete welding symbols per TCVN 3746:1983 / ISO 2553:2019 (NEVER TCVN 3743), and act as a single part at the parent assembly level.",
+      "standard_ref": "TCVN 3746:1983; ISO 2553:2019; ISO 13920",
+      "common_defect": "Missing weld leg size/intermittent pitch, citing TCVN 3743 (lighting trap), or omitting post-weld machining stock/tolerances.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.25-26)"
+    },
+    {
+      "id": "ASM-08",
+      "category": "assembly",
+      "severity": "minor",
+      "rule_vi": "Chỉ gộp bản vẽ lắp, bảng kê và bản vẽ chi tiết đơn lẻ trên cùng một khổ giấy trong trường hợp chế tạo đơn chiếc thủ công (xưởng nhỏ); KHÔNG dùng cách gộp này cho quy trình sản xuất CAD-CAM/hàng loạt.",
+      "rule_en": "Combining assembly drawing, parts list, and single-part details on one sheet is only suitable for single-person workshop fabrication and is NOT suited to CAD-CAM or serial production.",
+      "standard_ref": "SNV Standards Compendium (2018); ISO 7573",
+      "common_defect": "Mixing multiple detail drawings onto an assembly sheet in a CAD-CAM workflow, breaking revision control.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.23)"
+    },
+    {
+      "id": "ASM-09",
+      "category": "assembly",
+      "severity": "minor",
+      "rule_vi": "Sử dụng hình chiếu phân rã (exploded view) kết hợp danh mục phụ tùng cho tài liệu hướng dẫn vận hành, bảo trì và Spare Parts Catalog.",
+      "rule_en": "Provide exploded assembly views linked to item numbers for spare parts catalogues, operating manuals, and maintenance documentation.",
+      "standard_ref": "ISO 6433:2012; ISO 7573:2008",
+      "common_defect": "Delivering manufacturing drawings without exploded maintenance/spare-parts reference documentation.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.13, 24)"
+    },
+    {
+      "id": "SCH-01",
+      "category": "schematic",
+      "severity": "critical",
+      "rule_vi": "Sơ đồ động / sơ đồ nguyên lý phải thể hiện mạch lạc dòng truyền công suất từ nguồn dẫn động (động cơ điện/thủy lực) qua từng cấp truyền động (khớp nối, đai, xích, bánh răng, trục vít) đến bộ phận công tác.",
+      "rule_en": "Kinematic and principle schematics must clearly trace power flow from the prime mover (motor/actuator) through each transmission stage (couplings, belts, chains, gears, worm drives) to the working mechanism.",
+      "standard_ref": "ISO 3952-1..4; TCVN 15:1985",
+      "common_defect": "Ambiguous drive path with missing couplings, unshown shaft supports, or unclear input-to-output direction.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.4, 8-9)"
+    },
+    {
+      "id": "SCH-02",
+      "category": "schematic",
+      "severity": "critical",
+      "rule_vi": "Ký hiệu quy ước các phần tử động học (ổ đỡ, ổ chặn, khớp nối cứng/đàn hồi, bánh răng trụ/côn, bộ truyền đai/xích, khớp quay/tịnh tiến) phải tuân thủ đúng chuẩn ISO 3952 / TCVN quy ước sơ đồ động, không tự chế ký hiệu.",
+      "rule_en": "Use standardized kinematic symbols (radial/thrust bearings, rigid/flexible couplings, spur/helical/bevel gears, belt/chain drives, revolute/prismatic joints) per ISO 3952 rather than ad-hoc sketches.",
+      "standard_ref": "ISO 3952-1:1981; ISO 3952-2:1981; ISO 3952-3:1979",
+      "common_defect": "Confusing fixed vs floating bearings or drawing spur gear symbols for bevel/helical stages.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.4, 8)"
+    },
+    {
+      "id": "SCH-03",
+      "category": "schematic",
+      "severity": "major",
+      "rule_vi": "Ghi kèm bảng thông số động học và dẫn động trên sơ đồ: công suất và số vòng quay động cơ (P, n), tỷ số truyền từng cấp và tỷ số truyền chung (u_i, u_t), số răng z hoặc đường kính bánh đai D1/D2, tốc độ và lực/mômen tại bộ phận công tác.",
+      "rule_en": "Accompany the kinematic diagram with a drive parameter table: motor power and RPM, stage and overall transmission ratios, gear tooth counts or pulley diameters, and output speed/torque/force.",
+      "standard_ref": "ISO 3952; Mechanical Drive Design Practice",
+      "common_defect": "Schematic shows gears/belts without ratios, motor rating, or speed/torque progression across shafts.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.4, 8-9)"
+    },
+    {
+      "id": "SCH-04",
+      "category": "schematic",
+      "severity": "major",
+      "rule_vi": "Đánh số trục theo số La Mã (I, II, III...) và đánh số các chi tiết truyền động (1, 2, 3...) theo thứ tự dòng truyền lực, thống nhất hoàn toàn với thuyết minh tính toán thiết kế.",
+      "rule_en": "Number shafts in Roman numerals (I, II, III...) and transmission elements in Arabic numerals (1, 2, 3...) following the power flow, matching the calculation report identically.",
+      "standard_ref": "ISO 3952-1:1981",
+      "common_defect": "Shaft/gear numbering in the schematic disagrees with symbols used in the calculation report (e.g., z1/z2 swapped).",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.8-9, 13)"
+    },
+    {
+      "id": "SCH-05",
+      "category": "schematic",
+      "severity": "major",
+      "rule_vi": "Thể hiện rõ chiều quay của động cơ, các trục trung gian và phương chuyển động (quay/tịnh tiến) của bộ phận công tác bằng mũi tên quy ước; ghi rõ cơ cấu an toàn/quá tải (khớp ma sát, chốt cắt, công tắc hành trình) nếu có.",
+      "rule_en": "Indicate rotation directions of the motor and shafts plus output motion arrows, and explicitly depict overload/safety devices (slip clutch, shear pin, limit switches) where applicable.",
+      "standard_ref": "ISO 3952-1:1981; ISO 12100",
+      "common_defect": "Omitting motion direction arrows or safety/brake elements in lifting or conveyor drives.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.8, 11)"
+    },
+    {
+      "id": "SCH-06",
+      "category": "schematic",
+      "severity": "minor",
+      "rule_vi": "Các thành phần điều khiển, cảm biến, cơ cấu chấp hành (PLC, biến tần, servo, cảm biến vị trí) trên sơ đồ nguyên lý cơ điện tử phải có ký hiệu tách biệt rõ mạch lực và mạch điều khiển.",
+      "rule_en": "In mechatronic principle schematics, clearly distinguish power transmission/actuation paths from control/feedback elements (servo, VFD, PLC, sensors).",
+      "standard_ref": "ISO 1219-1 (Fluid Power); IEC 60617",
+      "common_defect": "Mixing electrical wiring lines with mechanical shaft lines using identical line styles.",
+      "source": "Mai Duc Dai (2021), FMD Dept. HCMUTE, Rev00 (p.4, 8, 11)"
+    }
+  ]
+}

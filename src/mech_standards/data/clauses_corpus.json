@@ -273,6 +273,176 @@
       "domain": "framework",
       "title": "BS 8888:2025 British TPD/GPS specification framework",
       "content": "BS 8888:2025 provides a unified technical product documentation and specification guide built directly upon the ISO GPS and ISO TPD standard suite, including ISO 128-2/3:2022, ISO 1101:2017, ISO 22081:2021, ISO 5459:2024, and ISO 21920-1/2/3:2021."
+    },
+    {
+      "clause_id": "DSLG-CHAIN-BASICS",
+      "standard_code": "TCVN 2244:1999",
+      "iso_code": "ISO 286-1:2010",
+      "clause_ref": "Dimension Chains — Fundamentals",
+      "system": "TCVN/ISO",
+      "domain": "dimension_chains",
+      "title": "Dimension chain links: increasing, decreasing, and closing link (Chuỗi kích thước: khâu tăng, khâu giảm, khâu khép kín)",
+      "content": "A dimension chain (chuỗi kích thước) is a closed loop of consecutive dimensions on a single part or an assembly. Exactly one link is the closing link A_sigma (khâu khép kín), formed last during machining or assembly. Increasing links (khâu tăng, +1) increase A_sigma when enlarged; decreasing links (khâu giảm, -1) decrease A_sigma when enlarged. Fundamental nominal equation: A_sigma = sum(A_inc) - sum(A_dec)."
+    },
+    {
+      "clause_id": "DSLG-CHAIN-FORWARD-WORSTCASE",
+      "standard_code": "TCVN 2244:1999",
+      "iso_code": "ISO 286-1:2010",
+      "clause_ref": "Dimension Chains — Forward Worst-Case",
+      "system": "TCVN/ISO",
+      "domain": "dimension_chains",
+      "title": "Forward dimension chain worst-case equations (Giải bài toán thuận chuỗi kích thước cực đại cực tiểu)",
+      "content": "In complete interchangeability (worst-case / cực đại - cực tiểu): closing upper deviation ES_sigma = sum(ES_inc) - sum(EI_dec); closing lower deviation EI_sigma = sum(EI_inc) - sum(ES_dec); closing tolerance T_sigma = ES_sigma - EI_sigma = sum(T_i). Guarantees 100% assembly interchangeability without selective fitting."
+    },
+    {
+      "clause_id": "DSLG-CHAIN-RSS-PROBABILISTIC",
+      "standard_code": "TCVN 2244:1999",
+      "iso_code": "ISO 286-1:2010",
+      "clause_ref": "Dimension Chains — Probabilistic RSS",
+      "system": "TCVN/ISO",
+      "domain": "dimension_chains",
+      "title": "Probabilistic RSS dimension chain stack-up (Giải chuỗi kích thước theo phương pháp xác suất RSS)",
+      "content": "For multi-link chains in serial production where worst-case tolerances become uneconomical, the Root-Sum-Square (RSS / xác suất) method computes T_sigma_RSS = k * sqrt(sum(T_i^2)) around the closing mid-deviation Em_sigma = sum(Em_inc) - sum(Em_dec), where k = 1.0 corresponds to 3-sigma (99.73%) Gaussian coverage and k = 1.2..1.5 accounts for non-normal distributions."
+    },
+    {
+      "clause_id": "DSLG-CHAIN-INVERSE-EQUAL-IT",
+      "standard_code": "TCVN 2244:1999",
+      "iso_code": "ISO 286-1:2010",
+      "clause_ref": "Dimension Chains — Inverse Equal-IT Allocation",
+      "system": "TCVN/ISO",
+      "domain": "dimension_chains",
+      "title": "Inverse dimension chain allocation by equal IT grade (Bài toán nghịch phân bố dung sai cùng cấp chính xác)",
+      "content": "To allocate a target closing tolerance T_sigma (um) across n component links with equal ISO IT grade: compute each link's standard tolerance factor i_j = 0.45 * cbrt(D_j) + 0.001 * D_j (um), compute average tolerance units a_avg = T_sigma / sum(i_j), select the nearest ISO IT grade (a = 7, 10, 16, 25, 40, 64, 100, 160, 250, 400...), assign H (hole) to increasing links and h (shaft) to decreasing links for n-1 links, and solve the remaining compensating link (khâu bù) to close ES_sigma and EI_sigma exactly."
+    },
+    {
+      "clause_id": "TCVN-2248-ISO-724-METRIC-PROFILE",
+      "standard_code": "TCVN 2248:1977",
+      "iso_code": "ISO 724:1993",
+      "clause_ref": "Basic Profile",
+      "system": "TCVN/ISO",
+      "domain": "threads_fasteners",
+      "title": "ISO Metric 60-degree screw thread basic dimensions (Thông số cơ bản ren tam giác hệ mét M)",
+      "content": "ISO 68-1 / ISO 724 (TCVN 2248:1977; ISO 261) defines the 60-degree metric M-profile thread with fundamental triangle height H = (sqrt(3)/2)*P = 0.866025*P, thread engagement height H1 = 5/8*H = 0.541266*P, basic pitch diameter d2 = D2 = d - 0.649519*P, and basic minor diameter d1 = D1 = d - 1.082532*P. Approximate metric tap drill diameter is d - P (~75-80% radial engagement per BS 1157:2004)."
+    },
+    {
+      "clause_id": "TCVN-1917-ISO-965-1-TOLERANCES",
+      "standard_code": "TCVN 1917:1993",
+      "iso_code": "ISO 965-1:2013",
+      "clause_ref": "Clauses 5-9",
+      "system": "TCVN/ISO",
+      "domain": "threads_fasteners",
+      "title": "Metric thread tolerance classes and virtual pitch diameter (Dung sai lắp ghép ren hệ mét TCVN 1917 / ISO 965-1)",
+      "content": "TCVN 1917:1993 (ISO 965-1:2013) defines metric thread tolerance designations with grade BEFORE fundamental deviation letter (e.g., 6H for internal nut, 6g for external bolt; fit 6H/6g). External positions e, f, g, h have negative or zero upper deviation es; internal positions G, H have positive or zero lower deviation EI. Pitch error (fp = 1.732 * delta_Pn) and half-angle error (f_alpha = 0.36 * P * delta_alpha_arcmin) act as virtual pitch diameter compensation reducing flank clearance."
+    },
+    {
+      "clause_id": "TCVN-1917-ENGAGEMENT-SNL",
+      "standard_code": "TCVN 1917:1993",
+      "iso_code": "ISO 965-1:2013",
+      "clause_ref": "Engagement Groups S/N/L",
+      "system": "TCVN/ISO",
+      "domain": "threads_fasteners",
+      "title": "Metric thread length of engagement groups S, N, L and preferred fits (Chiều dài vặn ren S/N/L và miền dung sai ưu tiên)",
+      "content": "ISO 965-1 and TCVN 1917:1993 classify thread engagement length into Short (S), Normal (N: 2.24*P*d^0.2 to 6.7*P*d^0.2), and Long (L). Preferred general-purpose clearance fit is 6H/6g (medium grade, normal engagement, small clearance for assembly/plating); precision uncoated fit is 6H/6h or 5H/4h; coarse/long engagement fit is 7H/6g; thick coating/galvanized fit is 6G/6e."
+    },
+    {
+      "clause_id": "ISO-273-DIN-912-FASTENER-HOLES",
+      "standard_code": "ISO 273:1979",
+      "iso_code": "ISO 273:1979",
+      "clause_ref": "Clearance Holes & SHCS Counterbores",
+      "system": "TCVN/ISO",
+      "domain": "threads_fasteners",
+      "title": "Fastener clearance holes ISO 273 and DIN 912 / ISO 4762 counterbores (Lỗ thông bulông và lỗ bậc vít lục giác chìm)",
+      "content": "ISO 273:1979 defines clearance hole diameters in three series: fine (close fit), medium (normal general-purpose fit, e.g., M6=6.6, M8=9.0, M10=11.0, M12=13.5, M16=17.5, M20=22.0 mm), and coarse. Socket-head cap screws (ISO 4762 / DIN 912) seat in counterbores per DIN 974-1 (e.g., M6: Ø11x6.4, M8: Ø15x8.6, M10: Ø18x10.6, M12: Ø20x12.6 mm)."
+    },
+    {
+      "clause_id": "TCVN-2261-DIN-6885-PARALLEL-KEYS",
+      "standard_code": "TCVN 2261:1977",
+      "iso_code": "ISO 2491:1974",
+      "clause_ref": "DIN 6885-A & TCVN 4216:1986",
+      "system": "TCVN/ISO",
+      "domain": "keys_splines",
+      "title": "Parallel key dimensions and keyway tolerance pairings (Then bằng và miền dung sai rãnh then DIN 6885-A / TCVN 2261)",
+      "content": "Parallel keys (then bằng) per DIN 6885-A / TCVN 2261:1977 / TCVN 4216:1986 transmit torque via side flanks of width b (key width always h9; key height h9 for square keys or h11 for rectangular keys). Keyway width tolerance pairings: free/sliding fit = shaft H9 / hub D10 (long keyways l > 2d or sliding hubs); normal fit = shaft N9 / hub JS9 (fixed hub, easy disassembly); tight fit = shaft P9 / hub P9 (shock or reversing loads). Keyway depths t1 (shaft) and t2 (hub) carry unilateral positive tolerances (+0.1, +0.2, or +0.3 mm)."
+    },
+    {
+      "clause_id": "TCVN-2324-SPLINE-CENTERING",
+      "standard_code": "TCVN 2324:1978",
+      "iso_code": "ISO 14:1982",
+      "clause_ref": "Straight-Sided Splines",
+      "system": "TCVN/ISO",
+      "domain": "keys_splines",
+      "title": "Straight-sided spline centering methods D, d, b (Định tâm mối ghép then hoa chữ nhật TCVN 2324)",
+      "content": "TCVN 2324:1978 (ISO 14) specifies straight-sided spline joints designated by centering surface, tooth count Z, minor diameter d, major diameter D, and tooth width b (e.g., d-8x36x40x7). Centering on major diameter D is economical for unhardened or broached hubs; centering on minor diameter d gives highest concentricity for hardened ground hubs; centering on flank width b is used for heavy reversing torque with lower concentricity requirements."
+    },
+    {
+      "clause_id": "TCVN-1484-ISO-492-BEARING-BASIS",
+      "standard_code": "TCVN 1484:1985",
+      "iso_code": "ISO 492:2014",
+      "clause_ref": "Rolling Bearing Fit Principles",
+      "system": "TCVN/ISO",
+      "domain": "rolling_bearings",
+      "title": "Rolling bearing fit principles: inner ring hole-basis vs outer ring shaft-basis (Nguyên tắc lắp ghép ổ lăn)",
+      "content": "Rolling bearings (TCVN 1484:1985 / ISO 492:2014, precision classes 0, 6, 5, 4, 2 / Normal, P6, P5, P4, P2) are pre-manufactured standard components: the inner ring bore d fits onto the shaft on a hole-basis system (note bearing bore tolerance extends downward below zero so standard k6/m6 shafts yield controlled light interference), while the outer ring OD D fits into the housing on a shaft-basis system. Excessive interference must be avoided to preserve operating radial internal clearance."
+    },
+    {
+      "clause_id": "TCVN-1484-ISO-492-LOAD-SELECTION",
+      "standard_code": "TCVN 1484:1985",
+      "iso_code": "ISO 492:2014",
+      "clause_ref": "Load Type Fit Matrix",
+      "system": "TCVN/ISO",
+      "domain": "rolling_bearings",
+      "title": "Rolling bearing shaft & housing fit selection by load type (Chọn miền dung sai trục và lỗ vỏ hộp lắp ổ lăn theo dạng tải)",
+      "content": "Bearing rings carrying circumferential/rotating load (tải chu kỳ) require interference fits to prevent ring creep and fretting (shaft: js6, k6, m6, n6, p6; housing: M7, N7, P7). Rings carrying stationary local load (tải cục bộ) take clearance/transition fits for easy assembly and axial float (shaft: g6, h6; housing: G7, H7, H8, JS7). Rings under oscillating/indeterminate load (tải dao động) take transition fits (shaft: js6, k6, m6; housing: JS7, K7, M7). Larger bores and roller bearings require tighter interference than small ball bearings."
+    },
+    {
+      "clause_id": "TCVN-1067-ISO-1328-GEAR-ACCURACY",
+      "standard_code": "TCVN 1067:1984",
+      "iso_code": "ISO 1328-1:2013",
+      "clause_ref": "Accuracy Grades & Designation",
+      "system": "TCVN/ISO",
+      "domain": "gears",
+      "title": "Cylindrical gear accuracy grades, four requirements, and backlash classes (Cấp chính xác truyền động bánh răng TCVN 1067 / ISO 1328)",
+      "content": "TCVN 1067:1984 (analogous to ISO 1328-1) specifies 12 accuracy grades (1 finest to 12 coarsest; grades 6-9 common in machinery) evaluated across four requirements: kinematic accuracy (chính xác động học, F'ir), smoothness/noise (làm việc êm, f'ir), tooth contact pattern (tiếp xúc mặt răng), and backlash/flank clearance (độ hở mặt bên, classes H zero to A largest; B normal). Designation example: 8-7-7-B TCVN 1067-84 (8 kinematic, 7 smoothness, 7 contact, B backlash)."
+    },
+    {
+      "clause_id": "ISO-296-297-STANDARD-TAPERS",
+      "standard_code": "ISO 296:1991",
+      "iso_code": "ISO 296:1991",
+      "clause_ref": "Self-Holding & Steep Tapers",
+      "system": "TCVN/ISO",
+      "domain": "tapers_cones",
+      "title": "Standard machine tool tapers: Morse, Metric 1:20, Brown & Sharpe, and ISO 7:24 Steep (Các côn tiêu chuẩn máy công cụ)",
+      "content": "Self-holding tool tapers rely on friction lock (~1:20): Morse tapers MT0-MT7 (approx. 5/8 in/ft, exact ratio 0.04988-0.05263), Metric tool tapers ME4-ME200 (exact 1:20), and Brown & Sharpe BS1-BS12 (~1/2 in/ft except BS10 at 0.51612 in/ft). Steep milling spindle tapers (ISO 297 / ANSI B5.18 / DIN 2080: ISO30, ISO40, ISO45, ISO50) use exact 7:24 ratio (3.500 in/ft, included angle 16 deg 35' 39\") for rapid non-sticking automatic tool change with positive drive keys."
+    },
+    {
+      "clause_id": "HCMUTE-MAIDUCDAI-FOUR-PILLARS",
+      "standard_code": "HCMUTE-FMD-Rev00",
+      "iso_code": "ISO 8015:2011",
+      "clause_ref": "Drawing Quality Pillars",
+      "system": "TCVN/ISO",
+      "domain": "drawing_review",
+      "title": "Four mandatory criteria of technical drawings and cost-conscious tolerancing (4 tiêu chí bản vẽ kỹ thuật và tư duy thiết kế)",
+      "content": "Per HCMUTE FMD Dept. guidelines (Mai Duc Dai, Rev00): every mechanical 2D drawing must satisfy Functionality (primary), Manufacturability (economic production), Inspectability (quality assurance), and Standards compliance. Designers must base tolerances, surface roughness, and coatings on actual operating loads/positions and eliminate unnecessary tight requirements that inflate manufacturing cost."
+    },
+    {
+      "clause_id": "HCMUTE-MAIDUCDAI-PRODUCT-STRUCTURE",
+      "standard_code": "HCMUTE-FMD-Rev00",
+      "iso_code": "ISO 7200:2004",
+      "clause_ref": "Product Structure & CAD Discipline",
+      "system": "TCVN/ISO",
+      "domain": "drawing_review",
+      "title": "Product structure, ASCII part numbering, and CAD drafting discipline (Cấu trúc sản phẩm, quy ước đặt tên và kỷ luật xuất bản vẽ CAD)",
+      "content": "Organize machine assemblies hierarchically (top assembly, sub-assemblies, manufactured parts, standard/purchased parts) aligned with assembly/disassembly sequence. Part names and numbers must be concise, globally consistent, and strictly without Vietnamese diacritics. Never blindly accept automated 3D-to-2D CAD view projections or auto-dimensioning without editing views, line weights, and standards compliance."
+    },
+    {
+      "clause_id": "HCMUTE-MAIDUCDAI-DRAWING-TYPES-FOLDING",
+      "standard_code": "HCMUTE-FMD-Rev00",
+      "iso_code": "ISO 5457:2017",
+      "clause_ref": "Drawing Categories & A4 Folding",
+      "system": "TCVN/ISO",
+      "domain": "drawing_review",
+      "title": "Technical documentation package, welded assemblies, and drawing sheet folding (Tập tài liệu thiết kế, cụm hàn và gấp bản vẽ A0-A3)",
+      "content": "A complete mechanical design documentation package includes: calculation report (thuyết minh tính toán), assembly drawings (bản vẽ lắp), part manufacturing drawings (bản vẽ chế tạo — shafts, gears, sheet metal, castings), trial technical report, operating manual, and exploded spare parts catalog. Welded assemblies act as permanent single components with integrated cut-list BOMs. Sheets A0-A3 must fold to A4 with the title block facing out at bottom-right."
     }
   ]
 }

@@ -1,0 +1,429 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "description": "Verified ISO Metric screw threads (ISO 261/724/965-1, TCVN 2248/1917), tap drills (BS 1157:2004), ISO 273 clearance holes, and DIN 912 / ISO 4762 socket-head cap screw counterbores.",
+    "profile_formulas": {
+      "H": "0.8660254038 * P (sqrt(3)/2 * P)",
+      "H1": "0.5412658774 * P (5/8 * H)",
+      "d2_basic": "d - 0.6495190528 * P (d - 3/4 * H)",
+      "d1_basic": "d - 1.0825317547 * P (d - 5/4 * H)",
+      "d3_rounded_root_min_offset": "0.6160254 * P below d2_min (R_min = 0.125 * P)"
+    },
+    "sources": [
+      "Dung sai lap ghep (Ch. 4 IV, Tables 4.8-4.11; TCVN 2248:1977, TCVN 1917:1993)",
+      "Machinery's Handbook Pocket Companion (Metric Screw Threads Tables 10-12, Socket Head Cap Screws Table 4, BS 1157:2004 Tapping Drills Table 9)",
+      "ISO 261:1998; ISO 724:1993; ISO 965-1:2013; ISO 273:1979; ISO 4762 (DIN 912); DIN 974-1"
+    ]
+  },
+  "coarse_threads": {
+    "M1.6": {
+      "nominal_mm": 1.6,
+      "pitch_mm": 0.35,
+      "tap_drill_mm": 1.25,
+      "tap_drill_alt_mm": 1.30,
+      "clearance_iso273_mm": { "fine": 1.7, "medium": 1.8, "coarse": 2.0 },
+      "shcs_din912": { "head_dia_max_mm": 3.0, "head_height_max_mm": 1.6, "hex_socket_mm": 1.5, "counterbore_dia_mm": 3.5, "counterbore_depth_mm": 1.8 }
+    },
+    "M2": {
+      "nominal_mm": 2.0,
+      "pitch_mm": 0.4,
+      "tap_drill_mm": 1.60,
+      "tap_drill_alt_mm": 1.65,
+      "clearance_iso273_mm": { "fine": 2.2, "medium": 2.4, "coarse": 2.6 },
+      "shcs_din912": { "head_dia_max_mm": 3.8, "head_height_max_mm": 2.0, "hex_socket_mm": 1.5, "counterbore_dia_mm": 4.4, "counterbore_depth_mm": 2.2 }
+    },
+    "M2.5": {
+      "nominal_mm": 2.5,
+      "pitch_mm": 0.45,
+      "tap_drill_mm": 2.05,
+      "tap_drill_alt_mm": 2.10,
+      "clearance_iso273_mm": { "fine": 2.7, "medium": 2.9, "coarse": 3.1 },
+      "shcs_din912": { "head_dia_max_mm": 4.5, "head_height_max_mm": 2.5, "hex_socket_mm": 2.0, "counterbore_dia_mm": 5.4, "counterbore_depth_mm": 2.7 }
+    },
+    "M3": {
+      "nominal_mm": 3.0,
+      "pitch_mm": 0.5,
+      "tap_drill_mm": 2.50,
+      "tap_drill_alt_mm": 2.55,
+      "clearance_iso273_mm": { "fine": 3.2, "medium": 3.4, "coarse": 3.6 },
+      "shcs_din912": { "head_dia_max_mm": 5.5, "head_height_max_mm": 3.0, "hex_socket_mm": 2.5, "counterbore_dia_mm": 6.5, "counterbore_depth_mm": 3.4 }
+    },
+    "M3.5": {
+      "nominal_mm": 3.5,
+      "pitch_mm": 0.6,
+      "tap_drill_mm": 2.90,
+      "tap_drill_alt_mm": 2.95,
+      "clearance_iso273_mm": { "fine": 3.7, "medium": 3.9, "coarse": 4.2 },
+      "shcs_din912": null
+    },
+    "M4": {
+      "nominal_mm": 4.0,
+      "pitch_mm": 0.7,
+      "tap_drill_mm": 3.30,
+      "tap_drill_alt_mm": 3.40,
+      "clearance_iso273_mm": { "fine": 4.3, "medium": 4.5, "coarse": 4.8 },
+      "shcs_din912": { "head_dia_max_mm": 7.0, "head_height_max_mm": 4.0, "hex_socket_mm": 3.0, "counterbore_dia_mm": 8.0, "counterbore_depth_mm": 4.4 }
+    },
+    "M5": {
+      "nominal_mm": 5.0,
+      "pitch_mm": 0.8,
+      "tap_drill_mm": 4.20,
+      "tap_drill_alt_mm": 4.30,
+      "clearance_iso273_mm": { "fine": 5.3, "medium": 5.5, "coarse": 5.8 },
+      "shcs_din912": { "head_dia_max_mm": 8.5, "head_height_max_mm": 5.0, "hex_socket_mm": 4.0, "counterbore_dia_mm": 10.0, "counterbore_depth_mm": 5.4 }
+    },
+    "M6": {
+      "nominal_mm": 6.0,
+      "pitch_mm": 1.0,
+      "tap_drill_mm": 5.00,
+      "tap_drill_alt_mm": 5.10,
+      "clearance_iso273_mm": { "fine": 6.4, "medium": 6.6, "coarse": 7.0 },
+      "shcs_din912": { "head_dia_max_mm": 10.0, "head_height_max_mm": 6.0, "hex_socket_mm": 5.0, "counterbore_dia_mm": 11.0, "counterbore_depth_mm": 6.4 }
+    },
+    "M7": {
+      "nominal_mm": 7.0,
+      "pitch_mm": 1.0,
+      "tap_drill_mm": 6.00,
+      "tap_drill_alt_mm": 6.10,
+      "clearance_iso273_mm": { "fine": 7.4, "medium": 7.6, "coarse": 8.0 },
+      "shcs_din912": null
+    },
+    "M8": {
+      "nominal_mm": 8.0,
+      "pitch_mm": 1.25,
+      "tap_drill_mm": 6.80,
+      "tap_drill_alt_mm": 6.90,
+      "clearance_iso273_mm": { "fine": 8.4, "medium": 9.0, "coarse": 10.0 },
+      "shcs_din912": { "head_dia_max_mm": 13.0, "head_height_max_mm": 8.0, "hex_socket_mm": 6.0, "counterbore_dia_mm": 15.0, "counterbore_depth_mm": 8.6 }
+    },
+    "M10": {
+      "nominal_mm": 10.0,
+      "pitch_mm": 1.5,
+      "tap_drill_mm": 8.50,
+      "tap_drill_alt_mm": 8.60,
+      "clearance_iso273_mm": { "fine": 10.5, "medium": 11.0, "coarse": 12.0 },
+      "shcs_din912": { "head_dia_max_mm": 16.0, "head_height_max_mm": 10.0, "hex_socket_mm": 8.0, "counterbore_dia_mm": 18.0, "counterbore_depth_mm": 10.6 }
+    },
+    "M12": {
+      "nominal_mm": 12.0,
+      "pitch_mm": 1.75,
+      "tap_drill_mm": 10.20,
+      "tap_drill_alt_mm": 10.40,
+      "clearance_iso273_mm": { "fine": 13.0, "medium": 13.5, "coarse": 14.5 },
+      "shcs_din912": { "head_dia_max_mm": 18.0, "head_height_max_mm": 12.0, "hex_socket_mm": 10.0, "counterbore_dia_mm": 20.0, "counterbore_depth_mm": 12.6 }
+    },
+    "M14": {
+      "nominal_mm": 14.0,
+      "pitch_mm": 2.0,
+      "tap_drill_mm": 12.00,
+      "tap_drill_alt_mm": 12.20,
+      "clearance_iso273_mm": { "fine": 15.0, "medium": 15.5, "coarse": 16.5 },
+      "shcs_din912": { "head_dia_max_mm": 21.0, "head_height_max_mm": 14.0, "hex_socket_mm": 12.0, "counterbore_dia_mm": 24.0, "counterbore_depth_mm": 14.6 }
+    },
+    "M16": {
+      "nominal_mm": 16.0,
+      "pitch_mm": 2.0,
+      "tap_drill_mm": 14.00,
+      "tap_drill_alt_mm": 14.25,
+      "clearance_iso273_mm": { "fine": 17.0, "medium": 17.5, "coarse": 18.5 },
+      "shcs_din912": { "head_dia_max_mm": 24.0, "head_height_max_mm": 16.0, "hex_socket_mm": 14.0, "counterbore_dia_mm": 26.0, "counterbore_depth_mm": 16.6 }
+    },
+    "M18": {
+      "nominal_mm": 18.0,
+      "pitch_mm": 2.5,
+      "tap_drill_mm": 15.50,
+      "tap_drill_alt_mm": 15.75,
+      "clearance_iso273_mm": { "fine": 19.0, "medium": 20.0, "coarse": 21.0 },
+      "shcs_din912": { "head_dia_max_mm": 27.0, "head_height_max_mm": 18.0, "hex_socket_mm": 14.0, "counterbore_dia_mm": 30.0, "counterbore_depth_mm": 18.6 }
+    },
+    "M20": {
+      "nominal_mm": 20.0,
+      "pitch_mm": 2.5,
+      "tap_drill_mm": 17.50,
+      "tap_drill_alt_mm": 17.75,
+      "clearance_iso273_mm": { "fine": 21.0, "medium": 22.0, "coarse": 24.0 },
+      "shcs_din912": { "head_dia_max_mm": 30.0, "head_height_max_mm": 20.0, "hex_socket_mm": 17.0, "counterbore_dia_mm": 33.0, "counterbore_depth_mm": 20.6 }
+    },
+    "M22": {
+      "nominal_mm": 22.0,
+      "pitch_mm": 2.5,
+      "tap_drill_mm": 19.50,
+      "tap_drill_alt_mm": 19.75,
+      "clearance_iso273_mm": { "fine": 23.0, "medium": 24.0, "coarse": 26.0 },
+      "shcs_din912": { "head_dia_max_mm": 33.0, "head_height_max_mm": 22.0, "hex_socket_mm": 17.0, "counterbore_dia_mm": 36.0, "counterbore_depth_mm": 22.6 }
+    },
+    "M24": {
+      "nominal_mm": 24.0,
+      "pitch_mm": 3.0,
+      "tap_drill_mm": 21.00,
+      "tap_drill_alt_mm": 21.25,
+      "clearance_iso273_mm": { "fine": 25.0, "medium": 26.0, "coarse": 28.0 },
+      "shcs_din912": { "head_dia_max_mm": 36.0, "head_height_max_mm": 24.0, "hex_socket_mm": 19.0, "counterbore_dia_mm": 40.0, "counterbore_depth_mm": 24.6 }
+    },
+    "M27": {
+      "nominal_mm": 27.0,
+      "pitch_mm": 3.0,
+      "tap_drill_mm": 24.00,
+      "tap_drill_alt_mm": 24.25,
+      "clearance_iso273_mm": { "fine": 28.0, "medium": 30.0, "coarse": 32.0 },
+      "shcs_din912": { "head_dia_max_mm": 40.0, "head_height_max_mm": 27.0, "hex_socket_mm": 19.0, "counterbore_dia_mm": 43.0, "counterbore_depth_mm": 27.6 }
+    },
+    "M30": {
+      "nominal_mm": 30.0,
+      "pitch_mm": 3.5,
+      "tap_drill_mm": 26.50,
+      "tap_drill_alt_mm": 26.75,
+      "clearance_iso273_mm": { "fine": 31.0, "medium": 33.0, "coarse": 35.0 },
+      "shcs_din912": { "head_dia_max_mm": 45.0, "head_height_max_mm": 30.0, "hex_socket_mm": 22.0, "counterbore_dia_mm": 48.0, "counterbore_depth_mm": 30.6 }
+    },
+    "M33": {
+      "nominal_mm": 33.0,
+      "pitch_mm": 3.5,
+      "tap_drill_mm": 29.50,
+      "tap_drill_alt_mm": 29.75,
+      "clearance_iso273_mm": { "fine": 34.0, "medium": 36.0, "coarse": 38.0 },
+      "shcs_din912": { "head_dia_max_mm": 50.0, "head_height_max_mm": 33.0, "hex_socket_mm": 24.0, "counterbore_dia_mm": 54.0, "counterbore_depth_mm": 34.0 }
+    },
+    "M36": {
+      "nominal_mm": 36.0,
+      "pitch_mm": 4.0,
+      "tap_drill_mm": 32.00,
+      "tap_drill_alt_mm": null,
+      "clearance_iso273_mm": { "fine": 37.0, "medium": 39.0, "coarse": 42.0 },
+      "shcs_din912": { "head_dia_max_mm": 54.0, "head_height_max_mm": 36.0, "hex_socket_mm": 27.0, "counterbore_dia_mm": 58.0, "counterbore_depth_mm": 37.0 }
+    },
+    "M39": {
+      "nominal_mm": 39.0,
+      "pitch_mm": 4.0,
+      "tap_drill_mm": 35.00,
+      "tap_drill_alt_mm": null,
+      "clearance_iso273_mm": { "fine": 40.0, "medium": 42.0, "coarse": 45.0 },
+      "shcs_din912": null
+    },
+    "M42": {
+      "nominal_mm": 42.0,
+      "pitch_mm": 4.5,
+      "tap_drill_mm": 37.50,
+      "tap_drill_alt_mm": null,
+      "clearance_iso273_mm": { "fine": 43.0, "medium": 45.0, "coarse": 48.0 },
+      "shcs_din912": { "head_dia_max_mm": 63.0, "head_height_max_mm": 42.0, "hex_socket_mm": 32.0, "counterbore_dia_mm": 68.0, "counterbore_depth_mm": 43.0 }
+    },
+    "M45": {
+      "nominal_mm": 45.0,
+      "pitch_mm": 4.5,
+      "tap_drill_mm": 40.50,
+      "tap_drill_alt_mm": null,
+      "clearance_iso273_mm": { "fine": 46.0, "medium": 48.0, "coarse": 52.0 },
+      "shcs_din912": null
+    },
+    "M48": {
+      "nominal_mm": 48.0,
+      "pitch_mm": 5.0,
+      "tap_drill_mm": 43.00,
+      "tap_drill_alt_mm": null,
+      "clearance_iso273_mm": { "fine": 50.0, "medium": 52.0, "coarse": 56.0 },
+      "shcs_din912": { "head_dia_max_mm": 72.0, "head_height_max_mm": 48.0, "hex_socket_mm": 36.0, "counterbore_dia_mm": 78.0, "counterbore_depth_mm": 49.0 }
+    },
+    "M52": {
+      "nominal_mm": 52.0,
+      "pitch_mm": 5.0,
+      "tap_drill_mm": 47.00,
+      "tap_drill_alt_mm": null,
+      "clearance_iso273_mm": { "fine": 54.0, "medium": 56.0, "coarse": 62.0 },
+      "shcs_din912": null
+    },
+    "M56": {
+      "nominal_mm": 56.0,
+      "pitch_mm": 5.5,
+      "tap_drill_mm": 50.50,
+      "tap_drill_alt_mm": null,
+      "clearance_iso273_mm": { "fine": 58.0, "medium": 62.0, "coarse": 66.0 },
+      "shcs_din912": { "head_dia_max_mm": 84.0, "head_height_max_mm": 56.0, "hex_socket_mm": 41.0, "counterbore_dia_mm": 90.0, "counterbore_depth_mm": 57.0 }
+    },
+    "M60": {
+      "nominal_mm": 60.0,
+      "pitch_mm": 5.5,
+      "tap_drill_mm": 54.50,
+      "tap_drill_alt_mm": null,
+      "clearance_iso273_mm": { "fine": 62.0, "medium": 66.0, "coarse": 70.0 },
+      "shcs_din912": null
+    },
+    "M64": {
+      "nominal_mm": 64.0,
+      "pitch_mm": 6.0,
+      "tap_drill_mm": 58.00,
+      "tap_drill_alt_mm": null,
+      "clearance_iso273_mm": { "fine": 66.0, "medium": 70.0, "coarse": 74.0 },
+      "shcs_din912": { "head_dia_max_mm": 96.0, "head_height_max_mm": 64.0, "hex_socket_mm": 46.0, "counterbore_dia_mm": 102.0, "counterbore_depth_mm": 65.0 }
+    }
+  },
+  "fine_threads": {
+    "M8x1":    { "nominal_mm": 8.0,  "pitch_mm": 1.0,  "tap_drill_mm": 7.0 },
+    "M10x1.25":{ "nominal_mm": 10.0, "pitch_mm": 1.25, "tap_drill_mm": 8.8 },
+    "M10x1":   { "nominal_mm": 10.0, "pitch_mm": 1.0,  "tap_drill_mm": 9.0 },
+    "M12x1.5": { "nominal_mm": 12.0, "pitch_mm": 1.5,  "tap_drill_mm": 10.5 },
+    "M12x1.25":{ "nominal_mm": 12.0, "pitch_mm": 1.25, "tap_drill_mm": 10.8 },
+    "M12x1":   { "nominal_mm": 12.0, "pitch_mm": 1.0,  "tap_drill_mm": 11.0 },
+    "M14x1.5": { "nominal_mm": 14.0, "pitch_mm": 1.5,  "tap_drill_mm": 12.5 },
+    "M16x1.5": { "nominal_mm": 16.0, "pitch_mm": 1.5,  "tap_drill_mm": 14.5 },
+    "M18x1.5": { "nominal_mm": 18.0, "pitch_mm": 1.5,  "tap_drill_mm": 16.5 },
+    "M18x2":   { "nominal_mm": 18.0, "pitch_mm": 2.0,  "tap_drill_mm": 16.0 },
+    "M20x1.5": { "nominal_mm": 20.0, "pitch_mm": 1.5,  "tap_drill_mm": 18.5 },
+    "M20x2":   { "nominal_mm": 20.0, "pitch_mm": 2.0,  "tap_drill_mm": 18.0 },
+    "M22x1.5": { "nominal_mm": 22.0, "pitch_mm": 1.5,  "tap_drill_mm": 20.5 },
+    "M24x2":   { "nominal_mm": 24.0, "pitch_mm": 2.0,  "tap_drill_mm": 22.0 },
+    "M27x2":   { "nominal_mm": 27.0, "pitch_mm": 2.0,  "tap_drill_mm": 25.0 },
+    "M30x2":   { "nominal_mm": 30.0, "pitch_mm": 2.0,  "tap_drill_mm": 28.0 },
+    "M30x1.5": { "nominal_mm": 30.0, "pitch_mm": 1.5,  "tap_drill_mm": 28.5 },
+    "M36x3":   { "nominal_mm": 36.0, "pitch_mm": 3.0,  "tap_drill_mm": 33.0 },
+    "M36x2":   { "nominal_mm": 36.0, "pitch_mm": 2.0,  "tap_drill_mm": 34.0 }
+  },
+  "iso965_1": {
+    "r40_values_um": [
+      18, 19, 20, 21.2, 22.4, 23.6, 25, 26.5, 28, 30, 31.5, 33.5, 35.5, 38,
+      40, 42.5, 45, 47.5, 50, 53, 56, 60, 63, 67, 71, 75, 80, 85, 90, 95,
+      100, 106, 112, 118, 125, 132, 140, 150, 160, 170, 180, 190, 200,
+      212, 224, 236, 250, 265, 280, 300, 315, 335, 355, 375, 400, 425,
+      450, 475, 500, 530, 560, 600, 630, 670, 710, 750, 800, 850, 900,
+      950, 1000, 1060, 1120, 1180, 1250
+    ],
+    "td2_r40_shift_from_grade6": {
+      "3": -12,
+      "4": -8,
+      "5": -4,
+      "6": 0,
+      "7": 4,
+      "8": 8,
+      "9": 12
+    },
+    "TD2_r40_shift_from_td2_grade6": {
+      "4": -3,
+      "5": 1,
+      "6": 5,
+      "7": 9,
+      "8": 13
+    },
+    "fundamental_deviations_um": {
+      "0.2":  { "e": null, "f": null, "g": -17, "h": 0, "G": 17, "H": 0 },
+      "0.25": { "e": null, "f": null, "g": -18, "h": 0, "G": 18, "H": 0 },
+      "0.3":  { "e": null, "f": null, "g": -18, "h": 0, "G": 18, "H": 0 },
+      "0.35": { "e": null, "f": -34,  "g": -19, "h": 0, "G": 19, "H": 0 },
+      "0.4":  { "e": null, "f": -34,  "g": -19, "h": 0, "G": 19, "H": 0 },
+      "0.45": { "e": null, "f": -35,  "g": -20, "h": 0, "G": 20, "H": 0 },
+      "0.5":  { "e": -50,  "f": -36,  "g": -20, "h": 0, "G": 20, "H": 0 },
+      "0.6":  { "e": -53,  "f": -36,  "g": -21, "h": 0, "G": 21, "H": 0 },
+      "0.7":  { "e": -56,  "f": -38,  "g": -22, "h": 0, "G": 22, "H": 0 },
+      "0.75": { "e": -56,  "f": -38,  "g": -22, "h": 0, "G": 22, "H": 0 },
+      "0.8":  { "e": -60,  "f": -38,  "g": -24, "h": 0, "G": 24, "H": 0 },
+      "1":    { "e": -60,  "f": -40,  "g": -26, "h": 0, "G": 26, "H": 0 },
+      "1.25": { "e": -63,  "f": -42,  "g": -28, "h": 0, "G": 28, "H": 0 },
+      "1.5":  { "e": -67,  "f": -45,  "g": -32, "h": 0, "G": 32, "H": 0 },
+      "1.75": { "e": -71,  "f": -48,  "g": -34, "h": 0, "G": 34, "H": 0 },
+      "2":    { "e": -71,  "f": -52,  "g": -38, "h": 0, "G": 38, "H": 0 },
+      "2.5":  { "e": -80,  "f": -58,  "g": -42, "h": 0, "G": 42, "H": 0 },
+      "3":    { "e": -85,  "f": -63,  "g": -48, "h": 0, "G": 48, "H": 0 },
+      "3.5":  { "e": -90,  "f": -70,  "g": -53, "h": 0, "G": 53, "H": 0 },
+      "4":    { "e": -95,  "f": -75,  "g": -60, "h": 0, "G": 60, "H": 0 },
+      "4.5":  { "e": -100, "f": -80,  "g": -63, "h": 0, "G": 63, "H": 0 },
+      "5":    { "e": -106, "f": -85,  "g": -71, "h": 0, "G": 71, "H": 0 },
+      "5.5":  { "e": -112, "f": -90,  "g": -75, "h": 0, "G": 75, "H": 0 },
+      "6":    { "e": -118, "f": -95,  "g": -80, "h": 0, "G": 80, "H": 0 }
+    },
+    "Td_external_major_um": {
+      "0.2":  { "4": 36,  "6": 56,  "8": null },
+      "0.25": { "4": 42,  "6": 67,  "8": null },
+      "0.3":  { "4": 48,  "6": 75,  "8": null },
+      "0.35": { "4": 53,  "6": 85,  "8": null },
+      "0.4":  { "4": 60,  "6": 95,  "8": null },
+      "0.45": { "4": 63,  "6": 100, "8": null },
+      "0.5":  { "4": 67,  "6": 106, "8": null },
+      "0.6":  { "4": 80,  "6": 125, "8": null },
+      "0.7":  { "4": 90,  "6": 140, "8": null },
+      "0.75": { "4": 90,  "6": 140, "8": null },
+      "0.8":  { "4": 95,  "6": 150, "8": 236 },
+      "1":    { "4": 112, "6": 180, "8": 280 },
+      "1.25": { "4": 132, "6": 212, "8": 335 },
+      "1.5":  { "4": 150, "6": 236, "8": 375 },
+      "1.75": { "4": 170, "6": 265, "8": 425 },
+      "2":    { "4": 180, "6": 280, "8": 450 },
+      "2.5":  { "4": 212, "6": 335, "8": 530 },
+      "3":    { "4": 236, "6": 375, "8": 600 },
+      "3.5":  { "4": 265, "6": 425, "8": 670 },
+      "4":    { "4": 300, "6": 475, "8": 750 },
+      "4.5":  { "4": 315, "6": 500, "8": 800 },
+      "5":    { "4": 335, "6": 530, "8": 850 },
+      "5.5":  { "4": 355, "6": 560, "8": 900 },
+      "6":    { "4": 375, "6": 600, "8": 950 }
+    },
+    "TD1_internal_minor_um": {
+      "0.2":  { "4": 38,  "5": null, "6": null, "7": null, "8": null },
+      "0.25": { "4": 45,  "5": 56,   "6": 71,   "7": null, "8": null },
+      "0.3":  { "4": 53,  "5": 67,   "6": 85,   "7": null, "8": null },
+      "0.35": { "4": 63,  "5": 80,   "6": 100,  "7": null, "8": null },
+      "0.4":  { "4": 71,  "5": 90,   "6": 112,  "7": null, "8": null },
+      "0.45": { "4": 80,  "5": 100,  "6": 125,  "7": null, "8": null },
+      "0.5":  { "4": 90,  "5": 112,  "6": 140,  "7": 180,  "8": null },
+      "0.6":  { "4": 100, "5": 125,  "6": 160,  "7": 200,  "8": null },
+      "0.7":  { "4": 112, "5": 140,  "6": 180,  "7": 224,  "8": null },
+      "0.75": { "4": 118, "5": 150,  "6": 190,  "7": 236,  "8": null },
+      "0.8":  { "4": 125, "5": 160,  "6": 200,  "7": 250,  "8": 315 },
+      "1":    { "4": 150, "5": 190,  "6": 236,  "7": 300,  "8": 375 },
+      "1.25": { "4": 170, "5": 212,  "6": 265,  "7": 335,  "8": 425 },
+      "1.5":  { "4": 190, "5": 236,  "6": 300,  "7": 375,  "8": 475 },
+      "1.75": { "4": 212, "5": 265,  "6": 335,  "7": 425,  "8": 530 },
+      "2":    { "4": 236, "5": 300,  "6": 375,  "7": 475,  "8": 600 },
+      "2.5":  { "4": 280, "5": 355,  "6": 450,  "7": 560,  "8": 710 },
+      "3":    { "4": 315, "5": 400,  "6": 500,  "7": 630,  "8": 800 },
+      "3.5":  { "4": 355, "5": 450,  "6": 560,  "7": 710,  "8": 900 },
+      "4":    { "4": 375, "5": 475,  "6": 600,  "7": 750,  "8": 950 },
+      "4.5":  { "4": 425, "5": 530,  "6": 670,  "7": 850,  "8": 1060 },
+      "5":    { "4": 450, "5": 560,  "6": 710,  "7": 900,  "8": 1120 },
+      "5.5":  { "4": 475, "5": 600,  "6": 750,  "7": 950,  "8": 1180 },
+      "6":    { "4": 500, "5": 630,  "6": 800,  "7": 1000, "8": 1250 }
+    },
+    "Td2_grade6_by_step_and_pitch_um": [
+      {
+        "lower_excl": 0.99,
+        "upper_incl": 1.4,
+        "pitches": { "0.2": 45, "0.25": 50, "0.3": 53 }
+      },
+      {
+        "lower_excl": 1.4,
+        "upper_incl": 2.8,
+        "pitches": { "0.2": 48, "0.25": 53, "0.35": 63, "0.4": 67, "0.45": 71 }
+      },
+      {
+        "lower_excl": 2.8,
+        "upper_incl": 5.6,
+        "pitches": { "0.25": 56, "0.35": 67, "0.5": 75, "0.6": 85, "0.7": 90, "0.75": 90, "0.8": 95 }
+      },
+      {
+        "lower_excl": 5.6,
+        "upper_incl": 11.2,
+        "pitches": { "0.5": 85, "0.75": 100, "1": 112, "1.25": 118, "1.5": 132 }
+      },
+      {
+        "lower_excl": 11.2,
+        "upper_incl": 22.4,
+        "pitches": { "0.75": 106, "1": 118, "1.25": 132, "1.5": 140, "1.75": 150, "2": 160, "2.5": 170 }
+      },
+      {
+        "lower_excl": 22.4,
+        "upper_incl": 45.0,
+        "pitches": { "1": 125, "1.5": 150, "2": 170, "2.5": 180, "3": 200, "3.5": 212, "4": 224, "4.5": 236 }
+      },
+      {
+        "lower_excl": 45.0,
+        "upper_incl": 90.0,
+        "pitches": { "1.5": 160, "2": 180, "3": 212, "4": 236, "5": 250, "5.5": 265, "6": 280 }
+      }
+    ],
+    "common_fit_classes": {
+      "6H/6g": "Standard general-purpose medium-grade metric thread fit with small clearance allowance (es_g) for easy assembly and thin plating.",
+      "6H/6h": "Medium-grade metric thread fit with zero fundamental deviation (no allowance) for precision locating/uncoated fasteners.",
+      "7H/6g": "Coarse internal / medium external fit for blind holes, difficult-to-tap materials, or long thread engagement (L).",
+      "6G/6e": "Large-allowance fit for hot-dip galvanized or thick protective coatings and dirty/corrosive environments.",
+      "5H/4h": "Close/precision fit for high-accuracy assemblies with minimal flank play."
+    }
+  }
+}
