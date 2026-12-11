@@ -1,140 +1,414 @@
 ﻿# mech-standards
 
-**Neuro-Symbolic Mechanical Drawing Standards Core (TCVN / ISO / ASME)** — deterministic tolerance engine, verified SQLite/JSON standards knowledge base, Hybrid FTS5 BM25 clause search, CLI, MCP stdio server, and packaged AI Skill.
+**Deterministic Neuro-Symbolic Mechanical Drawing Standards Engine (TCVN / ISO GPS / ASME Y14.5-2018)** — exact limits and fits solver, general tolerance tables, GD&T feature control frame verifier, verified SQLite/JSON standards registry with Hybrid FTS5 BM25 clause search, CLI, MCP stdio server, and packaged AI Skill.
 
-> **Core Principle:** LLMs must never guess tolerance table numbers, GD&T rules, or standard validity from memory. All numerical lookups, standard resolution, and GD&T validations execute deterministically in Python against verified structured datasets.
+[![Python 3.13+](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![MCP 2.x](https://img.shields.io/badge/MCP-2.x-111827)](https://modelcontextprotocol.io/)
+[![Standards: TCVN · ISO GPS · ASME Y14.5-2018](https://img.shields.io/badge/Standards-TCVN%20%C2%B7%20ISO%20GPS%20%C2%B7%20ASME%20Y14.5--2018-0B5394)](#supported-standards--high-risk-code-traps)
+[![Tests: 149/149 Passing](https://img.shields.io/badge/Tests-149%2F149%20Passing-16A34A)](#verification--golden-benchmark)
+[![Lint: Ruff Clean](https://img.shields.io/badge/Lint-Ruff%20Clean-16A34A)](#verification--golden-benchmark)
+[![License: MIT](https://img.shields.io/badge/License-MIT-4B5563)](pyproject.toml)
 
-## Features
+---
 
-- **Exact ISO 286-1:2010 / ISO 286-2:2010 / TCVN 2244–2245:1999 Engine (`iso286.py`)**
-  - Full `IT01..IT18` Table 1 values across `> 0` up to `3150 mm` (strict `(lower, upper]` interval boundaries).
-  - Exact shaft fundamental deviations (`a..zc`) and hole fundamental deviations (`A..ZC`), including ISO 286-1 **$\Delta$ rules** (`K, M, N <= IT8`, `P..ZC <= IT7`), `<= 3 mm` ($\Delta = 0$) rules, `J6/J7/J8`, `j5..j8`, `N9..N18`, and the `M6 (250..315] ES = -9 μm` footnote exception.
-  - Fit solver (`H7/g6`, `H7/k6`, `H7/p6`, shaft-basis `K7/h6`, etc.) with exact clearances, interferences, fit classification, and fit basis.
-- **Exact General Tolerances (`TCVN 2263-1:2007` / `ISO 2768-1` & `TCVN 2263-2:2007` / `ISO 2768-2`)**
-  - Linear, external radii/chamfers, angular (`f, m, c, v`), plus straightness/flatness, perpendicularity, symmetry, and circular runout (`H, K, L`) with automatic **`ISO 22081:2021` withdrawal warning**.
-- **Verified Standards Registry & Trap Detector (`standards_registry.json` + SQLite)**
-  - Resolves TCVN, ISO, ASME, and BS standards with Vietnam validity status, ISO equivalents, latest ISO editions, replacements, and code-trap warnings (`TCVN 3743` vs `3746`, `TCVN 7573` vs `3824`, `TCVN 7582`, `TCVN 7584`, `TCVN 2244-1/2`, `TCVN 2-74`, `TCVN 2511:1995`, `ISO 2768-2`).
-- **Deterministic GD&T Frame Verifier (`ISO GPS` vs `ASME Y14.5-2018 (R2024)`)**
-  - Enforces ISO 8015 Independency (`Ⓔ` override, 14 characteristics) vs ASME Rule #1 Envelope (`Ⓘ` override, 12 characteristics — rejects removed `concentricity` & `symmetry`), datum policies, `Ø` zone compatibility, and `MMR/LMR/RPR` vs `MMC/LMC`.
-- **Cone/Taper Calculator (`ISO 3040:2016`), Bonus Tolerance & Virtual Condition (`ISO 2692:2021`), Surface Texture (`TCVN 5707/5120/2511` & `ISO 21920-1..3:2021`)**.
-- **Hybrid SQLite FTS5 BM25 Clause Search**
-  - Unicode diacritic-insensitive tokenization (`unicode61 remove_diacritics 2`) supporting Vietnamese & English queries, exact standard-code boosting, and system filtering (`TCVN/ISO`, `ASME`, `BS`).
-- **CLI (`mech-standards`), MCP Stdio Server (`mech-standards-mcp`), and Packaged AI Skill (`skill/mechanical-drawing-standards/`)**.
+## Overview & Neuro-Symbolic Rationale
 
-## Installation (`uv` + Python 3.13)
+General-purpose language models frequently miscalculate `ISO 286` interval boundaries, omit hole $\Delta$-rule shifts, confuse Vietnamese TCVN codes with non-mechanical standards, and conflate `ISO 8015` Independency with `ASME Y14.5` Rule #1 Envelope requirements. `mech-standards` eliminates table recall and regulatory hallucination by routing every numerical lookup, tolerance validation, and standard-code resolution through deterministic Python code backed by structured JSON/SQLite datasets.
+
+| Capability | Raw LLM Prompting | Pure Vector RAG | Neuro-Symbolic `mech-standards` |
+|---|---|---|---|
+| **ISO 286 / TCVN 2245 Numerical Accuracy** | Approximate; frequent step-boundary and $\Delta$-rule errors | Chunk-splitting degrades multi-column tolerance tables | **100% deterministic** across `> 0` to `3150 mm`, `IT01–IT18`, `a–zc` / `A–ZC`, and footnote exceptions |
+| **General Tolerances (`ISO 2768` / `TCVN 2263`)** | Often confuses Part 1 (`f, m, c, v`) and Part 2 (`H, K, L`) | Retrieves text without enforcing `(lower, upper]` ranges | Exact tabulated lookup + automatic **`ISO 22081:2021` withdrawal warning** on Part 2 |
+| **Standard Validity & Code Traps** | Frequently hallucinates non-existent or wrong-domain TCVN numbers | Semantic similarity collides on numeric code prefixes | Verified **66-standard registry** flagging traps (`TCVN 3743`, `7573`, `7582`, `7584`, `2244-1`) and superseded editions |
+| **GD&T Governing System Separation** | Blends ISO GPS and ASME Y14.5 rules | Cannot execute structural FCF rule checks | Strict **`ISO 8015:2011` Independency** (14 characteristics) vs **`ASME Y14.5-2018` Rule #1** (12 characteristics; rejects removed `concentricity` & `symmetry`) |
+| **Bilingual Clause Citation (EN / VI)** | Unverifiable clause references | Weak exact-code recall and Vietnamese diacritic sensitivity | **Hybrid SQLite FTS5 `bm25()`** with exact standard-code boosting and Vietnamese `đ/Đ` diacritic folding |
+
+### Deterministic Mathematical Formulations
+
+Core engineering calculations execute explicitly in [`iso286.py`](src/mech_standards/iso286.py) and [`engine.py`](src/mech_standards/engine.py):
+
+$$
+ES(\text{hole}) = -ei(\text{shaft}) + \Delta, \quad \Delta = IT _ n - IT _ {n-1} \quad (\text{ISO 286-1 for } K, M, N \le IT8;\; P\text{..}ZC \le IT7;\; 3 < D \le 500\text{ mm})
+\cr
+C = \frac{D - d}{L} = 2 \tan\!\left(\frac{\alpha}{2}\right), \quad S _ {\text{slope}} = \frac{C}{2} = \tan\!\left(\frac{\alpha}{2}\right) \quad (\text{ISO 3040:2016})
+\cr
+t _ {\text{total}} = t _ {\text{geo}} + \text{Bonus}, \quad \text{MMVC} _ {\text{hole}} = D _ {\min} - t _ {\text{geo}}, \quad \text{MMVC} _ {\text{shaft}} = D _ {\max} + t _ {\text{geo}} \quad (\text{ISO 2692:2021})
+$$
+
+---
+
+## Architecture
+
+`mech-standards` is organized into three decoupled layers: client interfaces (AI agents, IDEs, and terminal CLI), protocol adapters (MCP stdio server and AI Skill instructions), and the deterministic Python calculation engine plus SQLite/JSON knowledge base.
+
+```mermaid
+flowchart LR
+    subgraph L1["Layer 1: Clients & Agents"]
+        IDE["AI Agent / IDE (Claude Desktop, Cursor, VS Code, Orca)"]
+        CLI["Terminal / Automation (mech-standards CLI)"]
+    end
+
+    subgraph L2["Layer 2: Protocol & Skill Interface"]
+        MCP["MCP Stdio Server: mech-standards-mcp (9 Tools, 2 Resources, 1 Prompt)"]
+        SKILL["AI Skill Protocol (SKILL.md + Standards Matrix + ISO vs ASME Rules)"]
+    end
+
+    subgraph L3["Layer 3: Deterministic Engine & Knowledge Base"]
+        ISO286["iso286.py (Exact ISO 286-1/2 & TCVN 2244-2245 Solver)"]
+        ENGINE["engine.py (9 Deterministic Lookup & Verification Functions)"]
+        DB["SQLite + JSON Knowledge Base (66 Standards, 27 Clauses, FTS5 bm25)"]
+    end
+
+    IDE -->|"JSON-RPC over stdio"| MCP
+    SKILL -.->|"Enforces tool-first protocol"| IDE
+    CLI -->|"Direct Python invocation"| ENGINE
+    MCP -->|"Tool dispatch"| ENGINE
+    ENGINE --> ISO286
+    ENGINE --> DB
+```
+
+---
+
+## Live Engineering Verification Example (L-Bracket — TCVN / ISO GPS)
+
+The A3 engineering drawing below (`BV-CK-LBR-01`, *Giá đỡ chữ L*, Material: C45 / S45C steel, Scale `1:1`, First-Angle Projection Method E per `TCVN 7582-2:2006`) is verified end-to-end using deterministic `mech-standards` MCP tool calls.
+
+![L-Bracket Engineering Drawing (TCVN / ISO GPS, A3, 1:1)](docs/assets/l-bracket-tcvn-iso.svg)
+
+### Deterministic MCP Verification Summary
+
+| Drawing Feature / Callout | MCP Tool Call | Verified Deterministic Output | Governing Standard |
+|---|---|---|---|
+| **Precision Bore `Ø20 H7`** | `lookup_tolerance_zone(20, "H7")` | `ES = +21 μm`, `EI = 0 μm`; limits `20.000–20.021 mm` (`IT7 = 21 μm`, step `(18, 30]`) | `TCVN 2245:1999` / `ISO 286-2:2010` |
+| **Recommended Pin Fit `Ø20 H7/g6`** | `lookup_fit(20, "H7/g6")` | **Clearance** (*Lắp lỏng*, hole-basis): shaft `g6` = `-7 / -20 μm`; $S _ {\max} = 41\;\mu\text{m}$, $S _ {\min} = 7\;\mu\text{m}$, $T _ f = 34\;\mu\text{m}$ | `TCVN 2244–2245:1999` / `ISO 286-1/2:2010` |
+| **General Linear & Fillet Tolerances (`m`)** | `lookup_general_tolerance(D, "m", category)` | `(30, 120]` (`100, 80, 65, 60, 50, 36`): `±0.3 mm`; `(6, 30]` (`12, 11`): `±0.2 mm`; `R8` chamfer/radius `(6, ∞)`: `±1.0 mm` | `TCVN 2263-1:2007` / `ISO 2768-1:1989` |
+| **General Geometrical Tolerances (`K`)** | `lookup_general_tolerance(80, "K", category)` | Flatness `(30, 100]`: `0.2 mm`; Perpendicularity `(0, 100]`: `0.4 mm` — **Warning:** `ISO 2768-2:1989` withdrawn at ISO level; use `ISO 22081:2021` for new international GPS drawings | `TCVN 2263-2:2007` / `ISO 22081:2021` |
+| **GD&T Frames (3 Verified Callouts)** | `verify_gdt_frame(..., system="ISO")` | `[ ⏥ \| 0.05 ]` (Datum A surface) → `valid: true`; `[ ⊥ \| 0.05 \| A ]` (Datum B surface) → `valid: true`; `[ ⊥ \| Ø0.03 Ⓜ \| B ]` (Bore axis at MMR) → `valid: true` | `TCVN 5906:2007` / `ISO 1101:2017` / `ISO 8015:2011` |
+| **MMR Bonus Tolerance (`Ø20.015 mm` actual)** | `calc_bonus_tolerance("hole", 20.0, 20.021, 20.015, 0.03, "M", "ISO")` | `MMS = 20.000 mm`, `Bonus = +0.015 mm`, total allowable perpendicularity `Ø0.045 mm`, **`MMVC = 19.970 mm`** | `ISO 2692:2021` |
+| **Surface Texture (`Ra 1.6` & `Ra 6.3`)** | `lookup_surface_texture(ra_um=1.6)` & `(ra_um=6.3)` | `Ra 1.6` (`N7`, $l _ r = 0.8\text{ mm}$, $l _ n = 4.0\text{ mm}$); `Ra 6.3` (`N9`, $l _ r = 2.5\text{ mm}$, $l _ n = 12.5\text{ mm}$) — **Note:** `ISO 21920-1:2021` defaults to **max-rule** (replacing `ISO 1302` 16%-rule) | `TCVN 5707:2007` / `ISO 21920-1/2/3:2021` |
+
+---
+
+## Supported Standards & High-Risk Code Traps
+
+The registry stores **66 verified standards** across Vietnam (VSQI / TCVN), ISO TC 10 / TC 213, ASME Y14, and BSI frameworks, paired with **27 curated bilingual clauses** indexed in SQLite FTS5.
+
+### Verified Standards Coverage Matrix
+
+| Domain | Primary / Active TCVN | VN Status | ISO Equivalent | Latest ISO / International Edition | Notes |
+|---|---|---|---|---|---|
+| **Sheet Sizes & Layout** | `TCVN 7285:2003` | `active` | `ISO 5457:1999` | `ISO 5457:2017` | Replaces `TCVN 2:1974` (`TCVN 2-74`) |
+| **Title Blocks & Parts Lists** | `TCVN 3821:2008`, `TCVN 3824:2008`, `TCVN 7287:2003` | `active` | `ISO 7200:2004`, `ISO 7573:1983`, `ISO 6433:1981` | `ISO 7200:2004`, `ISO 7573:2008`, `ISO 6433:2012` | Title blocks, BOM tables, item references |
+| **Scales & Lettering** | `TCVN 7286:2003`, `TCVN 7284-0/2:2003`, `7284-5:2005` | `active` | `ISO 5455:1979`, `ISO 3098-0/2/5` | `ISO 5455:1979`, `ISO 3098-1:2015` | Type A/B CAD lettering |
+| **Lines, Views, Cuts & Sections** | `TCVN 8-1:2015`, `8-20/22/24:2002`, `8-30/34/40/44/50` | `active` | `ISO 128-1/20/22/24/30/34/40/44/50` | `ISO 128-2:2022`, `ISO 128-3:2022` | Consolidated at ISO level |
+| **Projection & Dimensioning** | `TCVN 7582-1..4:2006`, `TCVN 7583-1:2006` | `active` | `ISO 5456-1..4:1996`, `ISO 129-1:2004` | `ISO 5456-1..4:1996`, `ISO 129-1:2018` | `TCVN 7583-1:2006` replaces `TCVN 5705:1993` |
+| **Machine Elements & Welds** | `TCVN 5907:1995`, `TCVN 13:2008`, `TCVN 14-1/2:2008`, `TCVN 3746:1983`, `TCVN 4367:1986` | `active` / `legacy_active` | `ISO 6410-1`, `ISO 2203`, `ISO 2162-1/2` | `ISO 6410-1:2021`, `ISO 2553:2019`, `ISO 3040:2016` | Threads, gears, springs, welding symbols, cones/tapers |
+| **Limits & Fits** | `TCVN 2244:1999`, `TCVN 2245:1999` | `active` | `ISO 286-1:1988`, `ISO 286-2:1988` | `ISO 286-1:2010`, `ISO 286-2:2010` | Exact `IT01–IT18` and `a–zc` / `A–ZC` up to `3150 mm` |
+| **General Tolerances** | `TCVN 2263-1:2007`, `TCVN 2263-2:2007` | `active` | `ISO 2768-1:1989`, `ISO 2768-2:1989` | `ISO 2768-1:1989`, **`ISO 22081:2021`** | `ISO 2768-2:1989` withdrawn at ISO level |
+| **GD&T (ISO GPS & ASME)** | `TCVN 5906:2007` | `active` | `ISO 1101:2004` | `ISO 1101:2017`, `ISO 5459:2024`, `ISO 8015:2011`, `ISO 2692:2021`, `ASME Y14.5-2018 (R2024)` | Full ISO vs ASME system enforcement; `BS 8888:2025` registered |
+| **Surface Texture** | `TCVN 5120:2007`, `TCVN 2511:2007`, `TCVN 5707:2007` | `active` | `ISO 4287:1997`, `ISO 12085:1996`, `ISO 1302:2002` | **`ISO 21920-1/2/3:2021`** | Replaces legacy `TCVN 2511:1995` (14 classes) |
+
+### High-Risk Standard Code Traps Automatically Flagged
+
+| Queried Code | Actual Meaning / Issue | Correct Replacement / Target Standard |
+|---|---|---|
+| `TCVN 3743:1983` | Industrial artificial lighting (`non_mechanical_trap`) | Welding symbols: `TCVN 3746:1983` / `ISO 2553:2019` |
+| `TCVN 7573:2006` | Hot-rolled carbon steel sheet (`ISO 16160:2005`, `non_mechanical_trap`) | Parts list (`ISO 7573`): `TCVN 3824:2008` |
+| `TCVN 7582-1..4:2006` | Projection methods (`ISO 5456-1..4`), frequently confused with Parts list | Parts list: `TCVN 3824:2008` |
+| `TCVN 7584:2006` | Cylindrical gear modules (`ISO 54:1996`), frequently confused with Cones | Cones & tapers: `ISO 3040:2016` / `TCVN 4367:1986` |
+| `TCVN 2244-1` / `TCVN 2244-2` | Non-existent VSQI split designations (`not_adopted`) | `TCVN 2244:1999` (Part 1) and `TCVN 2245:1999` (Part 2) |
+| `ISO 2768-2:1989` (`TCVN 2263-2:2007`) | **Withdrawn at ISO level** (active only for legacy VN drawings) | `ISO 22081:2021` (general profile tolerances to datum system) |
+| `TCVN 2-74`, `TCVN 2511:1995`, `TCVN 5705:1993` | **Superseded** legacy Vietnamese codes | `TCVN 7285:2003`, `TCVN 2511:2007` (`ISO 21920`), `TCVN 7583-1:2006` |
+
+---
+
+## Installation & Quick Start
+
+Requires Python `>= 3.11` (developed and verified on Python `3.13+`).
+
+### Global CLI & MCP Server Installation (`uv tool`)
+
+Install both `mech-standards` and `mech-standards-mcp` directly onto your `PATH`:
 
 ```bash
+uv tool install git+https://github.com/Dinameo/mech-standards.git
+```
+
+Verify installation:
+
+```bash
+mech-standards --version
+mech-standards fit 30 H7/g6
+```
+
+### Local Development Setup
+
+```bash
+git clone https://github.com/Dinameo/mech-standards.git
+cd mech-standards
 uv venv --python 3.13
 uv pip install -e ".[dev]"
 ```
 
-Run the test suite (including 80+ verified golden benchmarks and live MCP stdio verification):
+Run tests and linter:
 
 ```bash
-.venv/Scripts/pytest -v        # Windows
-# .venv/bin/pytest -v          # Linux/macOS
+# Linux / macOS
+.venv/bin/pytest -v
+.venv/bin/ruff check .
+
+# Windows
+.venv\Scripts\pytest -v
+.venv\Scripts\ruff check .
 ```
 
-## CLI Usage (`mech-standards`)
+---
+
+## CLI Usage & Verified Outputs
+
+The `mech-standards` CLI accepts a top-level `--format {json,compact,text}` flag (default: `json`) placed before the subcommand, plus an optional `build-db --rebuild` utility command to manage the cached SQLite FTS5 database.
+
+All outputs below were captured directly from executing `mech-standards --format compact <subcommand>`.
+
+### 1. Standard Code Resolution & Trap Detection (`resolve`)
 
 ```bash
-# Resolve standard code & trap checks
-mech-standards resolve "TCVN 3743"
-mech-standards resolve "TCVN 2244-1"
-mech-standards resolve "ISO 2768-2"
-
-# Exact ISO 286 / TCVN 2245 tolerance zone & fit lookups
-mech-standards zone 25 K7
-mech-standards fit 30 H7/g6
-mech-standards fit 50 H7 p6
-
-# General tolerances (TCVN 2263-1/2 / ISO 2768-1/2)
-mech-standards general 85 m --category linear
-mech-standards general 150 K --category perpendicularity
-
-# Taper / Cone geometry (ISO 3040:2016)
-mech-standards taper --D 40 --d 30 --L 100
-mech-standards taper --ratio 1:10 --D 50 --L 80
-
-# MMR/LMR (MMC/LMC) bonus tolerance & virtual condition
-mech-standards bonus --type hole --min 20.0 --max 20.021 --actual 20.015 --geo 0.05 --modifier M --system ISO
-
-# GD&T feature control frame validation
-mech-standards gdt concentricity 0.05 --system ASME --datums A --diameter
-mech-standards gdt position 0.1 --system ISO --datums A B --diameter --modifier M
-
-# Surface texture (TCVN 5707/5120/2511 & ISO 21920)
-mech-standards surface --ra 1.6
-mech-standards surface --legacy-class 7
-
-# Hybrid FTS5 BM25 clause search
-mech-standards search "ISO 2768-2 withdrawal" --system ISO
-mech-standards search "concentricity removed" --system ASME
+mech-standards --format compact resolve "TCVN 3743"
 ```
 
-## MCP Stdio Server Registration (`mech-standards-mcp`)
+```json
+{"found":true,"match_type":"alias","query":"TCVN 3743","standard":{"code":"TCVN 3743:1983","year":"1983","title_vi":"Chiếu sáng nhân tạo các nhà công nghiệp và công trình công nghiệp","title_en":"Artificial lighting for industrial buildings and facilities (NON-MECHANICAL TRAP)","domain":"non_mechanical","system":"NON_MECHANICAL","status_vn":"non_mechanical_trap","iso_equivalent":null,"latest_iso":null,"iso_status":"not_applicable","replaces":[],"replaced_by":[],"aliases":["TCVN 3743","TCVN 3743-83"],"warnings":["NON-MECHANICAL TRAP: TCVN 3743:1983 is Industrial Artificial Lighting, NOT welding symbols! For welding symbols use TCVN 3746:1983 (legacy active) or ISO 2553:2019."],"official_urls":[]},"related":[]}
+```
 
-Register `mech-standards-mcp` in any MCP-compatible client (e.g., Claude Desktop, Cursor, Orca, Antigravity):
+### 2. ISO 286 / TCVN 2245 Tolerance Zone Lookup (`zone`)
+
+```bash
+mech-standards --format compact zone 25 K7
+```
+
+```json
+{"nominal_mm":25.0,"zone":"K7","feature_type":"hole","letter":"K","grade":"IT7","it_um":21,"upper_um":6,"lower_um":-15,"upper_mm":0.006,"lower_mm":-0.015,"max_size_mm":25.006,"min_size_mm":24.985,"mean_size_mm":24.9955,"delta_um":8,"main_step_mm":"(18, 30]","sub_step_mm":"(24, 30]","notes":["ISO 286-1 Delta rule applied: ES = -ei(k) + Delta = -2 + 8 = 6 um."],"standards":{"tcvn":["TCVN 2244:1999","TCVN 2245:1999"],"iso":["ISO 286-1:2010","ISO 286-2:2010"]}}
+```
+
+### 3. Hole-Shaft Fit Solver (`fit`)
+
+```bash
+mech-standards --format compact fit 30 H7/g6
+```
+
+```json
+{"nominal_mm":30.0,"fit":"H7/g6","fit_type":"clearance","fit_type_vi":"Lắp lỏng","fit_basis":"hole_basis","hole":{"nominal_mm":30.0,"zone":"H7","feature_type":"hole","letter":"H","grade":"IT7","it_um":21,"upper_um":21,"lower_um":0,"upper_mm":0.021,"lower_mm":0.0,"max_size_mm":30.021,"min_size_mm":30.0,"mean_size_mm":30.0105,"delta_um":0,"main_step_mm":"(18, 30]","sub_step_mm":"(24, 30]","notes":[],"standards":{"tcvn":["TCVN 2244:1999","TCVN 2245:1999"],"iso":["ISO 286-1:2010","ISO 286-2:2010"]}},"shaft":{"nominal_mm":30.0,"zone":"g6","feature_type":"shaft","letter":"g","grade":"IT6","it_um":13,"upper_um":-7,"lower_um":-20,"upper_mm":-0.007,"lower_mm":-0.02,"max_size_mm":29.993,"min_size_mm":29.98,"mean_size_mm":29.9865,"delta_um":0,"main_step_mm":"(18, 30]","sub_step_mm":"(24, 30]","notes":[],"standards":{"tcvn":["TCVN 2244:1999","TCVN 2245:1999"],"iso":["ISO 286-1:2010","ISO 286-2:2010"]}},"max_clearance_um":41,"min_clearance_um":7,"max_interference_um":0,"min_interference_um":0,"max_clearance_mm":0.041,"min_clearance_mm":0.007,"max_interference_mm":0.0,"min_interference_mm":0.0,"fit_tolerance_um":34,"standards":{"tcvn":["TCVN 2244:1999","TCVN 2245:1999"],"iso":["ISO 286-1:2010","ISO 286-2:2010"]}}
+```
+
+### 4. General Tolerances (`general`)
+
+```bash
+mech-standards --format compact general 150 K --category perpendicularity
+```
+
+```json
+{"nominal_mm":150.0,"category":"perpendicularity","part":2,"tolerance_class":"K","range_mm":"(100.0, 300.0]","unit":"mm","standard_vn":"TCVN 2263-2:2007 (ISO 2768-2:1989)","warnings":["ISO 2768-2:1989 was WITHDRAWN at ISO level and replaced by ISO 22081:2021. TCVN 2263-2:2007 remains active in Vietnam for legacy drawings, but new international ISO GPS drawings must use ISO 22081:2021."],"tolerance_mm":0.6,"tolerance_display":"0.6 mm"}
+```
+
+### 5. Cone / Taper Geometry (`taper`)
+
+```bash
+mech-standards --format compact taper --D 40 --d 30 --L 100
+```
+
+```json
+{"large_diameter_mm":40.0,"small_diameter_mm":30.0,"length_mm":100.0,"taper_ratio":0.1,"taper_ratio_1_to_k":"1:10","slope":0.05,"slope_1_to_k":"1:20","included_angle_deg":5.72481,"included_angle_dms":"5° 43' 29.32\"","half_angle_deg":2.862405,"half_angle_dms":"2° 51' 44.66\"","standards":{"iso":["ISO 3040:2016","ISO 1119:2011"],"tcvn_legacy":["TCVN 4367:1986","TCVN 135:1963"]}}
+```
+
+### 6. MMR / LMR Bonus Tolerance & Virtual Condition (`bonus`)
+
+```bash
+mech-standards --format compact bonus --type hole --min 20.0 --max 20.021 --actual 20.015 --geo 0.03 --modifier M --system ISO
+```
+
+```json
+{"system":"ISO","feature_type":"hole","modifier":"M","modifier_label":"MMR","min_size_mm":20.0,"max_size_mm":20.021,"mms_mm":20.0,"lms_mm":20.021,"actual_size_mm":20.015,"in_size_spec":true,"stated_geometric_tolerance_mm":0.03,"bonus_tolerance_mm":0.015,"max_possible_bonus_mm":0.021,"total_allowable_geometric_tolerance_mm":0.045,"virtual_condition_mm":19.97,"virtual_condition_label":"MMVC","warnings":[],"standard":"ISO 2692:2021"}
+```
+
+### 7. GD&T Feature Control Frame Validation (`gdt`)
+
+```bash
+mech-standards --format compact gdt concentricity 0.05 --system ASME --datums A --diameter
+```
+
+```json
+{"valid":false,"system":"ASME","default_principle":"Rule #1 (Envelope Principle) — perfect form at MMC is required by default for regular Features of Size.","principle_override":"Independency symbol Ⓘ overrides Rule #1.","characteristic":"concentricity","symbol":"◎","name_vi":"Độ đồng tâm / đồng trục","category":"location","tolerance_mm":0.05,"diameter_zone":true,"material_modifiers":[],"extra_modifiers":[],"datums":["A"],"applied_to":"feature_of_size","errors":["REMOVED in ASME Y14.5-2018 (R2024): Concentricity was eliminated in ASME Y14.5-2018. Use Position (⌖), Circular Runout (↗), or Total Runout (⌰) instead."],"warnings":[],"governing_standards":["ASME Y14.5-2018 (R2024)"]}
+```
+
+### 8. Surface Texture Lookup (`surface`)
+
+```bash
+mech-standards --format compact surface --ra 1.6
+```
+
+```json
+{"standards_vn":["TCVN 5120:2007 (ISO 4287:1997)","TCVN 2511:2007 (ISO 12085:1996)","TCVN 5707:2007 (ISO 1302:2002)"],"latest_iso":["ISO 21920-1:2021","ISO 21920-2:2021","ISO 21920-3:2021"],"warnings":["ISO 1302:2002, ISO 4287:1997, ISO 4288:1996, and ISO 12085:1996 were withdrawn and replaced by ISO 21920-1/2/3:2021. Note that ISO 21920-1:2021 defaults to max-rule rather than ISO 1302's 16%-rule unless explicitly specified. Legacy TCVN 2511:1995 (14 roughness classes) is SUPERSEDED."],"ra_query_um":1.6,"nearest_preferred_ra_um":1.6,"nearest_n_grade":"N7","cutoff_and_evaluation_mm":{"lr_mm":0.8,"ln_mm":4.0},"capable_processes":["die_casting","drilling","milling","turning","boring","reaming","broaching","grinding"]}
+```
+
+### 9. Hybrid FTS5 BM25 Clause Search (`search`)
+
+```bash
+mech-standards --format compact search "ISO 2768-2 withdrawal" --system TCVN/ISO --limit 2
+```
+
+```json
+{"query":"ISO 2768-2 withdrawal","system_filter":"TCVN/ISO","domain_filter":null,"extracted_codes":["ISO 2768-2"],"total_hits":24,"results":[{"clause_id":"TCVN-2263-2-2007-ISO-22081","standard_code":"TCVN 2263-2:2007","iso_code":"ISO 2768-2:1989","clause_ref":"Withdrawal Notice & ISO 22081:2021","system":"TCVN/ISO","domain":"general_tolerances","title":"General geometrical tolerances H/K/L and ISO 2768-2 withdrawal by ISO 22081:2021 (Dung sai chung hình học không ghi dung sai riêng và thay thế ISO 22081)","content":"TCVN 2263-2:2007 (ISO 2768-2:1989) quy định dung sai chung hình học cho các yếu tố không ghi dung sai riêng (không chỉ dẫn dung sai riêng) với các cấp H, K, L for straightness/flatness, perpendicularity, symmetry, and circular run-out (H=0.1, K=0.2, L=0.5 mm, independent of nominal size). CRITICAL: ISO 2768-2:1989 was WITHDRAWN at ISO level and replaced by ISO 22081:2021, which uses general surface profile tolerances relative to an explicit datum system rather than H/K/L tables.","bm25_raw":-8.6704,"code_boost":15.0,"score":23.6704},{"clause_id":"TCVN-2263-1-2007-4","standard_code":"TCVN 2263-1:2007","iso_code":"ISO 2768-1:1989","clause_ref":"Tables 1-3","system":"TCVN/ISO","domain":"general_tolerances","title":"General tolerances for linear and angular dimensions (Dung sai chung không ghi dung sai riêng cho kích thước dài và góc)","content":"TCVN 2263-1:2007 (ISO 2768-1:1989; parallel TCVN 7294-1:2003) quy định dung sai chung cho các kích thước dài và góc không ghi dung sai riêng (không chỉ dẫn dung sai riêng). Defines four tolerance classes: f (fine), m (medium), c (coarse), and v (very coarse) for linear dimensions (0.5 to 4000 mm), external radii and chamfer heights (from 0.5 mm), and angular dimensions (indexed by the length of the shorter side). Linear dimensions below 0.5 mm must be individually toleranced.","bm25_raw":-3.4253,"code_boost":0.0,"score":3.4253}]}
+```
+
+---
+
+## MCP Server Integration (`mech-standards-mcp`)
+
+The stdio MCP server (`src/mech_standards/mcp_server.py`) exposes **9 deterministic tools**, **2 JSON resources**, and **1 structured workflow prompt**. Validation errors propagate cleanly as MCP `ToolError` (`is_error: true`) with diagnostic messages.
+
+### Exposed MCP Capabilities
+
+| Type | Name / URI | Parameters / Format | Description |
+|---|---|---|---|
+| **Tool 1** | `resolve_standard` | `code_or_query: str` | Resolves TCVN / ISO / ASME / BS code, VN status, ISO equivalent, latest ISO edition, replacements, and code traps |
+| **Tool 2** | `lookup_tolerance_zone` | `nominal_mm: float`, `zone: str` | Exact ISO 286 / TCVN 2245 hole or shaft limit deviations (`μm` and `mm`), limits of size, and $\Delta$-rule notes |
+| **Tool 3** | `lookup_fit` | `nominal_mm: float`, `hole_or_fit: str`, `shaft_zone?: str` | Computes hole-shaft fit limits, max/min clearance or interference, fit class, and fit basis |
+| **Tool 4** | `lookup_general_tolerance` | `nominal_mm: float`, `tolerance_class: str`, `category?: str` | Tabulated `TCVN 2263-1/2` (`ISO 2768-1/2`) tolerances with automatic `ISO 22081:2021` Part 2 warning |
+| **Tool 5** | `calc_taper` | `large_diameter_mm?`, `small_diameter_mm?`, `length_mm?`, `taper_ratio?`, `included_angle_deg?`, `half_angle_deg?` | Solves cone/taper ratio `1:k`, slope, included angle, and half-angle per `ISO 3040:2016` / `TCVN 4367:1986` |
+| **Tool 6** | `calc_bonus_tolerance` | `feature_type`, `min_size_mm`, `max_size_mm`, `actual_size_mm`, `geometric_tolerance_mm`, `modifier?`, `system?` | Computes MMR/LMR (`ISO 2692:2021`) or MMC/LMC (`ASME Y14.5-2018`) bonus tolerance and virtual condition |
+| **Tool 7** | `verify_gdt_frame` | `characteristic`, `tolerance_mm`, `system?`, `datums?`, `diameter_zone?`, `material_modifier?`, `applied_to?`, `extra_modifiers?` | Validates GD&T feature control frame legality under ISO GPS vs ASME Y14.5-2018 (datum rules, `Ø` compatibility, modifiers) |
+| **Tool 8** | `lookup_surface_texture` | `ra_um?`, `n_grade?`, `legacy_tcvn_class?`, `process?`, `application?` | Returns cut-off/evaluation lengths ($l _ r / l _ n$), `N`-grades, legacy `TCVN 2511:1995` mapping, processes, and `ISO 21920` notices |
+| **Tool 9** | `search_standards_clauses` | `query: str`, `system?: str`, `domain?: str`, `limit?: int` | Hybrid SQLite FTS5 BM25 search with exact standard-code boosting and Vietnamese diacritic folding |
+| **Resource 1** | `mech-standards://registry/summary` | `application/json` | Complete machine-readable summary of all 66 registered standards and statuses |
+| **Resource 2** | `mech-standards://gdt/iso-vs-asme` | `application/json` | Structured rule comparison between ISO GPS (`ISO 8015` / `ISO 1101`) and `ASME Y14.5-2018 (R2024)` |
+| **Prompt 1** | `review_mechanical_drawing` | `system?: str`, `drawing_context?: str` | Structured neuro-symbolic drawing-review protocol enforcing governing-system confirmation and tool-first verification |
+
+### MCP Client Configuration (Claude Desktop, Cursor, VS Code, Generic Stdio)
+
+When installed globally on `PATH` (via `uv tool install`):
 
 ```json
 {
   "mcpServers": {
     "mech-standards": {
-      "command": "/absolute/path/to/.venv/Scripts/mech-standards-mcp.exe",
+      "command": "mech-standards-mcp",
       "args": []
     }
   }
 }
 ```
 
-Or run directly via Python module:
+When using a project virtual environment:
 
 ```json
 {
   "mcpServers": {
     "mech-standards": {
-      "command": "/absolute/path/to/.venv/Scripts/python.exe",
+      "command": "<path-to-venv>/mech-standards-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+Or via Python module execution:
+
+```json
+{
+  "mcpServers": {
+    "mech-standards": {
+      "command": "<path-to-venv>/python",
       "args": ["-m", "mech_standards.mcp_server"]
     }
   }
 }
 ```
 
-### Exposed MCP Tools (9)
-1. `resolve_standard`
-2. `lookup_tolerance_zone`
-3. `lookup_fit`
-4. `lookup_general_tolerance`
-5. `calc_taper`
-6. `calc_bonus_tolerance`
-7. `verify_gdt_frame`
-8. `lookup_surface_texture`
-9. `search_standards_clauses`
+### Orca CLI Registration
 
-Plus MCP resources (`mech-standards://registry/summary`, `mech-standards://gdt/iso-vs-asme`) and prompt (`review_mechanical_drawing`).
+```bash
+orca bot tools add mech-standards-mcp --name mech-standards
+```
 
-## Packaged AI Skill
+---
 
-The companion AI Skill lives in [`skill/mechanical-drawing-standards/`](skill/mechanical-drawing-standards/SKILL.md) with reference sheets:
-- [`skill/mechanical-drawing-standards/SKILL.md`](skill/mechanical-drawing-standards/SKILL.md)
-- [`skill/mechanical-drawing-standards/references/standards-matrix.md`](skill/mechanical-drawing-standards/references/standards-matrix.md)
-- [`skill/mechanical-drawing-standards/references/iso-vs-asme-rules.md`](skill/mechanical-drawing-standards/references/iso-vs-asme-rules.md)
+## AI Skill Protocol (`skill/mechanical-drawing-standards/`)
 
-## Project Layout
+The repository bundles a self-contained AI agent skill under [`skill/mechanical-drawing-standards/`](skill/mechanical-drawing-standards/SKILL.md):
+
+- [`SKILL.md`](skill/mechanical-drawing-standards/SKILL.md) — Mandatory four-step neuro-symbolic operating protocol:
+  1. Explicitly confirm the governing system (`TCVN/ISO 8015` vs `ASME Y14.5-2018`) before interpreting tolerances.
+  2. Prohibit guessing tolerance numbers, fit limits, or standard validity from memory; require calling the corresponding MCP tool or CLI subcommand.
+  3. Enforce 5-field citation formatting (TCVN code & year, Vietnam status, ISO equivalent, latest ISO edition, warnings).
+  4. Immediately flag high-risk code traps (`TCVN 3743`, `7573`, `7582`, `7584`, `2244-1`, `ISO 2768-2`, `ISO 1302`/`4287`).
+- [`references/standards-matrix.md`](skill/mechanical-drawing-standards/references/standards-matrix.md) — Verified TCVN ↔ ISO ↔ ASME reference matrix and trap lookup table.
+- [`references/iso-vs-asme-rules.md`](skill/mechanical-drawing-standards/references/iso-vs-asme-rules.md) — Concise ISO GPS vs ASME Y14.5-2018 rule comparison, datum policies, and bonus tolerance formulas.
+
+Copy or symlink `skill/mechanical-drawing-standards/` into your agent's skills directory (for example `.agents/skills/mechanical-drawing-standards/`) alongside the `mech-standards-mcp` server to enforce deterministic standards compliance automatically.
+
+---
+
+## Verification & Golden Benchmark
+
+Every release is verified against a **149-test deterministic benchmark and integration suite** and `ruff` static analysis:
+
+```bash
+pytest -v          # 149 passed
+ruff check .       # All checks passed!
+```
+
+| Verification Suite Category | Test Cases | Coverage Scope |
+|---|---|---|
+| **ISO 286 / TCVN 2244–2245 Limits & Fits** | 80 | `IT01–IT18` spot checks, 55 tolerance zone benchmarks (boundaries `3..3150 mm`, $\Delta$-rules, `M6 (250, 315]` footnote, `JS/js`, `J/j`, `cd/ef/fg`), 12 fit calculations, 12 invalid/swapped input rejections |
+| **General Tolerances (`TCVN 2263-1/2` / `ISO 2768-1/2`)** | 33 | Linear & chamfer/radius (`f, m, c, v`), angular arcminute limits, Part 2 (`H, K, L`) with `ISO 22081:2021` warning, out-of-range validation |
+| **Standards Registry & Code-Trap Detection** | 19 | Active, legacy-active, superseded, non-adopted, and non-mechanical trap resolution across TCVN, ISO, ASME, and BS |
+| **GD&T Frame Verifier (`ISO GPS` vs `ASME Y14.5-2018`)** | 4 | ASME removal of `concentricity` & `symmetry`, ISO retention, datum policies, `Ø` zone legality, `RPR`, `Ⓔ`/`Ⓘ` overrides, zero-tolerance modifiers |
+| **Bonus Tolerance, Taper & Surface Texture** | 3 | `ISO 2692` MMR/LMR & `ASME` MMC/LMC bonus + virtual condition, `ISO 3040` cone solver, `TCVN 5707` / `ISO 21920` cut-off lengths & legacy class mapping |
+| **Hybrid FTS5 BM25 Search & QA Regressions** | 7 | Exact-code boost, system filtering, 5-column `bm25()` weighting, Vietnamese `đ/Đ` folding parity, size-independent `ISO 2768-2` circular run-out (`> 0 mm`) |
+| **CLI Smoke & Live MCP Stdio Integration** | 3 | Subprocess CLI verification, live JSON-RPC stdio MCP handshake (`9 tools`, `2 resources`, `1 prompt`), informative `ToolError` propagation |
+| **Total** | **149** | **149/149 Passing · 0 Ruff Issues** |
+
+---
+
+## Project Structure & Official References
 
 ```text
-src/mech_standards/
-  __init__.py
-  iso286.py            # Exact ISO 286-1/2 (TCVN 2244-2245) limits & fits engine
-  db.py                # Deterministic SQLite builder + Hybrid FTS5 BM25 search
-  engine.py            # Unified 9-function deterministic engine
-  cli.py               # `mech-standards` CLI entrypoint
-  mcp_server.py        # `mech-standards-mcp` MCP stdio server
-  data/                # Verified JSON knowledge datasets
-skill/mechanical-drawing-standards/
-  SKILL.md
-  references/
-tests/
-  test_golden_benchmark.py
-  test_cli_and_mcp.py
+mech-standards/
+├── docs/
+│   └── assets/
+│       └── l-bracket-tcvn-iso.svg             # Standalone A3 TCVN / ISO GPS engineering drawing SVG
+├── skill/
+│   └── mechanical-drawing-standards/
+│       ├── SKILL.md                           # Neuro-symbolic agent protocol
+│       └── references/
+│           ├── standards-matrix.md            # Verified TCVN <-> ISO <-> ASME matrix
+│           └── iso-vs-asme-rules.md           # ISO 8015 vs ASME Y14.5-2018 rule sheet
+├── src/
+│   └── mech_standards/
+│       ├── __init__.py                        # Public Python API exports
+│       ├── iso286.py                          # Exact ISO 286-1/2 (TCVN 2244-2245) solver
+│       ├── db.py                              # Deterministic SQLite builder + Hybrid FTS5 BM25 search
+│       ├── engine.py                          # Unified 9-function deterministic engine
+│       ├── cli.py                             # `mech-standards` CLI entrypoint
+│       ├── mcp_server.py                      # `mech-standards-mcp` MCP stdio server
+│       └── data/
+│           ├── standards_registry.json        # 66 verified TCVN / ISO / ASME / BS standards
+│           ├── clauses_corpus.json            # 27 bilingual curated standard clauses
+│           ├── iso286_tables.json             # ISO 286-1/2 IT grades & fundamental deviation tables
+│           ├── iso2768_tables.json            # ISO 2768-1/2 (TCVN 2263-1/2) general tolerance tables
+│           ├── gdt_rules.json                 # ISO GPS vs ASME Y14.5-2018 GD&T validation rules
+│           └── surface_texture.json           # TCVN 5707/5120/2511 & ISO 21920 surface texture datasets
+├── tests/
+│   ├── test_golden_benchmark.py               # 146 deterministic engineering & QA regression tests
+│   └── test_cli_and_mcp.py                    # 3 CLI smoke & live MCP stdio integration tests
+├── pyproject.toml
+└── README.md
 ```
+
+### Authoritative Standards Bodies & Portals
+
+- **Vietnam Standards and Quality Institute (VSQI) Standards Database:** [https://tieuchuan.vsqi.gov.vn/](https://tieuchuan.vsqi.gov.vn/)
+- **National Standards Portal of Vietnam (TCVN):** [https://tcvn.gov.vn/](https://tcvn.gov.vn/)
+- **ISO/TC 10 — Technical Product Documentation (TPD):** [https://committee.iso.org/home/tc10](https://committee.iso.org/home/tc10)
+- **ISO/TC 213 — Dimensional and Geometrical Product Specifications and Verification (GPS):** [https://committee.iso.org/home/tc213](https://committee.iso.org/home/tc213)
+- **ASME Y14.5 — Dimensioning and Tolerancing:** [https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing](https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing)
