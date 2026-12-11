@@ -36,6 +36,8 @@ LLMs must **NEVER** recall tolerance table values, fit limits, general tolerance
 | Validate a GD&T feature control frame (`ISO` vs `ASME`) | `verify_gdt_frame` | `mech-standards gdt <char> <tol> --system <ISO\|ASME> ...` |
 | Surface texture (`Ra`, `N`-grade, `lr/ln`, legacy class) | `lookup_surface_texture` | `mech-standards surface --ra ...` |
 | Search & cite verified standard clauses (EN/VI, FTS5) | `search_standards_clauses` | `mech-standards search "<query>" --system <sys>` |
+| Inspect 3D STEP/IGES CAD model features & mass (`[cad]` extra) | `inspect_step_model` | `mech-standards inspect-step <part.step> --material C45` |
+| Export 3D STEP/IGES to 2D TCVN/ISO/ASME DXF/SVG/PDF (`[cad]` extra) | `export_step_drawing` | `mech-standards export-drawing <part.step> --out <dir> --sheet A3 --system ISO` |
 
 ### 3. Mandatory Citation & Warning Format
 Whenever citing a Vietnamese or international standard, ALWAYS report all 5 fields from `resolve_standard`:

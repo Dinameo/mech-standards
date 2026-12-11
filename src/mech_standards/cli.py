@@ -120,6 +120,48 @@ def build_parser() -> argparse.ArgumentParser:
     p_db = sub.add_parser("build-db", help="Build or rebuild the cached SQLite FTS5 knowledge base.")
     p_db.add_argument("--rebuild", action="store_true", help="Force rebuild of cached database.")
 
+    p_step = sub.add_parser(
+        "inspect-step",
+        help="Inspect a 3D STEP/IGES CAD file (requires optional [cad] extra) and extract mechanical features.",
+    )
+    p_step.add_argument("step_path", help="Path to 3D .step/.stp/.iges/.igs CAD file.")
+    p_step.add_argument("--material", default="C45", help="Material designation (default: C45).")
+
+    p_draw = sub.add_parser(
+        "export-drawing",
+        help="Export 3D STEP/IGES model to 2D TCVN/ISO/ASME engineering drawings (.dxf, .svg, .pdf).",
+    )
+    p_draw.add_argument("step_path", help="Path to 3D .step/.stp/.iges/.igs CAD file.")
+    p_draw.add_argument("--out", dest="output_dir", required=True, help="Output directory for generated drawings.")
+    p_draw.add_argument("--title", default="CHI TIET CO KHI", help="Part title for title block.")
+    p_draw.add_argument("--drawing-no", dest="drawing_no", default="BV-01", help="Drawing number / code.")
+    p_draw.add_argument("--material", default="C45", help="Material designation (default: C45).")
+    p_draw.add_argument("--sheet", dest="sheet_size", default="A3", choices=("A3", "A4"), help="Sheet size (A3 or A4).")
+    p_draw.add_argument("--scale", default="auto", help="Drawing scale ('auto' or TCVN 7286 ratio like '1:1', '1:2').")
+    p_draw.add_argument("--system", default="ISO", choices=("ISO", "ASME"), help="Projection & GD&T standard system.")
+    p_draw.add_argument("--tol-class", dest="general_tol_class", default="m", help="ISO 2768-1 class (f, m, c, v).")
+    p_draw.add_argument("--geo-class", dest="general_geo_class", default="K", help="ISO 2768-2 class (H, K, L).")
+    p_draw.add_argument("--ra", dest="default_ra_um", type=float, default=6.3, help="Default surface roughness Ra (um).")
+    p_draw.add_argument(
+        "--feature-tol",
+        dest="feature_tol",
+        nargs="+",
+        action="extend",
+        default=None,
+        help="Optional feature tolerances as DIAM=ZONE pairs (e.g. --feature-tol 20=H7 40=H7).",
+    )
+    p_draw.add_argument(
+        "--gdt-json",
+        dest="gdt_json",
+        default=None,
+        help="Optional JSON array of GD&T callout dicts validated via verify_gdt_frame.",
+    )
+    p_draw.add_argument(
+        "--formats",
+        default="dxf,svg,pdf",
+        help="Comma-separated output formats from dxf,svg,pdf (default: dxf,svg,pdf).",
+    )
+
     return parser
 
 
@@ -185,13 +227,59 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "build-db":
             path = build_database(rebuild=args.rebuild)
             res = {"status": "ok", "db_path": str(path), "rebuilt": args.rebuild}
+        elif args.command == "inspect-step":
+            from mech_standards.cad import inspect_step_model
+
+            res = inspect_step_model(step_path=args.step_path, material=args.material)
+        elif args.command == "export-drawing":
+            from mech_standards.cad import export_step_drawing
+
+            feat_tols: list[dict[str, Any]] | None = None
+            if args.feature_tol:
+                feat_tols = []
+                for token in args.feature_tol:
+                    for item in token.split(","):
+                        item = item.strip()
+                        if not item:
+                            continue
+                        if "=" not in item:
+                            raise ValueError(
+                                f"Invalid --feature-tol '{item}'. Expected format DIAM=ZONE (e.g. 20=H7)."
+                            )
+                        d_s, z_s = item.split("=", 1)
+                        feat_tols.append({"diameter_mm": float(d_s.strip()), "zone": z_s.strip()})
+
+            gdt_list: list[dict[str, Any]] | None = None
+            if args.gdt_json:
+                parsed_gdt = json.loads(args.gdt_json)
+                if not isinstance(parsed_gdt, list):
+                    raise ValueError("--gdt-json must be a JSON array of GD&T callout objects.")
+                gdt_list = parsed_gdt
+
+            fmt_list = [f.strip().lower() for f in args.formats.split(",") if f.strip()]
+            res = export_step_drawing(
+                step_path=args.step_path,
+                output_dir=args.output_dir,
+                title=args.title,
+                drawing_no=args.drawing_no,
+                material=args.material,
+                sheet_size=args.sheet_size,
+                scale=args.scale,
+                system=args.system,
+                general_tol_class=args.general_tol_class,
+                general_geo_class=args.general_geo_class,
+                default_ra_um=args.default_ra_um,
+                feature_tolerances=feat_tols,
+                gdt_callouts=gdt_list,
+                formats=fmt_list,
+            )
         else:
             parser.error(f"Unknown command: {args.command}")
             return 2
 
         _print_result(res, args.format)
         return 0
-    except ValueError as exc:
+    except (ValueError, TypeError) as exc:
         err = {"error": str(exc), "command": args.command}
         print(json.dumps(err, ensure_ascii=False, indent=2), file=sys.stderr)
         return 1

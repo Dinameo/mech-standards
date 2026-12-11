@@ -1,4 +1,4 @@
-"""MCP stdio server (`mech-standards-mcp`) exposing all 9 deterministic mechanical standards tools."""
+"""MCP stdio server (`mech-standards-mcp`) exposing 11 deterministic mechanical standards & CAD tools."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def _invoke_tool(fn: Any, *args: Any, **kwargs: Any) -> Any:
     """Invoke a deterministic engine function, surfacing ValueError as MCP ToolError with full diagnostics."""
     try:
         return fn(*args, **kwargs)
-    except ValueError as exc:
+    except (ValueError, TypeError) as exc:
         raise _ToolError(str(exc)) from exc
 
 from mech_standards import __version__
@@ -59,7 +59,7 @@ SERVER_INSTRUCTIONS = (
 
 
 def create_server() -> Any:
-    """Create and configure the mech-standards MCP server with all 9 tools, resources, and prompts."""
+    """Create and configure the mech-standards MCP server with all 11 tools, resources, and prompts."""
     server = _BaseMCPServer(
         name="mech-standards",
         version=__version__,
@@ -202,6 +202,54 @@ def create_server() -> Any:
             system=system,
             domain=domain,
             limit=limit,
+        )
+
+    @server.tool()
+    def inspect_step_model(
+        step_path: str,
+        material: str = "C45",
+    ) -> dict[str, Any]:
+        """Inspect a 3D STEP/IGES CAD file (requires optional `mech-standards[cad]` extra) and deterministically extract exact bounding box, volume, surface area, mass, internal holes, external cylinders, fillets, tapers/cones, and primary datum plane candidates."""
+        from mech_standards.cad import inspect_step_model as _inspect_step_model
+
+        return _invoke_tool(_inspect_step_model, step_path=step_path, material=material)
+
+    @server.tool()
+    def export_step_drawing(
+        step_path: str,
+        output_dir: str,
+        title: str = "CHI TIET CO KHI",
+        drawing_no: str = "BV-01",
+        material: str = "C45",
+        sheet_size: str = "A3",
+        scale: str = "auto",
+        system: str = "ISO",
+        general_tol_class: str = "m",
+        general_geo_class: str = "K",
+        default_ra_um: float = 6.3,
+        feature_tolerances: list[dict[str, Any]] | None = None,
+        gdt_callouts: list[dict[str, Any]] | None = None,
+        formats: list[str] | None = None,
+    ) -> dict[str, Any]:
+        """Generate standards-compliant 2D engineering drawings (.dxf, .svg, .pdf) from a 3D STEP/IGES CAD model using OpenCASCADE HLR projections, automatic TCVN 7286 scaling, TCVN 3821 title block, and deterministic ISO 286 / ISO 2768 / GD&T / surface texture integration."""
+        from mech_standards.cad import export_step_drawing as _export_step_drawing
+
+        return _invoke_tool(
+            _export_step_drawing,
+            step_path=step_path,
+            output_dir=output_dir,
+            title=title,
+            drawing_no=drawing_no,
+            material=material,
+            sheet_size=sheet_size,
+            scale=scale,
+            system=system,
+            general_tol_class=general_tol_class,
+            general_geo_class=general_geo_class,
+            default_ra_um=default_ra_um,
+            feature_tolerances=feature_tolerances,
+            gdt_callouts=gdt_callouts,
+            formats=formats,
         )
 
     @server.resource(

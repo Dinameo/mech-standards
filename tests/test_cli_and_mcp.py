@@ -110,6 +110,8 @@ def test_mcp_stdio_live_end_to_end() -> None:
     assert out["tool_names"] == [
         "calc_bonus_tolerance",
         "calc_taper",
+        "export_step_drawing",
+        "inspect_step_model",
         "lookup_fit",
         "lookup_general_tolerance",
         "lookup_surface_texture",
