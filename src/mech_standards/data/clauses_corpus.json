@@ -171,8 +171,8 @@
       "clause_ref": "Tables 1-3",
       "system": "TCVN/ISO",
       "domain": "general_tolerances",
-      "title": "General tolerances for linear and angular dimensions (Dung sai chung kích thước dài và góc)",
-      "content": "TCVN 2263-1:2007 (ISO 2768-1:1989; parallel TCVN 7294-1:2003) defines four tolerance classes: f (fine), m (medium), c (coarse), and v (very coarse) for linear dimensions (0.5 to 4000 mm), external radii and chamfer heights (from 0.5 mm), and angular dimensions (indexed by the length of the shorter side). Linear dimensions below 0.5 mm must be individually toleranced."
+      "title": "General tolerances for linear and angular dimensions (Dung sai chung không ghi dung sai riêng cho kích thước dài và góc)",
+      "content": "TCVN 2263-1:2007 (ISO 2768-1:1989; parallel TCVN 7294-1:2003) quy định dung sai chung cho các kích thước dài và góc không ghi dung sai riêng (không chỉ dẫn dung sai riêng). Defines four tolerance classes: f (fine), m (medium), c (coarse), and v (very coarse) for linear dimensions (0.5 to 4000 mm), external radii and chamfer heights (from 0.5 mm), and angular dimensions (indexed by the length of the shorter side). Linear dimensions below 0.5 mm must be individually toleranced."
     },
     {
       "clause_id": "TCVN-2263-2-2007-ISO-22081",
@@ -181,8 +181,8 @@
       "clause_ref": "Withdrawal Notice & ISO 22081:2021",
       "system": "TCVN/ISO",
       "domain": "general_tolerances",
-      "title": "General geometrical tolerances H/K/L and ISO 2768-2 withdrawal by ISO 22081:2021 (Dung sai hình học chung và thay thế ISO 22081)",
-      "content": "TCVN 2263-2:2007 (ISO 2768-2:1989) defines general geometrical tolerance classes H, K, L for straightness/flatness, perpendicularity, symmetry, and circular run-out (H=0.1, K=0.2, L=0.5 mm). CRITICAL: ISO 2768-2:1989 was WITHDRAWN at ISO level and replaced by ISO 22081:2021, which uses general surface profile tolerances relative to an explicit datum system rather than H/K/L tables."
+      "title": "General geometrical tolerances H/K/L and ISO 2768-2 withdrawal by ISO 22081:2021 (Dung sai chung hình học không ghi dung sai riêng và thay thế ISO 22081)",
+      "content": "TCVN 2263-2:2007 (ISO 2768-2:1989) quy định dung sai chung hình học cho các yếu tố không ghi dung sai riêng (không chỉ dẫn dung sai riêng) với các cấp H, K, L for straightness/flatness, perpendicularity, symmetry, and circular run-out (H=0.1, K=0.2, L=0.5 mm, independent of nominal size). CRITICAL: ISO 2768-2:1989 was WITHDRAWN at ISO level and replaced by ISO 22081:2021, which uses general surface profile tolerances relative to an explicit datum system rather than H/K/L tables."
     },
     {
       "clause_id": "ISO-8015-2011-5-5",

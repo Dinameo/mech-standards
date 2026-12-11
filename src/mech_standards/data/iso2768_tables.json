@@ -110,7 +110,7 @@
     "classes": ["H", "K", "L"],
     "note": "ISO 2768-2 Table 4 gives single values per class independent of nominal size (H=0.1, K=0.2, L=0.5 mm).",
     "ranges": [
-      {"lower": 0.0, "lower_inclusive": false, "upper": 3000.0, "H": 0.1, "K": 0.2, "L": 0.5}
+      {"lower": 0.0, "lower_inclusive": false, "upper": null, "H": 0.1, "K": 0.2, "L": 0.5}
     ]
   }
 }

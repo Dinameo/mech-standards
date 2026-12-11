@@ -130,6 +130,7 @@ def lookup_general_tolerance(
 
     lo_bracket = "[" if matched_row.get("lower_inclusive") else "("
     hi_str = "∞" if matched_row["upper"] is None else str(matched_row["upper"])
+    hi_bracket = ")" if matched_row["upper"] is None else "]"
     warnings: list[str] = []
     if part_num == 2:
         warnings.append(data["metadata"]["part2_warning"])
@@ -139,7 +140,7 @@ def lookup_general_tolerance(
         "category": cat_key,
         "part": part_num,
         "tolerance_class": cls,
-        "range_mm": f"{lo_bracket}{matched_row['lower']}, {hi_str}]",
+        "range_mm": f"{lo_bracket}{matched_row['lower']}, {hi_str}{hi_bracket}",
         "unit": table["unit"],
         "standard_vn": data["metadata"]["part1_standard"] if part_num == 1 else data["metadata"]["part2_standard"],
         "warnings": warnings,

@@ -457,3 +457,74 @@ def test_fts5_search_exact_code_boost_and_system_filter() -> None:
     res_vi = search_standards_clauses("ky hieu moi han TCVN 3746", system="ISO", limit=3)
     assert res_vi["total_hits"] >= 1
     assert res_vi["results"][0]["clause_id"] == "TCVN-3746-1983-ISO-2553"
+
+
+# ===========================================================================
+# 7. QA Gate Regression Tests (FTS5 weights, VN folding, ISO 2768-2 runout)
+# ===========================================================================
+def test_qa_regression_fts5_column_weights_and_schema() -> None:
+    """Verify clauses_fts has 5 columns and bm25() applies weight 3.0 to title vs 1.0 to content."""
+    from mech_standards.db import get_connection
+
+    conn = get_connection(":memory:")
+    try:
+        cols = [row["name"] for row in conn.execute("PRAGMA table_info(clauses_fts)").fetchall()]
+        assert cols == ["clause_id", "standard_code", "iso_code", "title", "content"]
+        # Sanity-check explicit 5-weight bm25() call succeeds on the 5-column virtual table
+        score_row = conn.execute(
+            "SELECT bm25(clauses_fts, 0.0, 2.0, 2.0, 3.0, 1.0) AS s FROM clauses_fts WHERE clauses_fts MATCH '\"taper\"' LIMIT 1"
+        ).fetchone()
+        assert score_row is not None
+        assert float(score_row["s"]) < 0.0
+    finally:
+        conn.close()
+
+
+def test_qa_regression_vietnamese_folding_and_general_tolerance_ranking() -> None:
+    """Verify đ/Đ -> d/D folding and #1 ranking for 'dung sai chung không ghi' (accented & unaccented)."""
+    from mech_standards.db import fold_vietnamese
+
+    assert fold_vietnamese("Độ côn không ghi") == "Do con khong ghi"
+    assert fold_vietnamese("độ đồng tâm") == "do dong tam"
+
+    res_acc = search_standards_clauses("dung sai chung không ghi", limit=3)
+    res_plain = search_standards_clauses("dung sai chung khong ghi", limit=3)
+    assert res_acc["results"][0]["clause_id"] in {"TCVN-2263-1-2007-4", "TCVN-2263-2-2007-ISO-22081"}
+    assert res_plain["results"][0]["clause_id"] == res_acc["results"][0]["clause_id"]
+    assert res_plain["results"][0]["score"] == res_acc["results"][0]["score"]
+    top2_ids = {r["clause_id"] for r in res_acc["results"][:2]}
+    assert top2_ids == {"TCVN-2263-1-2007-4", "TCVN-2263-2-2007-ISO-22081"}
+
+    # Verify đ/Đ folding produces identical #1 rank & score for "độ côn" vs "do con"
+    cone_acc = search_standards_clauses("độ côn", limit=2)
+    cone_plain = search_standards_clauses("do con", limit=2)
+    assert cone_acc["results"][0]["clause_id"] == "ISO-3040-2016-5"
+    assert cone_plain["results"][0]["clause_id"] == "ISO-3040-2016-5"
+    assert cone_acc["results"][0]["score"] == cone_plain["results"][0]["score"]
+
+
+@pytest.mark.parametrize(
+    ("nominal_mm", "cls", "expected_mm"),
+    [
+        (3500.0, "H", 0.1),
+        (5000.0, "K", 0.2),
+        (12000.0, "L", 0.5),
+    ],
+)
+def test_qa_regression_iso2768_2_circular_runout_size_independent(
+    nominal_mm: float,
+    cls: str,
+    expected_mm: float,
+) -> None:
+    """ISO 2768-2 Table 4 circular run-out is independent of nominal size (> 0 mm, no 3000 mm cap)."""
+    res = lookup_general_tolerance(nominal_mm, cls, "circular_runout")
+    assert res["tolerance_mm"] == expected_mm
+    assert res["range_mm"] == "(0.0, ∞)"
+    assert any("ISO 22081:2021" in w for w in res["warnings"])
+
+
+def test_qa_regression_iso2768_2_circular_runout_rejects_non_positive() -> None:
+    with pytest.raises(ValueError, match="> 0"):
+        lookup_general_tolerance(0.0, "K", "circular_runout")
+    with pytest.raises(ValueError, match="> 0"):
+        lookup_general_tolerance(-10.0, "H", "circular_runout")

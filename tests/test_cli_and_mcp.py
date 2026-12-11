@@ -134,3 +134,40 @@ def test_mcp_stdio_live_end_to_end() -> None:
     assert any("REMOVED in ASME Y14.5-2018" in e for e in out["gdt_payload"]["errors"])
 
     assert out["search_payload"]["results"][0]["clause_id"] == "TCVN-2263-2-2007-ISO-22081"
+
+
+def test_mcp_stdio_preserves_informative_error_details() -> None:
+    """QA regression: invalid-parameter MCP calls must return is_error=True with specific diagnostic text."""
+
+    async def _exercise_errors() -> dict[str, tuple[bool, str]]:
+        params = StdioServerParameters(
+            command=sys.executable,
+            args=["-m", "mech_standards.mcp_server"],
+            cwd=str(Path(__file__).resolve().parents[1]),
+        )
+        async with (
+            stdio_client(params) as (read_stream, write_stream),
+            ClientSession(read_stream, write_stream) as session,
+        ):
+            await session.initialize()
+            zone_err = await session.call_tool("lookup_tolerance_zone", {"nominal_mm": -5, "zone": "H7"})
+            fit_err = await session.call_tool("lookup_fit", {"nominal_mm": 30, "hole_or_fit": "g6/H7"})
+            gen_err = await session.call_tool(
+                "lookup_general_tolerance",
+                {"nominal_mm": 0.2, "tolerance_class": "m", "category": "linear"},
+            )
+            return {
+                "zone": (bool(zone_err.is_error), zone_err.content[0].text),
+                "fit": (bool(fit_err.is_error), fit_err.content[0].text),
+                "gen": (bool(gen_err.is_error), gen_err.content[0].text),
+            }
+
+    errs = asyncio.run(_exercise_errors())
+    assert errs["zone"][0] is True
+    assert "out of ISO 286-1 range" in errs["zone"][1]
+
+    assert errs["fit"][0] is True
+    assert "must be a HOLE" in errs["fit"][1]
+
+    assert errs["gen"][0] is True
+    assert "outside the tabulated ISO 2768-1 range" in errs["gen"][1]

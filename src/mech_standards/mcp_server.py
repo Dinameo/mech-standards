@@ -8,8 +8,18 @@ from typing import Any
 
 try:
     from mcp.server.mcpserver import MCPServer as _BaseMCPServer
+    from mcp.server.mcpserver.exceptions import ToolError as _ToolError
 except ImportError:  # pragma: no cover — fallback for mcp 1.x
     from mcp.server.fastmcp import FastMCP as _BaseMCPServer  # type: ignore[no-redef]
+    from mcp.server.fastmcp.exceptions import ToolError as _ToolError  # type: ignore[no-redef]
+
+
+def _invoke_tool(fn: Any, *args: Any, **kwargs: Any) -> Any:
+    """Invoke a deterministic engine function, surfacing ValueError as MCP ToolError with full diagnostics."""
+    try:
+        return fn(*args, **kwargs)
+    except ValueError as exc:
+        raise _ToolError(str(exc)) from exc
 
 from mech_standards import __version__
 from mech_standards.engine import (
@@ -59,12 +69,12 @@ def create_server() -> Any:
     @server.tool()
     def resolve_standard(code_or_query: str) -> dict[str, Any]:
         """Resolve a mechanical drawing standard code (TCVN / ISO / ASME / BS), its Vietnam validity status, ISO equivalent, latest ISO edition, replacements, and known code traps (e.g., TCVN 3743 vs 3746, TCVN 7573 vs 3824, TCVN 7582, TCVN 7584, TCVN 2244-1, ISO 2768-2)."""
-        return _resolve_standard(code_or_query)
+        return _invoke_tool(_resolve_standard, code_or_query)
 
     @server.tool()
     def lookup_tolerance_zone(nominal_mm: float, zone: str) -> dict[str, Any]:
         """Look up exact ISO 286-1:2010 / ISO 286-2:2010 / TCVN 2244-2245:1999 limit deviations (um and mm) for a single hole (uppercase, e.g. 'H7', 'K7', 'M6') or shaft (lowercase, e.g. 'g6', 'p6', 'js6') tolerance zone."""
-        return _lookup_tolerance_zone(nominal_mm=nominal_mm, zone=zone)
+        return _invoke_tool(_lookup_tolerance_zone, nominal_mm=nominal_mm, zone=zone)
 
     @server.tool()
     def lookup_fit(
@@ -73,7 +83,12 @@ def create_server() -> Any:
         shaft_zone: str | None = None,
     ) -> dict[str, Any]:
         """Compute exact ISO 286 / TCVN 2245 hole-shaft fit limits, max/min clearance or interference, fit classification (clearance/transition/interference), and fit basis. Pass either 'H7/g6' in hole_or_fit or separate hole_or_fit='H7' and shaft_zone='g6'."""
-        return _lookup_fit(nominal_mm=nominal_mm, hole_or_fit=hole_or_fit, shaft_zone=shaft_zone)
+        return _invoke_tool(
+            _lookup_fit,
+            nominal_mm=nominal_mm,
+            hole_or_fit=hole_or_fit,
+            shaft_zone=shaft_zone,
+        )
 
     @server.tool()
     def lookup_general_tolerance(
@@ -82,7 +97,8 @@ def create_server() -> Any:
         category: str = "linear",
     ) -> dict[str, Any]:
         """Look up general tolerances per TCVN 2263-1:2007 (ISO 2768-1: linear, chamfer_radius, angular; classes f/m/c/v) or TCVN 2263-2:2007 (ISO 2768-2: straightness_flatness, perpendicularity, symmetry, circular_runout; classes H/K/L, with ISO 22081:2021 withdrawal warning)."""
-        return _lookup_general_tolerance(
+        return _invoke_tool(
+            _lookup_general_tolerance,
             nominal_mm=nominal_mm,
             tolerance_class=tolerance_class,
             category=category,
@@ -98,7 +114,8 @@ def create_server() -> Any:
         half_angle_deg: float | None = None,
     ) -> dict[str, Any]:
         """Solve cone/taper geometry per ISO 3040:2016 and TCVN 4367:1986 (C = (D-d)/L = 2*tan(alpha/2)). Provide (D, d, L) or one of taper_ratio (e.g. '1:10' or 0.1), included_angle_deg, or half_angle_deg."""
-        return _calc_taper(
+        return _invoke_tool(
+            _calc_taper,
             large_diameter_mm=large_diameter_mm,
             small_diameter_mm=small_diameter_mm,
             length_mm=length_mm,
@@ -118,7 +135,8 @@ def create_server() -> Any:
         system: str = "ISO",
     ) -> dict[str, Any]:
         """Calculate exact MMR/LMR (ISO 2692:2021) or MMC/LMC (ASME Y14.5-2018) bonus tolerance, total allowable geometric tolerance, and virtual condition (MMVC/LMVC/VC)."""
-        return _calc_bonus_tolerance(
+        return _invoke_tool(
+            _calc_bonus_tolerance,
             feature_type=feature_type,
             min_size_mm=min_size_mm,
             max_size_mm=max_size_mm,
@@ -140,7 +158,8 @@ def create_server() -> Any:
         extra_modifiers: list[str] | None = None,
     ) -> dict[str, Any]:
         """Validate a GD&T feature control frame deterministically under ISO GPS (TCVN 5906:2007 / ISO 1101:2017 / ISO 8015:2011) or ASME Y14.5-2018 (R2024). Enforces ASME 2018 removal of concentricity & symmetry, datum rules, diameter zone compatibility, and material/principle modifiers."""
-        return _verify_gdt_frame(
+        return _invoke_tool(
+            _verify_gdt_frame,
             characteristic=characteristic,
             tolerance_mm=tolerance_mm,
             system=system,
@@ -160,7 +179,8 @@ def create_server() -> Any:
         application: str | None = None,
     ) -> dict[str, Any]:
         """Look up surface texture parameters, ISO 4288/21920 cut-off sampling lengths (lr/ln), ISO 1302 N-grades, legacy TCVN 2511:1995 roughness classes (1..14), machining process Ra ranges, and functional recommendations."""
-        return _lookup_surface_texture(
+        return _invoke_tool(
+            _lookup_surface_texture,
             ra_um=ra_um,
             n_grade=n_grade,
             legacy_tcvn_class=legacy_tcvn_class,
@@ -176,7 +196,8 @@ def create_server() -> Any:
         limit: int = 5,
     ) -> dict[str, Any]:
         """Search verified mechanical drawing standard clauses using Hybrid SQLite FTS5 BM25 + exact standard-code boosting. Supports Vietnamese and English queries and system filtering ('TCVN/ISO', 'ASME', 'BS')."""
-        return _search_standards_clauses(
+        return _invoke_tool(
+            _search_standards_clauses,
             query=query,
             system=system,
             domain=domain,

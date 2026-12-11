@@ -7,9 +7,20 @@ import json
 import os
 import re
 import sqlite3
+import unicodedata
 from importlib import resources
 from pathlib import Path
 from typing import Any
+
+_VIETNAMESE_D_TABLE = str.maketrans({"đ": "d", "Đ": "D"})
+
+
+def fold_vietnamese(text: str) -> str:
+    """Fold Vietnamese diacritics and đ/Đ -> d/D for diacritic-insensitive FTS5 matching."""
+    if not text:
+        return ""
+    decomposed = unicodedata.normalize("NFD", text.translate(_VIETNAMESE_D_TABLE))
+    return "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
 
 _CODE_PATTERN = re.compile(
     r"\b(?:TCVN|ISO|ASME|BS)\s+[A-Z]?\d+(?:[.\-]\d+)*(?::\d{4})?\b",
@@ -34,6 +45,7 @@ def _read_data_json(filename: str) -> tuple[bytes, dict[str, Any]]:
 
 def _compute_data_fingerprint() -> str:
     h = hashlib.sha256()
+    h.update(b"fts5_schema_v2_vn_fold")
     for name in ("standards_registry.json", "clauses_corpus.json"):
         raw, _ = _read_data_json(name)
         h.update(name.encode("utf-8"))
@@ -208,10 +220,10 @@ def _populate_connection(conn: sqlite3.Connection) -> None:
             """,
             (
                 c["clause_id"],
-                c["standard_code"],
-                iso_code,
-                c["title"],
-                c["content"],
+                fold_vietnamese(c["standard_code"]),
+                fold_vietnamese(iso_code),
+                fold_vietnamese(c["title"]),
+                fold_vietnamese(c["content"]),
             ),
         )
 
@@ -351,7 +363,8 @@ def _normalize_system_filter(system: str | None) -> str | None:
 
 
 def _build_fts_query(query: str) -> str:
-    tokens = re.findall(r"[\w]+", query, flags=re.UNICODE)
+    folded = fold_vietnamese(query)
+    tokens = re.findall(r"[\w]+", folded, flags=re.UNICODE)
     if not tokens:
         return ""
     # Use OR between quoted tokens so multi-term natural queries recall cleanly,
@@ -404,7 +417,7 @@ def search_clauses(
                 c.domain,
                 c.title,
                 c.content,
-                bm25(clauses_fts, 2.0, 2.0, 3.0, 1.0) AS bm25_score
+                bm25(clauses_fts, 0.0, 2.0, 2.0, 3.0, 1.0) AS bm25_score
             FROM clauses_fts
             JOIN clauses c ON c.clause_id = clauses_fts.clause_id
             WHERE {' AND '.join(where_clauses)}
