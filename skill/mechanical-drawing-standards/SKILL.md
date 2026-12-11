@@ -43,6 +43,8 @@ LLMs must **NEVER** recall tolerance table values, fit limits, general tolerance
 | Standard machine tapers (`MT0`–`MT7`, `ISO30`–`ISO50`, `BS1`–`BS12`, `ME4`–`ME200`) | `lookup_standard_taper` | `mech-standards std-taper <MT2\|ISO40\|BS10\|ME80>` |
 | Standard engineering materials (`C45`, `CT3`, `SUS304`, `GX20-40`, `Al6061-T6`...) | `lookup_material` | `mech-standards material "<query>"` |
 | Structured HCMUTE + TCVN/ISO drawing review checklist | `get_drawing_review_checklist` | `mech-standards checklist --type <all\|general\|manufacturing\|assembly\|schematic>` |
+| Inspect 3D STEP/IGES CAD model features & mass (`[cad]` extra) | `inspect_step_model` | `mech-standards inspect-step <part.step> --material C45` |
+| Export 3D STEP/IGES to 2D TCVN/ISO/ASME DXF/SVG/PDF (`[cad]` extra) | `export_step_drawing` | `mech-standards export-drawing <part.step> --out <dir> --sheet A3 --system ISO` |
 
 ### 3. Mandatory Citation & Warning Format
 Whenever citing a Vietnamese or international standard, ALWAYS report all 5 fields from `resolve_standard`:

@@ -506,8 +506,8 @@ def test_p0_cli_subcommands_smoke() -> None:
     assert chain_out["worst_case"]["tolerance_mm"] == pytest.approx(0.2)
 
 
-def test_p0_mcp_stdio_all_16_tools_end_to_end() -> None:
-    """Spawn live MCP stdio server and verify all 16 tools are exposed and all 7 P0 tools return exact payloads."""
+def test_p0_mcp_stdio_all_18_tools_end_to_end() -> None:
+    """Spawn live MCP stdio server and verify all 18 tools are exposed and all 7 P0 tools return exact payloads."""
 
     async def _exercise_p0_mcp() -> dict[str, Any]:
         params = StdioServerParameters(
@@ -574,7 +574,7 @@ def test_p0_mcp_stdio_all_16_tools_end_to_end() -> None:
             }
 
     out = asyncio.run(_exercise_p0_mcp())
-    assert out["tool_count"] == 16
+    assert out["tool_count"] == 18
     assert out["chain"]["closing_nominal_mm"] == pytest.approx(30.0)
     assert out["chain"]["worst_case"]["tolerance_mm"] == pytest.approx(0.16)
     assert out["thread"]["basic_pitch_d2_mm"] == pytest.approx(9.026)

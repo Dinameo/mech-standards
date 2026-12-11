@@ -5,7 +5,7 @@
 [![Python 3.13+](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![MCP 2.x](https://img.shields.io/badge/MCP-2.x-111827)](https://modelcontextprotocol.io/)
 [![Standards: TCVN · ISO GPS · ASME Y14.5-2018](https://img.shields.io/badge/Standards-TCVN%20%C2%B7%20ISO%20GPS%20%C2%B7%20ASME%20Y14.5--2018-0B5394)](#supported-standards--high-risk-code-traps)
-[![Tests: 149/149 Passing](https://img.shields.io/badge/Tests-149%2F149%20Passing-16A34A)](#verification--golden-benchmark)
+[![Tests: 252/252 Passing](https://img.shields.io/badge/Tests-252%2F252%20Passing-16A34A)](#verification--golden-benchmark)
 [![Lint: Ruff Clean](https://img.shields.io/badge/Lint-Ruff%20Clean-16A34A)](#verification--golden-benchmark)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4B5563)](pyproject.toml)
 
@@ -49,20 +49,24 @@ flowchart LR
     end
 
     subgraph L2["Layer 2: Protocol & Skill Interface"]
-        MCP["MCP Stdio Server: mech-standards-mcp (9 Tools, 2 Resources, 1 Prompt)"]
+        MCP["MCP Stdio Server: mech-standards-mcp (18 Tools, 2 Resources, 1 Prompt)"]
         SKILL["AI Skill Protocol (SKILL.md + Standards Matrix + ISO vs ASME Rules)"]
     end
 
-    subgraph L3["Layer 3: Deterministic Engine & Knowledge Base"]
+    subgraph L3["Layer 3: Deterministic Engine, Knowledge Base & Optional CAD"]
         ISO286["iso286.py (Exact ISO 286-1/2 & TCVN 2244-2245 Solver)"]
-        ENGINE["engine.py (9 Deterministic Lookup & Verification Functions)"]
-        DB["SQLite + JSON Knowledge Base (66 Standards, 27 Clauses, FTS5 bm25)"]
+        ENGINE["engine.py + p0_solvers.py (16 Deterministic Standards & Design Solvers)"]
+        DB["SQLite + JSON Knowledge Base (66 Standards, 44 Clauses, FTS5 bm25)"]
+        CAD["cad/ [optional] (OCP STEP/IGES HLR Projector + TCVN/ISO Layout + DXF/SVG/PDF)"]
     end
 
     IDE -->|"JSON-RPC over stdio"| MCP
     SKILL -.->|"Enforces tool-first protocol"| IDE
     CLI -->|"Direct Python invocation"| ENGINE
+    CLI -.->|"Optional [cad] pipeline"| CAD
     MCP -->|"Tool dispatch"| ENGINE
+    MCP -.->|"Optional [cad] tools"| CAD
+    CAD --> ENGINE
     ENGINE --> ISO286
     ENGINE --> DB
 ```
@@ -91,7 +95,7 @@ The A3 engineering drawing below (`BV-CK-LBR-01`, *Giá đỡ chữ L*, Material
 
 ## Supported Standards & High-Risk Code Traps
 
-The registry stores **66 verified standards** across Vietnam (VSQI / TCVN), ISO TC 10 / TC 213, ASME Y14, and BSI frameworks, paired with **27 curated bilingual clauses** indexed in SQLite FTS5.
+The registry stores **66 verified standards** across Vietnam (VSQI / TCVN), ISO TC 10 / TC 213, ASME Y14, and BSI frameworks, paired with **44 curated bilingual clauses** indexed in SQLite FTS5.
 
 ### Verified Standards Coverage Matrix
 
@@ -148,7 +152,12 @@ git clone https://github.com/Dinameo/mech-standards.git
 cd mech-standards
 uv venv --python 3.13
 uv pip install -e ".[dev]"
+
+# Optional: include the 3D STEP/IGES -> 2D DXF/SVG/PDF CAD pipeline
+uv pip install -e ".[dev,cad]"
 ```
+
+The `[cad]` extra (`cadquery-ocp>=7.8`, `ezdxf>=1.4.0`, `matplotlib>=3.9.0`) is lazily imported — all 16 core & P0 mechanical design tools, CLI commands, and 239 non-CAD tests remain 100% functional without CAD packages installed.
 
 Run tests and linter:
 
@@ -260,11 +269,45 @@ mech-standards --format compact search "ISO 2768-2 withdrawal" --system TCVN/ISO
 {"query":"ISO 2768-2 withdrawal","system_filter":"TCVN/ISO","domain_filter":null,"extracted_codes":["ISO 2768-2"],"total_hits":24,"results":[{"clause_id":"TCVN-2263-2-2007-ISO-22081","standard_code":"TCVN 2263-2:2007","iso_code":"ISO 2768-2:1989","clause_ref":"Withdrawal Notice & ISO 22081:2021","system":"TCVN/ISO","domain":"general_tolerances","title":"General geometrical tolerances H/K/L and ISO 2768-2 withdrawal by ISO 22081:2021 (Dung sai chung hình học không ghi dung sai riêng và thay thế ISO 22081)","content":"TCVN 2263-2:2007 (ISO 2768-2:1989) quy định dung sai chung hình học cho các yếu tố không ghi dung sai riêng (không chỉ dẫn dung sai riêng) với các cấp H, K, L for straightness/flatness, perpendicularity, symmetry, and circular run-out (H=0.1, K=0.2, L=0.5 mm, independent of nominal size). CRITICAL: ISO 2768-2:1989 was WITHDRAWN at ISO level and replaced by ISO 22081:2021, which uses general surface profile tolerances relative to an explicit datum system rather than H/K/L tables.","bm25_raw":-8.6704,"code_boost":15.0,"score":23.6704},{"clause_id":"TCVN-2263-1-2007-4","standard_code":"TCVN 2263-1:2007","iso_code":"ISO 2768-1:1989","clause_ref":"Tables 1-3","system":"TCVN/ISO","domain":"general_tolerances","title":"General tolerances for linear and angular dimensions (Dung sai chung không ghi dung sai riêng cho kích thước dài và góc)","content":"TCVN 2263-1:2007 (ISO 2768-1:1989; parallel TCVN 7294-1:2003) quy định dung sai chung cho các kích thước dài và góc không ghi dung sai riêng (không chỉ dẫn dung sai riêng). Defines four tolerance classes: f (fine), m (medium), c (coarse), and v (very coarse) for linear dimensions (0.5 to 4000 mm), external radii and chamfer heights (from 0.5 mm), and angular dimensions (indexed by the length of the shorter side). Linear dimensions below 0.5 mm must be individually toleranced.","bm25_raw":-3.4253,"code_boost":0.0,"score":3.4253}]}
 ```
 
+### 10. 3D STEP/IGES Feature Inspection (`inspect-step`, optional `[cad]`)
+
+```bash
+mech-standards inspect-step part.step --material C45
+```
+
+Extracts exact bounding box, volume (`mm³`), surface area (`mm²`), material-based mass (`kg`), internal holes vs external cylinders (distinguished via surface normal direction and merged across split half-cylinders), fillets, tapers/cones (verified via `calc_taper`), and orthogonal primary datum plane candidates (`A`, `B`, `C`).
+
+### 11. 3D STEP/IGES to 2D TCVN/ISO/ASME Drawing Export (`export-drawing`, optional `[cad]`)
+
+```bash
+mech-standards export-drawing part.step --out ./drawings \
+  --title "GIA DO CHU L" --drawing-no BV-LBR-01 \
+  --sheet A3 --scale auto --system ISO \
+  --tol-class m --geo-class K --ra 6.3 \
+  --feature-tol 20=H7 --formats dxf,svg,pdf
+```
+
+Computes exact OpenCASCADE `HLRBRep_Algo` visible/hidden edges + `TCVN 8-24:2002` centerlines for Front, Top, Side (Left for ISO Method E / Right for ASME Method A), and Isometric views; selects a collision-free `TCVN 7286:2003` scale; renders a `TCVN 7285:2003` border & `TCVN 3821:2008` (`185×55 mm`) title block with vector projection symbol; integrates `ISO 286`, `ISO 2768` (`ISO 22081:2021` notice), `verify_gdt_frame`, and `ISO 21920` notes; and exports audited AutoCAD R2010 `.dxf`, standalone vector `.svg`, and physical-size `.pdf`.
+
+### 12. Mechanical Design Solvers & Checklist (`chain`, `thread`, `keyway`, `bearing-fit`, `std-taper`, `material`, `checklist`)
+
+```bash
+mech-standards chain --links '[{"name":"A1","nominal_mm":100,"direction":1,"upper_mm":0.05,"lower_mm":-0.05},{"name":"A2","nominal_mm":70,"direction":-1,"upper_mm":0,"lower_mm":-0.06}]' --mode forward
+mech-standards thread M12x1.25 --class 6H/6g
+mech-standards keyway 30 --fit normal
+mech-standards bearing-fit 30 --od 62 --load-type rotating_inner --load-intensity normal --bearing-type ball
+mech-standards std-taper ISO40
+mech-standards material C45
+mech-standards checklist --type manufacturing
+```
+
+Provides exact 1D dimension-chain analysis (forward worst-case + RSS, inverse equal-IT & equal-tolerance allocation), ISO metric thread geometry & ISO 965-1 / TCVN 1917 limit tables (tap drill, ISO 273 clearance holes, DIN 912 counterbores), DIN 6885-A / TCVN 2261 parallel key & keyway tables resolved live via `iso286`, ISO 492 rolling bearing shaft/housing fit recommendations, Morse/ISO 7:24/Brown & Sharpe/Metric 1:20 standard tapers, engineering material properties, and a structured 35-rule HCMUTE + TCVN/ISO drawing review checklist.
+
 ---
 
 ## MCP Server Integration (`mech-standards-mcp`)
 
-The stdio MCP server (`src/mech_standards/mcp_server.py`) exposes **9 deterministic tools**, **2 JSON resources**, and **1 structured workflow prompt**. Validation errors propagate cleanly as MCP `ToolError` (`is_error: true`) with diagnostic messages.
+The stdio MCP server (`src/mech_standards/mcp_server.py`) exposes **18 deterministic tools** (9 core standards + 7 mechanical design P0 solvers + 2 optional `[cad]` STEP-to-2D tools), **2 JSON resources**, and **1 structured workflow prompt**. Validation errors propagate cleanly as MCP `ToolError` (`is_error: true`) with diagnostic messages.
 
 ### Exposed MCP Capabilities
 
@@ -279,6 +322,15 @@ The stdio MCP server (`src/mech_standards/mcp_server.py`) exposes **9 determinis
 | **Tool 7** | `verify_gdt_frame` | `characteristic`, `tolerance_mm`, `system?`, `datums?`, `diameter_zone?`, `material_modifier?`, `applied_to?`, `extra_modifiers?` | Validates GD&T feature control frame legality under ISO GPS vs ASME Y14.5-2018 (datum rules, `Ø` compatibility, modifiers) |
 | **Tool 8** | `lookup_surface_texture` | `ra_um?`, `n_grade?`, `legacy_tcvn_class?`, `process?`, `application?` | Returns cut-off/evaluation lengths ($l _ r / l _ n$), `N`-grades, legacy `TCVN 2511:1995` mapping, processes, and `ISO 21920` notices |
 | **Tool 9** | `search_standards_clauses` | `query: str`, `system?: str`, `domain?: str`, `limit?: int` | Hybrid SQLite FTS5 BM25 search with exact standard-code boosting and Vietnamese diacritic folding |
+| **Tool 10** | `solve_dimension_chain` | `links`, `mode?`, `target_closing_tol_mm?`, `allocation_method?`, `confidence_k?` | 1D dimension chain solver: forward worst-case + probabilistic RSS; inverse equal-IT (with compensating link) or equal-tolerance allocation |
+| **Tool 11** | `lookup_metric_thread` | `designation: str`, `tolerance_class?: str` | ISO metric coarse (`M1.6`–`M64`) & fine threads: basic $d _ 2 / d _ 1$, ISO 965-1 / TCVN 1917 nut & bolt limits, tap drill, ISO 273 clearance holes, DIN 912 counterbores |
+| **Tool 12** | `lookup_key_keyway` | `shaft_diameter_mm: float`, `fit_type?: str` | DIN 6885-A / TCVN 2261 parallel key `b × h`, depths `t1 / t2`, and live ISO 286 width limits for `free`, `normal`, and `tight` fits |
+| **Tool 13** | `lookup_bearing_fit` | `bore_mm`, `outer_diameter_mm?`, `load_type?`, `load_intensity?`, `bearing_type?` | ISO 492 / TCVN 1484 rolling bearing shaft & housing fit selection with live ISO 286 `μm` limits |
+| **Tool 14** | `lookup_standard_taper` | `designation: str` | Standard machine tool tapers: Morse (`MT0`–`MT7`), ISO 7:24 (`ISO30`–`ISO50`), Brown & Sharpe (`BS1`–`BS12`), Metric 1:20 (`ME4`–`ME200`) |
+| **Tool 15** | `lookup_material` | `query: str` | Mechanical properties (density, $E$, $\nu$, yield, UTS, hardness, applications) for standard steels, stainless, cast irons, aluminum, and copper alloys |
+| **Tool 16** | `get_drawing_review_checklist` | `drawing_type?: str` | Structured 35-rule HCMUTE + TCVN/ISO drawing audit checklist (`all`, `general`, `manufacturing`, `assembly`, `schematic`) |
+| **Tool 17** | `inspect_step_model` | `step_path: str`, `material?: str` | *(Optional `[cad]`)* Reads 3D `.STEP`/`.STP`/`.IGES` B-Rep models to extract bbox, mass, holes, cylinders, fillets, cones/tapers, and datum planes |
+| **Tool 18** | `export_step_drawing` | `step_path`, `output_dir`, `title?`, `drawing_no?`, `material?`, `sheet_size?`, `scale?`, `system?`, `general_tol_class?`, `general_geo_class?`, `default_ra_um?`, `feature_tolerances?`, `gdt_callouts?`, `formats?` | *(Optional `[cad]`)* Projects 3D STEP/IGES via OpenCASCADE HLR into TCVN/ISO or ASME A3/A4 `.dxf`, `.svg`, and `.pdf` engineering drawings with deterministic tolerance/GD&T integration |
 | **Resource 1** | `mech-standards://registry/summary` | `application/json` | Complete machine-readable summary of all 66 registered standards and statuses |
 | **Resource 2** | `mech-standards://gdt/iso-vs-asme` | `application/json` | Structured rule comparison between ISO GPS (`ISO 8015` / `ISO 1101`) and `ASME Y14.5-2018 (R2024)` |
 | **Prompt 1** | `review_mechanical_drawing` | `system?: str`, `drawing_context?: str` | Structured neuro-symbolic drawing-review protocol enforcing governing-system confirmation and tool-first verification |
@@ -350,10 +402,10 @@ Copy or symlink `skill/mechanical-drawing-standards/` into your agent's skills d
 
 ## Verification & Golden Benchmark
 
-Every release is verified against a **149-test deterministic benchmark and integration suite** and `ruff` static analysis:
+Every release is verified against a **252-test deterministic benchmark and integration suite** and `ruff` static analysis:
 
 ```bash
-pytest -v          # 149 passed
+pytest -v          # 252 passed
 ruff check .       # All checks passed!
 ```
 
@@ -365,8 +417,10 @@ ruff check .       # All checks passed!
 | **GD&T Frame Verifier (`ISO GPS` vs `ASME Y14.5-2018`)** | 4 | ASME removal of `concentricity` & `symmetry`, ISO retention, datum policies, `Ø` zone legality, `RPR`, `Ⓔ`/`Ⓘ` overrides, zero-tolerance modifiers |
 | **Bonus Tolerance, Taper & Surface Texture** | 3 | `ISO 2692` MMR/LMR & `ASME` MMC/LMC bonus + virtual condition, `ISO 3040` cone solver, `TCVN 5707` / `ISO 21920` cut-off lengths & legacy class mapping |
 | **Hybrid FTS5 BM25 Search & QA Regressions** | 7 | Exact-code boost, system filtering, 5-column `bm25()` weighting, Vietnamese `đ/Đ` folding parity, size-independent `ISO 2768-2` circular run-out (`> 0 mm`) |
-| **CLI Smoke & Live MCP Stdio Integration** | 3 | Subprocess CLI verification, live JSON-RPC stdio MCP handshake (`9 tools`, `2 resources`, `1 prompt`), informative `ToolError` propagation |
-| **Total** | **149** | **149/149 Passing · 0 Ruff Issues** |
+| **CLI Smoke & Live MCP Stdio Integration** | 3 | Subprocess CLI verification, live JSON-RPC stdio MCP handshake (`18 tools`, `2 resources`, `1 prompt`), informative `ToolError` propagation |
+| **3D STEP-to-2D CAD Pipeline (`[cad]`)** | 13 | OpenCASCADE STEP fixtures (L-bracket, 1:10 taper stepped shaft, flanged plate, stepped mounting block, coaxial counterbore), HLR projections, TCVN/ISO & ASME A3/A4 entity-level zero-collision audits (up to 4 stacked GD&T frames), 0-error DXF audit, SVG/PDF verification, invalid GD&T rejection, CLI & live MCP stdio CAD E2E |
+| **Stage 1 (P0) Mechanical Design Solvers** | 90 | Dimension chains (forward worst-case + RSS, inverse equal-IT & equal-tolerance), ISO metric coarse & fine threads (`ISO 965-1`, tap drills, `ISO 273`, `DIN 912`), `DIN 6885-A` parallel keys + live `ISO 286`, `ISO 492` bearing fits, standard tapers, materials, 35-rule HCMUTE checklist, expanded bilingual FTS5 clauses, CLI & 18-tool live MCP stdio E2E |
+| **Total** | **252** | **252/252 Passing · 0 Ruff Issues** |
 
 ---
 
@@ -388,19 +442,32 @@ mech-standards/
 │       ├── __init__.py                        # Public Python API exports
 │       ├── iso286.py                          # Exact ISO 286-1/2 (TCVN 2244-2245) solver
 │       ├── db.py                              # Deterministic SQLite builder + Hybrid FTS5 BM25 search
-│       ├── engine.py                          # Unified 9-function deterministic engine
+│       ├── engine.py                          # Unified deterministic engine (16 standards & P0 solvers)
+│       ├── p0_solvers.py                      # Dimension chain, thread, keyway, bearing, taper, material & checklist solvers
 │       ├── cli.py                             # `mech-standards` CLI entrypoint
-│       ├── mcp_server.py                      # `mech-standards-mcp` MCP stdio server
+│       ├── mcp_server.py                      # `mech-standards-mcp` MCP stdio server (18 tools)
+│       ├── cad/                               # Optional [cad] 3D STEP-to-2D drawing pipeline
+│       │   ├── __init__.py                    # Lazy dependency guard & public CAD entrypoints
+│       │   ├── step_reader.py                 # OpenCASCADE STEP/IGES B-Rep feature extractor
+│       │   ├── projector.py                   # HLRBRep_Algo 4-view projector & centerlines
+│       │   ├── layout.py                      # TCVN 7285/7286/3821 & ASME sheet layout engine
+│       │   └── exporters.py                   # DXF R2010 (ezdxf), standalone SVG, vector PDF
 │       └── data/
 │           ├── standards_registry.json        # 66 verified TCVN / ISO / ASME / BS standards
-│           ├── clauses_corpus.json            # 27 bilingual curated standard clauses
+│           ├── clauses_corpus.json            # 44 bilingual curated standard clauses
 │           ├── iso286_tables.json             # ISO 286-1/2 IT grades & fundamental deviation tables
 │           ├── iso2768_tables.json            # ISO 2768-1/2 (TCVN 2263-1/2) general tolerance tables
 │           ├── gdt_rules.json                 # ISO GPS vs ASME Y14.5-2018 GD&T validation rules
-│           └── surface_texture.json           # TCVN 5707/5120/2511 & ISO 21920 surface texture datasets
+│           ├── surface_texture.json           # TCVN 5707/5120/2511 & ISO 21920 surface texture datasets
+│           ├── drawing_review_checklist.json  # 35 HCMUTE + TCVN/ISO drawing audit rules
+│           ├── threads_and_fasteners.json     # ISO metric threads, ISO 965-1, ISO 273, DIN 912 tables
+│           ├── keys_and_bearings.json         # DIN 6885-A parallel keys & ISO 492 bearing fit matrices
+│           └── standard_tapers_and_materials.json # Morse/ISO/B&S/Metric tapers & engineering materials
 ├── tests/
 │   ├── test_golden_benchmark.py               # 146 deterministic engineering & QA regression tests
-│   └── test_cli_and_mcp.py                    # 3 CLI smoke & live MCP stdio integration tests
+│   ├── test_cli_and_mcp.py                    # 3 CLI smoke & live 18-tool MCP stdio integration tests
+│   ├── test_cad_step_pipeline.py              # 13 3D STEP-to-2D CAD pipeline, QA geometric audit & E2E tests
+│   └── test_tkck_p0.py                        # 90 Stage 1 (P0) mechanical design solver, CLI & MCP E2E tests
 ├── pyproject.toml
 └── README.md
 ```
