@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "standards_vn": ["TCVN 5120:2007 (ISO 4287:1997)", "TCVN 2511:2007 (ISO 12085:1996)", "TCVN 5707:2007 (ISO 1302:2002)"],
+    "latest_iso": ["ISO 21920-1:2021", "ISO 21920-2:2021", "ISO 21920-3:2021"],
+    "warning": "ISO 1302:2002, ISO 4287:1997, ISO 4288:1996, and ISO 12085:1996 were withdrawn and replaced by ISO 21920-1/2/3:2021. Note that ISO 21920-1:2021 defaults to max-rule rather than ISO 1302's 16%-rule unless explicitly specified. Legacy TCVN 2511:1995 (14 roughness classes) is SUPERSEDED."
+  },
+  "ra_preferred_series_um": [
+    0.006, 0.012, 0.025, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 6.3, 12.5, 25.0, 50.0, 100.0
+  ],
+  "iso1302_n_grades": [
+    {"grade": "N1", "ra_um": 0.025, "rz_approx_um": 0.1, "tcvn_2511_1995_class": 13, "typical_process": "Superfinishing, lapping, mirror polishing"},
+    {"grade": "N2", "ra_um": 0.05, "rz_approx_um": 0.2, "tcvn_2511_1995_class": 12, "typical_process": "Lapping, honing, superfinishing"},
+    {"grade": "N3", "ra_um": 0.1, "rz_approx_um": 0.4, "tcvn_2511_1995_class": 11, "typical_process": "Fine honing, lapping, precision grinding"},
+    {"grade": "N4", "ra_um": 0.2, "rz_approx_um": 0.8, "tcvn_2511_1995_class": 10, "typical_process": "Fine cylindrical/surface grinding, honing"},
+    {"grade": "N5", "ra_um": 0.4, "rz_approx_um": 1.6, "tcvn_2511_1995_class": 9, "typical_process": "Precision grinding, fine reaming, diamond turning"},
+    {"grade": "N6", "ra_um": 0.8, "rz_approx_um": 3.2, "tcvn_2511_1995_class": 8, "typical_process": "Commercial grinding, precision turning/boring, reaming"},
+    {"grade": "N7", "ra_um": 1.6, "rz_approx_um": 6.3, "tcvn_2511_1995_class": 7, "typical_process": "Finish CNC turning/milling, broaching, reaming"},
+    {"grade": "N8", "ra_um": 3.2, "rz_approx_um": 12.5, "tcvn_2511_1995_class": 6, "typical_process": "Standard finish turning, milling, drilling (general mating surfaces)"},
+    {"grade": "N9", "ra_um": 6.3, "rz_approx_um": 25.0, "tcvn_2511_1995_class": 5, "typical_process": "Semi-finish turning/milling, drilling (non-critical machined surfaces)"},
+    {"grade": "N10", "ra_um": 12.5, "rz_approx_um": 50.0, "tcvn_2511_1995_class": 4, "typical_process": "Rough turning/milling, sawing, die casting"},
+    {"grade": "N11", "ra_um": 25.0, "rz_approx_um": 100.0, "tcvn_2511_1995_class": 3, "typical_process": "Rough machining, sand casting, forging"},
+    {"grade": "N12", "ra_um": 50.0, "rz_approx_um": 200.0, "tcvn_2511_1995_class": 2, "typical_process": "Rough sand casting, flame cutting, rough forging"}
+  ],
+  "tcvn_2511_1995_legacy_classes": [
+    {"class_no": 1, "ra_max_um": 80.0, "rz_max_um": 320.0, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 2, "ra_max_um": 40.0, "rz_max_um": 160.0, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 3, "ra_max_um": 20.0, "rz_max_um": 80.0, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 4, "ra_max_um": 10.0, "rz_max_um": 40.0, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 5, "ra_max_um": 6.3, "rz_max_um": 25.0, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 6, "ra_max_um": 2.5, "rz_max_um": 10.0, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 7, "ra_max_um": 1.25, "rz_max_um": 6.3, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 8, "ra_max_um": 0.63, "rz_max_um": 3.2, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 9, "ra_max_um": 0.32, "rz_max_um": 1.6, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 10, "ra_max_um": 0.16, "rz_max_um": 0.8, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 11, "ra_max_um": 0.08, "rz_max_um": 0.4, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 12, "ra_max_um": 0.04, "rz_max_um": 0.2, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 13, "ra_max_um": 0.02, "rz_max_um": 0.1, "note": "Legacy TCVN 2511:1995 (superseded)"},
+    {"class_no": 14, "ra_max_um": 0.01, "rz_max_um": 0.05, "note": "Legacy TCVN 2511:1995 (superseded)"}
+  ],
+  "cutoff_sampling_lengths_iso4288_21920": [
+    {"ra_lower_excl_um": 0.0, "ra_upper_incl_um": 0.02, "lr_mm": 0.08, "ln_mm": 0.4},
+    {"ra_lower_excl_um": 0.02, "ra_upper_incl_um": 0.1, "lr_mm": 0.25, "ln_mm": 1.25},
+    {"ra_lower_excl_um": 0.1, "ra_upper_incl_um": 2.0, "lr_mm": 0.8, "ln_mm": 4.0},
+    {"ra_lower_excl_um": 2.0, "ra_upper_incl_um": 10.0, "lr_mm": 2.5, "ln_mm": 12.5},
+    {"ra_lower_excl_um": 10.0, "ra_upper_incl_um": 80.0, "lr_mm": 8.0, "ln_mm": 40.0}
+  ],
+  "machining_processes": [
+    {"process": "sand_casting", "ra_min_um": 12.5, "ra_typical_min_um": 12.5, "ra_typical_max_um": 25.0, "ra_max_um": 50.0},
+    {"process": "die_casting", "ra_min_um": 0.8, "ra_typical_min_um": 1.6, "ra_typical_max_um": 3.2, "ra_max_um": 6.3},
+    {"process": "forging", "ra_min_um": 3.2, "ra_typical_min_um": 6.3, "ra_typical_max_um": 12.5, "ra_max_um": 25.0},
+    {"process": "sawing", "ra_min_um": 3.2, "ra_typical_min_um": 6.3, "ra_typical_max_um": 25.0, "ra_max_um": 50.0},
+    {"process": "drilling", "ra_min_um": 1.6, "ra_typical_min_um": 3.2, "ra_typical_max_um": 6.3, "ra_max_um": 12.5},
+    {"process": "milling", "ra_min_um": 0.8, "ra_typical_min_um": 1.6, "ra_typical_max_um": 6.3, "ra_max_um": 12.5},
+    {"process": "turning", "ra_min_um": 0.4, "ra_typical_min_um": 1.6, "ra_typical_max_um": 6.3, "ra_max_um": 12.5},
+    {"process": "boring", "ra_min_um": 0.4, "ra_typical_min_um": 0.8, "ra_typical_max_um": 3.2, "ra_max_um": 6.3},
+    {"process": "reaming", "ra_min_um": 0.4, "ra_typical_min_um": 0.8, "ra_typical_max_um": 1.6, "ra_max_um": 3.2},
+    {"process": "broaching", "ra_min_um": 0.4, "ra_typical_min_um": 0.8, "ra_typical_max_um": 3.2, "ra_max_um": 6.3},
+    {"process": "grinding", "ra_min_um": 0.1, "ra_typical_min_um": 0.2, "ra_typical_max_um": 0.8, "ra_max_um": 1.6},
+    {"process": "honing", "ra_min_um": 0.05, "ra_typical_min_um": 0.1, "ra_typical_max_um": 0.4, "ra_max_um": 0.8},
+    {"process": "lapping", "ra_min_um": 0.012, "ra_typical_min_um": 0.025, "ra_typical_max_um": 0.2, "ra_max_um": 0.4},
+    {"process": "polishing", "ra_min_um": 0.012, "ra_typical_min_um": 0.025, "ra_typical_max_um": 0.2, "ra_max_um": 0.4}
+  ],
+  "functional_recommendations": [
+    {"application": "static_gasket_flange", "recommended_ra_um": [1.6, 3.2], "note": "Gasket seating requires controlled micro-serrations"},
+    {"application": "sliding_bearing_journal", "recommended_ra_um": [0.2, 0.8], "note": "Oil-film hydrodynamic bearing shaft journals"},
+    {"application": "rolling_bearing_seat", "recommended_ra_um": [0.4, 0.8], "note": "Precision IT5/IT6 shaft and IT6/IT7 housing bearing seats"},
+    {"application": "dynamic_lip_seal_shaft", "recommended_ra_um": [0.2, 0.8], "note": "Plunge-ground without helical lead; Rz 1.0..4.0 um"},
+    {"application": "o_ring_static_groove", "recommended_ra_um": [0.8, 1.6], "note": "Static O-ring sealing faces"},
+    {"application": "o_ring_dynamic_bore", "recommended_ra_um": [0.2, 0.4], "note": "Hydraulic/pneumatic cylinder bores"},
+    {"application": "general_machined_mating", "recommended_ra_um": [1.6, 3.2], "note": "Standard machined locating faces"},
+    {"application": "non_mating_machined", "recommended_ra_um": [6.3, 12.5], "note": "Clearance machined surfaces"}
+  ]
+}

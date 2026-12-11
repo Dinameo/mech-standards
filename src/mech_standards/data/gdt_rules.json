@@ -1,0 +1,187 @@
+{
+  "metadata": {
+    "description": "Deterministic GD&T rules separating ISO GPS (TCVN 5906:2007 / ISO 1101:2017 / ISO 8015:2011 / ISO 2692:2021) and ASME Y14.5-2018 (R2024)."
+  },
+  "systems": {
+    "ISO": {
+      "governing_standards": ["TCVN 5906:2007", "ISO 1101:2017", "ISO 8015:2011", "ISO 5459:2024", "ISO 2692:2021"],
+      "default_principle": "Independency Principle (ISO 8015:2011) — size tolerance does NOT automatically control form.",
+      "principle_override": "Envelope Requirement Ⓔ (ISO 14405-1) overrides Independency to enforce perfect form at MMS.",
+      "characteristic_count": 14,
+      "valid_modifiers": ["M", "L", "R", "E", "F", "P", "CZ", "SZ", "UZ", "OZ", "T", "ACS"],
+      "material_modifiers": {
+        "M": {"name": "MMR (Maximum Material Requirement)", "iso_ref": "ISO 2692:2021", "allows_bonus": true},
+        "L": {"name": "LMR (Least Material Requirement)", "iso_ref": "ISO 2692:2021", "allows_bonus": true},
+        "R": {"name": "RPR (Reciprocity Requirement)", "iso_ref": "ISO 2692:2021", "requires_companion": ["M", "L"]}
+      }
+    },
+    "ASME": {
+      "governing_standards": ["ASME Y14.5-2018 (R2024)"],
+      "default_principle": "Rule #1 (Envelope Principle) — perfect form at MMC is required by default for regular Features of Size.",
+      "principle_override": "Independency symbol Ⓘ overrides Rule #1.",
+      "characteristic_count": 12,
+      "removed_in_2018": ["concentricity", "symmetry"],
+      "valid_modifiers": ["M", "L", "I", "F", "P", "U", "T", "CF", "SEP REQT", "INDIVIDUALLY"],
+      "material_modifiers": {
+        "M": {"name": "MMC (Maximum Material Condition)", "asme_ref": "ASME Y14.5-2018 Sec. 5.8", "allows_bonus": true},
+        "L": {"name": "LMC (Least Material Condition)", "asme_ref": "ASME Y14.5-2018 Sec. 5.9", "allows_bonus": true}
+      }
+    }
+  },
+  "characteristics": {
+    "straightness": {
+      "symbol": "⎯",
+      "category": "form",
+      "name_vi": "Độ thẳng",
+      "datum_policy": "forbidden",
+      "diameter_zone_allowed": true,
+      "diameter_zone_note": "Allowed ONLY when applied to a derived median line / axis of a cylinder, NOT on a surface element.",
+      "material_modifier_allowed": true,
+      "material_modifier_note": "Allowed ONLY when applied to an axis/median plane (Feature of Size), never on a surface.",
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "flatness": {
+      "symbol": "⏥",
+      "category": "form",
+      "name_vi": "Độ phẳng",
+      "datum_policy": "forbidden",
+      "diameter_zone_allowed": false,
+      "material_modifier_allowed": true,
+      "material_modifier_note": "Allowed ONLY when applied to a derived median plane of a Feature of Size (not a single surface).",
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "circularity": {
+      "aliases": ["roundness"],
+      "symbol": "○",
+      "category": "form",
+      "name_vi": "Độ tròn",
+      "datum_policy": "forbidden",
+      "diameter_zone_allowed": false,
+      "material_modifier_allowed": false,
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "cylindricity": {
+      "symbol": "⌭",
+      "category": "form",
+      "name_vi": "Độ trụ",
+      "datum_policy": "forbidden",
+      "diameter_zone_allowed": false,
+      "material_modifier_allowed": false,
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "profile_of_a_line": {
+      "aliases": ["line_profile"],
+      "symbol": "⌒",
+      "category": "profile",
+      "name_vi": "Biên dạng đường bất kỳ",
+      "datum_policy": "optional",
+      "diameter_zone_allowed": false,
+      "material_modifier_allowed": false,
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "profile_of_a_surface": {
+      "aliases": ["surface_profile"],
+      "symbol": "⌓",
+      "category": "profile",
+      "name_vi": "Biên dạng bề mặt bất kỳ",
+      "datum_policy": "optional",
+      "diameter_zone_allowed": false,
+      "material_modifier_allowed": false,
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "perpendicularity": {
+      "symbol": "⊥",
+      "category": "orientation",
+      "name_vi": "Độ vuông góc",
+      "datum_policy": "required",
+      "diameter_zone_allowed": true,
+      "material_modifier_allowed": true,
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "angularity": {
+      "symbol": "∠",
+      "category": "orientation",
+      "name_vi": "Độ nghiêng",
+      "datum_policy": "required",
+      "diameter_zone_allowed": true,
+      "material_modifier_allowed": true,
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "parallelism": {
+      "symbol": "∥",
+      "category": "orientation",
+      "name_vi": "Độ song song",
+      "datum_policy": "required",
+      "diameter_zone_allowed": true,
+      "material_modifier_allowed": true,
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "position": {
+      "aliases": ["true_position"],
+      "symbol": "⌖",
+      "category": "location",
+      "name_vi": "Độ vị trí",
+      "datum_policy": "required",
+      "datum_note": "Position controls location relative to datums (except specialized composite lower-tier FRTZF pattern-to-pattern refinements; single-segment position requires at least one datum).",
+      "diameter_zone_allowed": true,
+      "material_modifier_allowed": true,
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "concentricity": {
+      "aliases": ["coaxiality"],
+      "symbol": "◎",
+      "category": "location",
+      "name_vi": "Độ đồng tâm / đồng trục",
+      "datum_policy": "required",
+      "diameter_zone_allowed": true,
+      "material_modifier_allowed": true,
+      "material_modifier_note": "Under ISO 2692:2021, MMR/LMR may be applied to coaxiality of a Feature of Size.",
+      "iso_valid": true,
+      "asme_valid": false,
+      "asme_rejection_reason": "REMOVED in ASME Y14.5-2018 (R2024): Concentricity was eliminated in ASME Y14.5-2018. Use Position (⌖), Circular Runout (↗), or Total Runout (⌰) instead."
+    },
+    "symmetry": {
+      "symbol": "⌯",
+      "category": "location",
+      "name_vi": "Độ đối xứng",
+      "datum_policy": "required",
+      "diameter_zone_allowed": false,
+      "material_modifier_allowed": true,
+      "material_modifier_note": "Under ISO 2692:2021, MMR/LMR may be applied to symmetry of a Feature of Size.",
+      "iso_valid": true,
+      "asme_valid": false,
+      "asme_rejection_reason": "REMOVED in ASME Y14.5-2018 (R2024): Symmetry was eliminated in ASME Y14.5-2018. Use Position (⌖) or Profile of a Surface (⌓) instead."
+    },
+    "circular_runout": {
+      "aliases": ["runout"],
+      "symbol": "↗",
+      "category": "runout",
+      "name_vi": "Độ đảo hướng tâm / mặt đầu (đảo đơn)",
+      "datum_policy": "required",
+      "diameter_zone_allowed": false,
+      "material_modifier_allowed": false,
+      "iso_valid": true,
+      "asme_valid": true
+    },
+    "total_runout": {
+      "symbol": "⌰",
+      "category": "runout",
+      "name_vi": "Độ đảo toàn phần",
+      "datum_policy": "required",
+      "diameter_zone_allowed": false,
+      "material_modifier_allowed": false,
+      "iso_valid": true,
+      "asme_valid": true
+    }
+  }
+}

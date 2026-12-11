@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "part1_standard": "TCVN 2263-1:2007 (ISO 2768-1:1989; parallel TCVN 7294-1:2003)",
+    "part2_standard": "TCVN 2263-2:2007 (ISO 2768-2:1989)",
+    "part2_warning": "ISO 2768-2:1989 was WITHDRAWN at ISO level and replaced by ISO 22081:2021. TCVN 2263-2:2007 remains active in Vietnam for legacy drawings, but new international ISO GPS drawings must use ISO 22081:2021."
+  },
+  "part1_linear": {
+    "unit": "mm",
+    "note": "For nominal sizes below 0.5 mm, deviations shall be indicated adjacent to the relevant nominal size.",
+    "classes": ["f", "m", "c", "v"],
+    "ranges": [
+      {"lower": 0.5, "lower_inclusive": true, "upper": 3.0, "f": 0.05, "m": 0.1, "c": 0.2, "v": null},
+      {"lower": 3.0, "lower_inclusive": false, "upper": 6.0, "f": 0.05, "m": 0.1, "c": 0.3, "v": 0.5},
+      {"lower": 6.0, "lower_inclusive": false, "upper": 30.0, "f": 0.1, "m": 0.2, "c": 0.5, "v": 1.0},
+      {"lower": 30.0, "lower_inclusive": false, "upper": 120.0, "f": 0.15, "m": 0.3, "c": 0.8, "v": 1.5},
+      {"lower": 120.0, "lower_inclusive": false, "upper": 400.0, "f": 0.2, "m": 0.5, "c": 1.2, "v": 2.5},
+      {"lower": 400.0, "lower_inclusive": false, "upper": 1000.0, "f": 0.3, "m": 0.8, "c": 2.0, "v": 4.0},
+      {"lower": 1000.0, "lower_inclusive": false, "upper": 2000.0, "f": 0.5, "m": 1.2, "c": 3.0, "v": 6.0},
+      {"lower": 2000.0, "lower_inclusive": false, "upper": 4000.0, "f": null, "m": 2.0, "c": 4.0, "v": 8.0}
+    ]
+  },
+  "part1_external_radius_chamfer": {
+    "unit": "mm",
+    "note": "External radii and chamfer heights (broken edges).",
+    "classes": ["f", "m", "c", "v"],
+    "ranges": [
+      {"lower": 0.5, "lower_inclusive": true, "upper": 3.0, "f": 0.2, "m": 0.2, "c": 0.4, "v": 0.4},
+      {"lower": 3.0, "lower_inclusive": false, "upper": 6.0, "f": 0.5, "m": 0.5, "c": 1.0, "v": 1.0},
+      {"lower": 6.0, "lower_inclusive": false, "upper": null, "f": 1.0, "m": 1.0, "c": 2.0, "v": 2.0}
+    ]
+  },
+  "part1_angular": {
+    "unit": "deg_min",
+    "note": "Nominal length is the length of the shorter side of the angle.",
+    "classes": ["f", "m", "c", "v"],
+    "ranges": [
+      {
+        "lower": 0.0, "lower_inclusive": false, "upper": 10.0,
+        "f": {"label": "±1°", "arcmin": 60, "degrees": 1.0},
+        "m": {"label": "±1°", "arcmin": 60, "degrees": 1.0},
+        "c": {"label": "±1° 30'", "arcmin": 90, "degrees": 1.5},
+        "v": {"label": "±3°", "arcmin": 180, "degrees": 3.0}
+      },
+      {
+        "lower": 10.0, "lower_inclusive": false, "upper": 50.0,
+        "f": {"label": "±0° 30'", "arcmin": 30, "degrees": 0.5},
+        "m": {"label": "±0° 30'", "arcmin": 30, "degrees": 0.5},
+        "c": {"label": "±1°", "arcmin": 60, "degrees": 1.0},
+        "v": {"label": "±2°", "arcmin": 120, "degrees": 2.0}
+      },
+      {
+        "lower": 50.0, "lower_inclusive": false, "upper": 120.0,
+        "f": {"label": "±0° 20'", "arcmin": 20, "degrees": 0.333333},
+        "m": {"label": "±0° 20'", "arcmin": 20, "degrees": 0.333333},
+        "c": {"label": "±0° 30'", "arcmin": 30, "degrees": 0.5},
+        "v": {"label": "±1°", "arcmin": 60, "degrees": 1.0}
+      },
+      {
+        "lower": 120.0, "lower_inclusive": false, "upper": 400.0,
+        "f": {"label": "±0° 10'", "arcmin": 10, "degrees": 0.166667},
+        "m": {"label": "±0° 10'", "arcmin": 10, "degrees": 0.166667},
+        "c": {"label": "±0° 15'", "arcmin": 15, "degrees": 0.25},
+        "v": {"label": "±0° 30'", "arcmin": 30, "degrees": 0.5}
+      },
+      {
+        "lower": 400.0, "lower_inclusive": false, "upper": null,
+        "f": {"label": "±0° 5'", "arcmin": 5, "degrees": 0.083333},
+        "m": {"label": "±0° 5'", "arcmin": 5, "degrees": 0.083333},
+        "c": {"label": "±0° 10'", "arcmin": 10, "degrees": 0.166667},
+        "v": {"label": "±0° 20'", "arcmin": 20, "degrees": 0.333333}
+      }
+    ]
+  },
+  "part2_straightness_flatness": {
+    "unit": "mm",
+    "classes": ["H", "K", "L"],
+    "ranges": [
+      {"lower": 0.0, "lower_inclusive": false, "upper": 10.0, "H": 0.02, "K": 0.05, "L": 0.1},
+      {"lower": 10.0, "lower_inclusive": false, "upper": 30.0, "H": 0.05, "K": 0.1, "L": 0.2},
+      {"lower": 30.0, "lower_inclusive": false, "upper": 100.0, "H": 0.1, "K": 0.2, "L": 0.4},
+      {"lower": 100.0, "lower_inclusive": false, "upper": 300.0, "H": 0.2, "K": 0.4, "L": 0.8},
+      {"lower": 300.0, "lower_inclusive": false, "upper": 1000.0, "H": 0.3, "K": 0.6, "L": 1.2},
+      {"lower": 1000.0, "lower_inclusive": false, "upper": 3000.0, "H": 0.4, "K": 0.8, "L": 1.6}
+    ]
+  },
+  "part2_perpendicularity": {
+    "unit": "mm",
+    "classes": ["H", "K", "L"],
+    "note": "Nominal length is the length of the shorter of the two sides forming the right angle.",
+    "ranges": [
+      {"lower": 0.0, "lower_inclusive": false, "upper": 100.0, "H": 0.2, "K": 0.4, "L": 0.6},
+      {"lower": 100.0, "lower_inclusive": false, "upper": 300.0, "H": 0.3, "K": 0.6, "L": 1.0},
+      {"lower": 300.0, "lower_inclusive": false, "upper": 1000.0, "H": 0.4, "K": 0.8, "L": 1.5},
+      {"lower": 1000.0, "lower_inclusive": false, "upper": 3000.0, "H": 0.5, "K": 1.0, "L": 2.0}
+    ]
+  },
+  "part2_symmetry": {
+    "unit": "mm",
+    "classes": ["H", "K", "L"],
+    "note": "Nominal length is the length of the shorter of the two features.",
+    "ranges": [
+      {"lower": 0.0, "lower_inclusive": false, "upper": 100.0, "H": 0.5, "K": 0.6, "L": 1.0},
+      {"lower": 100.0, "lower_inclusive": false, "upper": 300.0, "H": 0.5, "K": 1.0, "L": 2.0},
+      {"lower": 300.0, "lower_inclusive": false, "upper": 1000.0, "H": 0.5, "K": 1.5, "L": 3.0},
+      {"lower": 1000.0, "lower_inclusive": false, "upper": 3000.0, "H": 0.6, "K": 2.0, "L": 4.0}
+    ]
+  },
+  "part2_circular_runout": {
+    "unit": "mm",
+    "classes": ["H", "K", "L"],
+    "note": "ISO 2768-2 Table 4 gives single values per class independent of nominal size (H=0.1, K=0.2, L=0.5 mm).",
+    "ranges": [
+      {"lower": 0.0, "lower_inclusive": false, "upper": 3000.0, "H": 0.1, "K": 0.2, "L": 0.5}
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mech-standards"
+version = "0.1.0"
+description = "Neuro-Symbolic Mechanical Drawing Standards Core (TCVN / ISO / ASME), Deterministic Tolerance Engine, Hybrid FTS5 Clause Search, CLI, and MCP Stdio Server."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "mech-standards contributors" }
+]
+keywords = [
+    "mechanical-engineering",
+    "tcvn",
+    "iso-286",
+    "iso-2768",
+    "gdt",
+    "asme-y14-5",
+    "mcp",
+    "standards",
+]
+dependencies = [
+    "mcp>=1.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+mech-standards = "mech_standards.cli:main"
+mech-standards-mcp = "mech_standards.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mech_standards"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,61 @@
+---
+name: mechanical-drawing-standards
+description: Deterministic Mechanical Drawing Standards assistant for TCVN, ISO GPS/TPD, and ASME Y14.5-2018. Use whenever answering questions about mechanical engineering drawings, limits and fits (ISO 286 / TCVN 2244-2245), general tolerances (ISO 2768 / TCVN 2263 / ISO 22081), GD&T frames (ISO 1101 / TCVN 5906 / ASME Y14.5), tapers/cones (ISO 3040), MMR/LMR bonus tolerances (ISO 2692), surface texture (TCVN 5707 / ISO 21920), or verifying TCVN/ISO standard codes and validity.
+---
+
+# Mechanical Drawing Standards (Neuro-Symbolic Protocol)
+
+## Mandatory Operating Rules
+
+### 1. Confirm Governing Standard System First
+Before interpreting any drawing note, tolerance, projection, or GD&T callout, **explicitly confirm or state the governing standard system**:
+- **TCVN / ISO GPS** (`TCVN 5906:2007`, `ISO 8015:2011`, `ISO 1101:2017`):
+  - Default principle: **Independency Principle** (`ISO 8015:2011`) — linear size tolerance does NOT automatically control form unless `Ⓔ` (Envelope Requirement) is explicitly specified.
+  - Default projection: **First-Angle Projection** (Method E, `TCVN 7582-2:2006` / `ISO 5456-2`).
+  - **14 geometric characteristics** (retains Concentricity `◎` and Symmetry `⌯`).
+- **ASME Y14.5-2018 (R2024)**:
+  - Default principle: **Rule #1 (Envelope Principle)** — perfect form at MMC is required by default unless `Ⓘ` (Independency) is explicitly specified.
+  - Default projection: **Third-Angle Projection**.
+  - **12 geometric characteristics** (**Concentricity and Symmetry were REMOVED in 2018**; use Position, Runout, or Profile instead).
+
+If the user's drawing does not state the governing system, state your assumption explicitly (`TCVN/ISO` for Vietnamese / European drawings; `ASME Y14.5-2018` for US/imperial drawings) and ask to confirm when the difference changes pass/fail interpretation.
+
+### 2. NEVER Guess Numbers or Standard Validity — Always Call Tools
+LLMs must **NEVER** recall tolerance table values, fit limits, general tolerances, taper angles, bonus tolerances, or standard code validity from memory.
+
+**ALWAYS** execute the deterministic `mech-standards` MCP tools (or equivalent `mech-standards` CLI commands):
+
+| Task | MCP Tool | CLI Equivalent |
+|---|---|---|
+| Check standard code, VN status, ISO equivalent, traps | `resolve_standard` | `mech-standards resolve "<code>"` |
+| Look up hole/shaft tolerance zone (`H7`, `g6`, `K7`, `M6`...) | `lookup_tolerance_zone` | `mech-standards zone <D_mm> <zone>` |
+| Compute hole-shaft fit (`H7/g6`, `H7/p6`, clearances, type) | `lookup_fit` | `mech-standards fit <D_mm> <H/s>` |
+| General tolerances (`TCVN 2263-1/2`, `ISO 2768-mK`) | `lookup_general_tolerance` | `mech-standards general <D_mm> <class> --category <cat>` |
+| Cone / taper geometry (`ISO 3040`, `TCVN 4367`) | `calc_taper` | `mech-standards taper --D ... --d ... --L ...` |
+| MMR/LMR (MMC/LMC) bonus tolerance & Virtual Condition | `calc_bonus_tolerance` | `mech-standards bonus --type ... --min ... --max ... --actual ... --geo ...` |
+| Validate a GD&T feature control frame (`ISO` vs `ASME`) | `verify_gdt_frame` | `mech-standards gdt <char> <tol> --system <ISO\|ASME> ...` |
+| Surface texture (`Ra`, `N`-grade, `lr/ln`, legacy class) | `lookup_surface_texture` | `mech-standards surface --ra ...` |
+| Search & cite verified standard clauses (EN/VI, FTS5) | `search_standards_clauses` | `mech-standards search "<query>" --system <sys>` |
+
+### 3. Mandatory Citation & Warning Format
+Whenever citing a Vietnamese or international standard, ALWAYS report all 5 fields from `resolve_standard`:
+1. **Exact TCVN code & year** (e.g., `TCVN 2263-2:2007`)
+2. **Vietnam validity status** (`active`, `legacy_active`, `superseded`, `not_adopted`, or `non_mechanical_trap`)
+3. **ISO equivalent** (e.g., `ISO 2768-2:1989`)
+4. **Latest ISO update / status** (e.g., `ISO 22081:2021` — ISO 2768-2 withdrawn)
+5. **Any code-trap or replacement warnings** returned by the tool.
+
+### 4. High-Risk Code Traps to Flag Immediately
+Always run `resolve_standard` when encountering these frequently confused codes:
+- `TCVN 3743:1983` = Industrial lighting (**NOT** welding — welding is `TCVN 3746:1983` / `ISO 2553:2019`).
+- `TCVN 7573:2006` = Hot-rolled carbon steel sheet (`ISO 16160:2005`, **NOT** Parts list `ISO 7573` which is `TCVN 3824:2008`).
+- `TCVN 7582-1..4:2006` = Projection methods (`ISO 5456-1..4`, **NOT** Parts list).
+- `TCVN 7584:2006` = Cylindrical gear modules (`ISO 54:1996`, **NOT** Cones `ISO 3040:2016`).
+- `TCVN 2244-1` / `TCVN 2244-2` = **Non-existent VSQI split codes** (use `TCVN 2244:1999` + `TCVN 2245:1999`).
+- `TCVN 2-74` (`TCVN 2:1974`), `TCVN 3821:1983`, `TCVN 5705:1993`, `TCVN 2511:1995` = **Superseded** legacy codes.
+- `ISO 2768-2:1989` (`TCVN 2263-2:2007`) = **Withdrawn at ISO level**, replaced by `ISO 22081:2021`.
+- `ISO 1302:2002` / `ISO 4287:1997` (`TCVN 5707:2007` / `TCVN 5120:2007`) = **Withdrawn at ISO level**, replaced by `ISO 21920-1/2/3:2021` (note: ISO 21920-1 switches default from 16%-rule to max-rule).
+
+## References
+- [references/standards-matrix.md](references/standards-matrix.md) — Verified TCVN ↔ ISO ↔ Latest ISO matrix and trap table.
+- [references/iso-vs-asme-rules.md](references/iso-vs-asme-rules.md) — Detailed ISO GPS vs ASME Y14.5-2018 comparison.

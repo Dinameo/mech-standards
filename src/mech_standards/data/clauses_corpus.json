@@ -1,0 +1,278 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "description": "Verified mechanical drawing standards clause corpus for Hybrid FTS5 BM25 + exact standard-code boosted retrieval."
+  },
+  "clauses": [
+    {
+      "clause_id": "TCVN-7285-2003-4",
+      "standard_code": "TCVN 7285:2003",
+      "iso_code": "ISO 5457:1999",
+      "clause_ref": "Clause 4",
+      "system": "TCVN/ISO",
+      "domain": "drawing_layout",
+      "title": "Drawing sheet sizes and layout borders (Khổ giấy và khung bản vẽ)",
+      "content": "TCVN 7285:2003 (ISO 5457:1999; latest ISO 5457:2017) specifies trimmed ISO-A series drawing sheets A0 (841x1189 mm), A1 (594x841 mm), A2 (420x594 mm), A3 (297x420 mm), and A4 (210x297 mm). Filing margin on the left edge is 20 mm (including border); other borders are 10 mm. Replaces legacy TCVN 2:1974 (TCVN 2-74)."
+    },
+    {
+      "clause_id": "TCVN-3821-2008-5",
+      "standard_code": "TCVN 3821:2008",
+      "iso_code": "ISO 7200:2004",
+      "clause_ref": "Clause 5",
+      "system": "TCVN/ISO",
+      "domain": "drawing_layout",
+      "title": "Title block data fields (Phần dữ liệu trong khung tên)",
+      "content": "TCVN 3821:2008 (ISO 7200:2004) defines mandatory and optional data fields in title blocks (maximum width 180 mm to fit A4 filing): legal owner, identification number, date of issue, segment/sheet number, title, approval person, creator, document type. Replaces legacy TCVN 3821:1983 (TCVN 3821-83)."
+    },
+    {
+      "clause_id": "TCVN-3824-2008-4",
+      "standard_code": "TCVN 3824:2008",
+      "iso_code": "ISO 7573:1983",
+      "clause_ref": "Clause 4",
+      "system": "TCVN/ISO",
+      "domain": "drawing_layout",
+      "title": "Parts list / Item lists rules (Bảng kê chi tiết)",
+      "content": "TCVN 3824:2008 (ISO 7573:1983; latest ISO 7573:2008) specifies item lists (parts list / BOM) on assembly drawings or separate sheets with columns: item reference, quantity, description, material, standard/part number. Do NOT confuse with TCVN 7573 (hot-rolled steel sheet, ISO 16160) or TCVN 7582 (projection methods, ISO 5456)."
+    },
+    {
+      "clause_id": "TCVN-7286-2003-4",
+      "standard_code": "TCVN 7286:2003",
+      "iso_code": "ISO 5455:1979",
+      "clause_ref": "Clause 4",
+      "system": "TCVN/ISO",
+      "domain": "drawing_layout",
+      "title": "Recommended drawing scales (Tỷ lệ bản vẽ)",
+      "content": "TCVN 7286:2003 (ISO 5455:1979) specifies recommended scales: Full size 1:1; Enlargement scales 2:1, 5:1, 10:1, 20:1, 50:1; Reduction scales 1:2, 1:5, 1:10, 1:20, 1:50, 1:100, 1:200, 1:500, 1:1000. Dimensional values on the drawing always indicate the true nominal size regardless of scale."
+    },
+    {
+      "clause_id": "TCVN-7284-0-2003-4",
+      "standard_code": "TCVN 7284-0:2003",
+      "iso_code": "ISO 3098-0:1997",
+      "clause_ref": "Clause 4",
+      "system": "TCVN/ISO",
+      "domain": "drawing_layout",
+      "title": "Technical lettering height series and CAD lettering (Chữ viết bản vẽ và CAD)",
+      "content": "TCVN 7284-0:2003, TCVN 7284-2:2003, and TCVN 7284-5:2005 (ISO 3098-0/2/5; latest ISO 3098-1:2015) specify nominal lettering heights following sqrt(2) progression: 1.8, 2.5, 3.5, 5, 7, 10, 14, 20 mm, Type A (d=h/14) and Type B (d=h/10), vertical or 75-degree italic."
+    },
+    {
+      "clause_id": "TCVN-7582-2-2006-4",
+      "standard_code": "TCVN 7582-2:2006",
+      "iso_code": "ISO 5456-2:1996",
+      "clause_ref": "Clause 4",
+      "system": "TCVN/ISO",
+      "domain": "projections",
+      "title": "First-angle vs Third-angle orthographic projection (Phép chiếu góc thứ nhất và góc thứ ba)",
+      "content": "TCVN 7582-2:2006 (ISO 5456-2:1996) defines First-Angle Projection (Method E — default in Vietnam TCVN and Europe ISO, left view placed on the right, top view placed below) and Third-Angle Projection (Method A — default in ASME/US/Japan, right view placed on the right, top view placed above). The projection symbol MUST appear in the title block. Note: TCVN 7582 is projection methods, NOT parts list."
+    },
+    {
+      "clause_id": "TCVN-8-24-2002-3",
+      "standard_code": "TCVN 8-24:2002",
+      "iso_code": "ISO 128-24:1999",
+      "clause_ref": "Table 1",
+      "system": "TCVN/ISO",
+      "domain": "lines_and_views",
+      "title": "Line types and width ratios on mechanical drawings (Nét vẽ cơ khí)",
+      "content": "TCVN 8-20:2002 and TCVN 8-24:2002 (ISO 128-20/24; consolidated in ISO 128-2:2022) specify thick-to-thin line width ratio of 2:1 (e.g., 0.5 mm thick / 0.25 mm thin, or 0.7 mm / 0.35 mm). Continuous wide (01.2) = visible outlines; continuous narrow (01.1) = dimension, extension, hatching, leader lines; dashed narrow (02.1) = hidden edges; long-dashed dotted narrow (04.1) = centerlines and pitch circles."
+    },
+    {
+      "clause_id": "TCVN-8-44-2003-5",
+      "standard_code": "TCVN 8-44:2003",
+      "iso_code": "ISO 128-44:2001",
+      "clause_ref": "Clause 5",
+      "system": "TCVN/ISO",
+      "domain": "lines_and_views",
+      "title": "Sections, cuts, and non-hatched longitudinal elements (Hình cắt, mặt cắt và quy ước không gạch mặt cắt)",
+      "content": "TCVN 8-40:2003, TCVN 8-44:2003, and TCVN 8-50:2005 (ISO 128-40/44/50; consolidated in ISO 128-3:2022) mandate that ribs/webs, fasteners (bolts, nuts, washers, pins, rivets), shafts, keys, and gear teeth cut longitudinally along their axis are NOT hatched. Hatching lines are continuous narrow lines at 45 degrees to principal outlines."
+    },
+    {
+      "clause_id": "TCVN-5907-1995-4",
+      "standard_code": "TCVN 5907:1995",
+      "iso_code": "ISO 6410-1:1993",
+      "clause_ref": "Clause 4",
+      "system": "TCVN/ISO",
+      "domain": "machine_elements",
+      "title": "Conventional representation of screw threads (Biểu diễn quy ước ren)",
+      "content": "TCVN 5907:1995 (ISO 6410-1:1993; latest ISO 6410-1:2021; replaces TCVN 204-66 and TCVN 12-85) specifies: external thread crests (major diameter) are drawn with continuous wide lines, roots (minor diameter) with continuous narrow lines; internal thread crests (minor diameter) are continuous wide, roots (major diameter) continuous narrow. In end views, the root circle is a 3/4 continuous narrow circle. In assembled threaded joints, external thread takes precedence over internal thread."
+    },
+    {
+      "clause_id": "TCVN-13-2008-4",
+      "standard_code": "TCVN 13:2008",
+      "iso_code": "ISO 2203:1973",
+      "clause_ref": "Clause 4",
+      "system": "TCVN/ISO",
+      "domain": "machine_elements",
+      "title": "Conventional representation of gears and gear modules (Biểu diễn bánh răng và môđun)",
+      "content": "TCVN 13:2008 (ISO 2203:1973) specifies gear drawing conventions: tip circle (addendum) in continuous wide line, pitch circle in long-dashed dotted narrow line, root circle (dedendum) omitted in unsectioned views or drawn as continuous narrow line (continuous wide in axial section). Cylindrical gear standard modules are governed by TCVN 7584:2006 (ISO 54:1996), NOT ISO 3040 (cones)."
+    },
+    {
+      "clause_id": "TCVN-3746-1983-ISO-2553",
+      "standard_code": "TCVN 3746:1983",
+      "iso_code": "ISO 2553:2019",
+      "clause_ref": "General",
+      "system": "TCVN/ISO",
+      "domain": "welding",
+      "title": "Welding symbols on drawings — TCVN 3746 vs ISO 2553 and TCVN 3743 trap (Ký hiệu mối hàn)",
+      "content": "TCVN 3746:1983 is the legacy active Vietnamese standard for symbolic representation of welded joints; international drawings use ISO 2553:2019 (System A dual reference line for ISO/EU vs System B single reference line for AWS/ASME). NEVER cite TCVN 3743:1983 for welding — TCVN 3743:1983 is industrial artificial lighting (non-mechanical trap)."
+    },
+    {
+      "clause_id": "TCVN-7583-1-2006-4",
+      "standard_code": "TCVN 7583-1:2006",
+      "iso_code": "ISO 129-1:2004",
+      "clause_ref": "Clause 4",
+      "system": "TCVN/ISO",
+      "domain": "dimensioning",
+      "title": "General principles of dimensioning (Nguyên tắc chung ghi kích thước)",
+      "content": "TCVN 7583-1:2006 (ISO 129-1:2004; latest ISO 129-1:2018; replaces legacy TCVN 5705:1993) establishes dimensioning rules: each feature is dimensioned once; avoid over-dimensioned closed chains (use auxiliary reference dimensions in parentheses); linear dimensions are in millimeters without writing 'mm'; diameter prefix Ø, radius R, sphere SØ/SR, square □."
+    },
+    {
+      "clause_id": "ISO-3040-2016-5",
+      "standard_code": "ISO 3040:2016",
+      "iso_code": "ISO 3040:2016",
+      "clause_ref": "Clause 5",
+      "system": "TCVN/ISO",
+      "domain": "tapers_cones",
+      "title": "Dimensioning and tolerancing of cones and tapers (Độ côn và dung sai hình côn)",
+      "content": "ISO 3040:2016 (with legacy VN references TCVN 4367:1986 and TCVN 135:1963) defines taper ratio C = (D - d) / L = 2 * tan(alpha / 2), where D is large diameter, d is small diameter, L is axial length, and alpha is the full included cone angle. Slope S = (D - d) / (2 * L) = tan(alpha / 2) = C / 2. The taper symbol points toward the smaller diameter."
+    },
+    {
+      "clause_id": "TCVN-2244-1999-5",
+      "standard_code": "TCVN 2244:1999",
+      "iso_code": "ISO 286-1:2010",
+      "clause_ref": "Clause 5",
+      "system": "TCVN/ISO",
+      "domain": "limits_and_fits",
+      "title": "ISO limits and fits system: Hole basis vs Shaft basis and interval boundary rule (Hệ thống dung sai lắp ghép lỗ cơ bản / trục cơ bản)",
+      "content": "TCVN 2244:1999 (ISO 286-1:1988; latest ISO 286-1:2010) and TCVN 2245:1999 (ISO 286-2:1988; latest ISO 286-2:2010) define the ISO code system for linear size tolerances. Nominal size ranges are strictly lower-exclusive and upper-inclusive: (lower, upper], e.g., 30.0 mm belongs to (18, 30], while 30.1 mm belongs to (30, 50]. Uppercase letters A..ZC denote holes (EI, ES); lowercase a..zc denote shafts (ei, es). Hole-basis system uses H (EI=0) as basic hole; shaft-basis uses h (es=0) as basic shaft. Split codes 'TCVN 2244-1' and 'TCVN 2244-2' do NOT exist in VSQI."
+    },
+    {
+      "clause_id": "ISO-286-1-2010-DELTA",
+      "standard_code": "TCVN 2244:1999",
+      "iso_code": "ISO 286-1:2010",
+      "clause_ref": "Table 4 & Table 5",
+      "system": "TCVN/ISO",
+      "domain": "limits_and_fits",
+      "title": "ISO 286-1 Delta rule for holes K, M, N, P..ZC (Quy tắc Delta cho sai lệch cơ bản lỗ)",
+      "content": "For nominal sizes > 3 mm up to 500 mm, hole upper deviation ES for K, M, N (grades <= IT8) and P..ZC (grades <= IT7) applies the Delta adjustment ES = -ei + Delta where Delta = IT_n - IT_{n-1}. For nominal sizes <= 3 mm and > 500 mm, Delta = 0. Special exceptions: M6 in (250, 315] has ES = -9 um (not -11 um); K for grades > IT8 has ES = 0; N for grades > IT8 (> 3..500 mm) has ES = 0."
+    },
+    {
+      "clause_id": "ISO-286-FIT-CLASSIFICATION",
+      "standard_code": "TCVN 2245:1999",
+      "iso_code": "ISO 286-2:2010",
+      "clause_ref": "Clause 4",
+      "system": "TCVN/ISO",
+      "domain": "limits_and_fits",
+      "title": "Classification of fits: Clearance, Transition, and Interference (Phân loại lắp lỏng, trung gian, lắp chặt)",
+      "content": "Given hole limits [EI, ES] and shaft limits [ei, es]: maximum clearance S_max = ES - ei; minimum clearance S_min = EI - es. If S_min >= 0: Clearance fit (lắp lỏng, e.g., H7/g6, H7/f7, H8/f7, H7/h6). If S_max <= 0: Interference fit (lắp chặt / dôi, e.g., H7/p6, H7/r6, H7/s6, H7/u6), with N_max = -S_min = es - EI and N_min = -S_max = ei - ES. If S_min < 0 and S_max > 0: Transition fit (lắp trung gian, e.g., H7/js6, H7/k6, H7/m6, H7/n6)."
+    },
+    {
+      "clause_id": "TCVN-2263-1-2007-4",
+      "standard_code": "TCVN 2263-1:2007",
+      "iso_code": "ISO 2768-1:1989",
+      "clause_ref": "Tables 1-3",
+      "system": "TCVN/ISO",
+      "domain": "general_tolerances",
+      "title": "General tolerances for linear and angular dimensions (Dung sai chung kích thước dài và góc)",
+      "content": "TCVN 2263-1:2007 (ISO 2768-1:1989; parallel TCVN 7294-1:2003) defines four tolerance classes: f (fine), m (medium), c (coarse), and v (very coarse) for linear dimensions (0.5 to 4000 mm), external radii and chamfer heights (from 0.5 mm), and angular dimensions (indexed by the length of the shorter side). Linear dimensions below 0.5 mm must be individually toleranced."
+    },
+    {
+      "clause_id": "TCVN-2263-2-2007-ISO-22081",
+      "standard_code": "TCVN 2263-2:2007",
+      "iso_code": "ISO 2768-2:1989",
+      "clause_ref": "Withdrawal Notice & ISO 22081:2021",
+      "system": "TCVN/ISO",
+      "domain": "general_tolerances",
+      "title": "General geometrical tolerances H/K/L and ISO 2768-2 withdrawal by ISO 22081:2021 (Dung sai hình học chung và thay thế ISO 22081)",
+      "content": "TCVN 2263-2:2007 (ISO 2768-2:1989) defines general geometrical tolerance classes H, K, L for straightness/flatness, perpendicularity, symmetry, and circular run-out (H=0.1, K=0.2, L=0.5 mm). CRITICAL: ISO 2768-2:1989 was WITHDRAWN at ISO level and replaced by ISO 22081:2021, which uses general surface profile tolerances relative to an explicit datum system rather than H/K/L tables."
+    },
+    {
+      "clause_id": "ISO-8015-2011-5-5",
+      "standard_code": "ISO 8015:2011",
+      "iso_code": "ISO 8015:2011",
+      "clause_ref": "Clause 5.5",
+      "system": "TCVN/ISO",
+      "domain": "gdt",
+      "title": "ISO GPS Independency Principle vs Envelope Requirement (E) (Nguyên tắc Độc lập ISO 8015)",
+      "content": "Under ISO 8015:2011 (the foundation of ISO GPS and TCVN 5906:2007), every GPS specification for a feature or relation is fulfilled independently of other specifications unless stated otherwise (Independency Principle / Nguyên tắc Độc lập). A linear size tolerance (two-point size LP per ISO 14405-1) does NOT automatically restrict form error. To enforce perfect form at maximum material size (Envelope Principle), the symbol Ⓔ must be explicitly added after the size tolerance."
+    },
+    {
+      "clause_id": "ASME-Y14-5-2018-RULE1",
+      "standard_code": "ASME Y14.5-2018 (R2024)",
+      "iso_code": null,
+      "clause_ref": "Section 5.7.1 (Rule #1)",
+      "system": "ASME",
+      "domain": "gdt",
+      "title": "ASME Y14.5-2018 Rule #1 (Envelope Principle) and Independency Override (I)",
+      "content": "Under ASME Y14.5-2018 (R2024) Rule #1 (Limits of Size / Envelope Principle), where only a tolerance of size is specified for a regular Feature of Size, the limits of size prescribe the extent to which variations in its geometric form, as well as size, are allowed: perfect form at MMC is required. To override Rule #1 and invoke Independency, the circled-I modifier Ⓘ must be explicitly applied."
+    },
+    {
+      "clause_id": "ASME-Y14-5-2018-REMOVED",
+      "standard_code": "ASME Y14.5-2018 (R2024)",
+      "iso_code": null,
+      "clause_ref": "Section 1.4 & Appendix",
+      "system": "ASME",
+      "domain": "gdt",
+      "title": "ASME Y14.5-2018 removal of Concentricity and Symmetry (12 characteristics)",
+      "content": "ASME Y14.5-2018 (R2024) REMOVED Concentricity (◎) and Symmetry (⌯) from the standard, leaving 12 geometric characteristics (versus 14 in ISO 1101:2017 / TCVN 5906:2007). In ASME Y14.5-2018 drawings, coaxiality and mid-plane location must be controlled using Position (⌖), Circular Runout (↗), Total Runout (⌰), or Profile of a Surface (⌓)."
+    },
+    {
+      "clause_id": "TCVN-5906-2007-ISO-1101-DATUM",
+      "standard_code": "TCVN 5906:2007",
+      "iso_code": "ISO 1101:2017",
+      "clause_ref": "Clause 8 & Table 1",
+      "system": "TCVN/ISO",
+      "domain": "gdt",
+      "title": "GD&T feature control frame datum rules (Quy tắc chuẩn trong khung dung sai hình học)",
+      "content": "Under TCVN 5906:2007 (ISO 1101:2004; latest ISO 1101:2017) and ASME Y14.5-2018: Form tolerances (straightness, flatness, circularity, cylindricity) NEVER reference a datum. Orientation (perpendicularity, angularity, parallelism), Location (position, concentricity, symmetry), and Runout (circular runout, total runout) MUST reference at least one datum. Profile tolerances (profile of a line, profile of a surface) may be used without datums (controlling form only) or with datums (controlling form, orientation, and location)."
+    },
+    {
+      "clause_id": "ISO-2692-2021-MMR-LMR",
+      "standard_code": "ISO 2692:2021",
+      "iso_code": "ISO 2692:2021",
+      "clause_ref": "Clauses 4-6",
+      "system": "TCVN/ISO",
+      "domain": "gdt",
+      "title": "Maximum Material Requirement (MMR), Least Material Requirement (LMR), and Bonus Tolerance (Yêu cầu vật liệu tối đa và dung sai thưởng)",
+      "content": "ISO 2692:2021 (and ASME Y14.5-2018 MMC/LMC) defines bonus tolerance for Features of Size with Ⓜ (MMR/MMC) or Ⓛ (LMR/LMC). For an internal feature (hole): MMS = D_min, LMS = D_max; at actual mating size D_act, MMR bonus = D_act - D_min and LMR bonus = D_max - D_act; Virtual Condition (MMVC) = D_min - t_geo. For an external feature (shaft): MMS = D_max, LMS = D_min; MMR bonus = D_max - D_act and LMR bonus = D_act - D_min; Virtual Condition (MMVC) = D_max + t_geo. Total allowable geometric tolerance = t_geo + bonus. Reciprocity Requirement Ⓡ (RPR, ISO 2692 only) must accompany Ⓜ or Ⓛ."
+    },
+    {
+      "clause_id": "ISO-5459-2024-DATUMS",
+      "standard_code": "ISO 5459:2024",
+      "iso_code": "ISO 5459:2024",
+      "clause_ref": "Clause 5",
+      "system": "TCVN/ISO",
+      "domain": "gdt",
+      "title": "Datums and datum systems precedence (Chuẩn và hệ chuẩn 3-2-1)",
+      "content": "ISO 5459:2024 defines primary, secondary, and tertiary datums locking degrees of freedom in strict order of precedence (e.g., 3-2-1 plane-line-point scheme). Common datums are written with a hyphen (A-B) and act simultaneously as a single datum."
+    },
+    {
+      "clause_id": "TCVN-5707-2007-ISO-21920",
+      "standard_code": "TCVN 5707:2007",
+      "iso_code": "ISO 21920-1:2021",
+      "clause_ref": "Indication & 16%-rule vs max-rule",
+      "system": "TCVN/ISO",
+      "domain": "surface_texture",
+      "title": "Surface texture indication: TCVN 5707:2007 (ISO 1302:2002) vs ISO 21920-1:2021 (Ghi nhám bề mặt)",
+      "content": "TCVN 5707:2007 (ISO 1302:2002) and TCVN 5120:2007 (ISO 4287:1997) remain active in Vietnam, whereas ISO withdrew ISO 1302/4287/4288/12085 and replaced them with ISO 21920-1/2/3:2021. Critical difference: ISO 1302:2002 defaulted to the 16%-rule for upper limits unless 'max' was written, whereas ISO 21920-1:2021 defaults to the max-rule (100% compliance) and mandates a horizontal bar on all symbols carrying specification text. Legacy TCVN 2511:1995 (14 roughness classes) is superseded."
+    },
+    {
+      "clause_id": "ISO-14405-1-2016-LP",
+      "standard_code": "ISO 14405-1:2016",
+      "iso_code": "ISO 14405-1:2016",
+      "clause_ref": "Clause 5",
+      "system": "TCVN/ISO",
+      "domain": "limits_and_fits",
+      "title": "Default linear size specification operator LP (Kích thước hai điểm mặc định ISO 14405-1)",
+      "content": "ISO 14405-1:2016 establishes the two-point local size (LP) as the default ISO GPS size operator when no modifier is specified. Global size modifiers include (GG) least-squares, (GX) maximum inscribed, (GN) minimum circumscribed, and (E) envelope requirement."
+    },
+    {
+      "clause_id": "BS-8888-2025-FRAMEWORK",
+      "standard_code": "BS 8888:2025",
+      "iso_code": "ISO 8015:2011",
+      "clause_ref": "Section 1",
+      "system": "BS",
+      "domain": "framework",
+      "title": "BS 8888:2025 British TPD/GPS specification framework",
+      "content": "BS 8888:2025 provides a unified technical product documentation and specification guide built directly upon the ISO GPS and ISO TPD standard suite, including ISO 128-2/3:2022, ISO 1101:2017, ISO 22081:2021, ISO 5459:2024, and ISO 21920-1/2/3:2021."
+    }
+  ]
+}

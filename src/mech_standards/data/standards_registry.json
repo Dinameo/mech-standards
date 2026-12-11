@@ -1,0 +1,1359 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "description": "Verified Mechanical Drawing Standards Registry (TCVN / ISO / ASME / BS) including superseded codes and non-mechanical code traps.",
+    "last_verified": "2026-12-11"
+  },
+  "standards": [
+    {
+      "code": "TCVN 7285:2003",
+      "year": "2003",
+      "title_vi": "Bản vẽ kỹ thuật - Khổ giấy và trình bày tờ bản vẽ",
+      "title_en": "Technical drawings - Sizes and layout of drawing sheets",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 5457:1999",
+      "latest_iso": "ISO 5457:2017",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": ["TCVN 2:1974", "TCVN 2-74"],
+      "replaced_by": [],
+      "aliases": ["TCVN 7285", "ISO 5457:1999", "ISO 5457:2017", "ISO 5457"],
+      "warnings": [
+        "ISO 5457:1999 has been updated at ISO level to ISO 5457:2017 (Amd 1:2010 incorporated); TCVN 7285:2003 remains active in Vietnam."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/69412.html"
+      ]
+    },
+    {
+      "code": "TCVN 2:1974",
+      "year": "1974",
+      "title_vi": "Hệ thống tài liệu thiết kế - Khổ giấy",
+      "title_en": "Design documentation system - Sheet sizes (legacy)",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "superseded",
+      "iso_equivalent": null,
+      "latest_iso": "ISO 5457:2017",
+      "iso_status": "withdrawn",
+      "replaces": [],
+      "replaced_by": ["TCVN 7285:2003"],
+      "aliases": ["TCVN 2-74", "TCVN 2:74"],
+      "warnings": [
+        "SUPERSEDED: TCVN 2:1974 (TCVN 2-74) is obsolete. Use TCVN 7285:2003 (ISO 5457:1999; latest ISO 5457:2017) for drawing sheet sizes and layout."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "TCVN 3821:2008",
+      "year": "2008",
+      "title_vi": "Tài liệu kỹ thuật của sản phẩm - Phần dữ liệu trong khung tên và đầu mục tài liệu",
+      "title_en": "Technical product documentation - Data fields in title blocks and document headers",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 7200:2004",
+      "latest_iso": "ISO 7200:2004",
+      "iso_status": "active",
+      "replaces": ["TCVN 3821:1983", "TCVN 3821-83"],
+      "replaced_by": [],
+      "aliases": ["TCVN 3821", "ISO 7200:2004", "ISO 7200"],
+      "warnings": [],
+      "official_urls": [
+        "https://www.iso.org/standard/34457.html"
+      ]
+    },
+    {
+      "code": "TCVN 3821:1983",
+      "year": "1983",
+      "title_vi": "Hệ thống tài liệu thiết kế - Khung tên (tiêu chuẩn cũ)",
+      "title_en": "Design documentation system - Title block (legacy)",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "superseded",
+      "iso_equivalent": null,
+      "latest_iso": "ISO 7200:2004",
+      "iso_status": "withdrawn",
+      "replaces": [],
+      "replaced_by": ["TCVN 3821:2008"],
+      "aliases": ["TCVN 3821-83"],
+      "warnings": [
+        "SUPERSEDED: TCVN 3821:1983 (TCVN 3821-83) was replaced by TCVN 3821:2008 (ISO 7200:2004)."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "TCVN 3824:2008",
+      "year": "2008",
+      "title_vi": "Bản vẽ kỹ thuật - Bảng kê",
+      "title_en": "Technical drawings - Item lists (Parts list)",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 7573:1983",
+      "latest_iso": "ISO 7573:2008",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": ["TCVN 3824:1983", "TCVN 3824-83"],
+      "replaced_by": [],
+      "aliases": ["TCVN 3824", "ISO 7573:1983", "ISO 7573:2008", "ISO 7573"],
+      "warnings": [
+        "Do NOT confuse ISO 7573 (Parts list -> TCVN 3824:2008) with TCVN 7573 (hot-rolled steel sheet, ISO 16160:2005) or TCVN 7582 (projection methods, ISO 5456).",
+        "ISO 7573:1983 was updated to ISO 7573:2008 at ISO level."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/44711.html"
+      ]
+    },
+    {
+      "code": "TCVN 3824:1983",
+      "year": "1983",
+      "title_vi": "Hệ thống tài liệu thiết kế - Bảng kê (tiêu chuẩn cũ)",
+      "title_en": "Design documentation system - Parts list (legacy)",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "superseded",
+      "iso_equivalent": null,
+      "latest_iso": "ISO 7573:2008",
+      "iso_status": "withdrawn",
+      "replaces": [],
+      "replaced_by": ["TCVN 3824:2008"],
+      "aliases": ["TCVN 3824-83"],
+      "warnings": [
+        "SUPERSEDED: Replaced by TCVN 3824:2008 (ISO 7573:1983; latest ISO 7573:2008)."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "TCVN 7287:2003",
+      "year": "2003",
+      "title_vi": "Bản vẽ kỹ thuật - Ghi chú phần tử",
+      "title_en": "Technical drawings - Item references",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 6433:1981",
+      "latest_iso": "ISO 6433:2012",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 7287", "ISO 6433", "ISO 6433:1981", "ISO 6433:2012"],
+      "warnings": [
+        "ISO 6433:1981 was updated to ISO 6433:2012 at ISO level; TCVN 7287:2003 remains active in Vietnam."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/57183.html"
+      ]
+    },
+    {
+      "code": "TCVN 7286:2003",
+      "year": "2003",
+      "title_vi": "Bản vẽ kỹ thuật - Tỷ lệ",
+      "title_en": "Technical drawings - Scales",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 5455:1979",
+      "latest_iso": "ISO 5455:1979",
+      "iso_status": "active",
+      "replaces": ["TCVN 3:1974", "TCVN 3-74"],
+      "replaced_by": [],
+      "aliases": ["TCVN 7286", "ISO 5455:1979", "ISO 5455"],
+      "warnings": [],
+      "official_urls": [
+        "https://www.iso.org/standard/11495.html"
+      ]
+    },
+    {
+      "code": "TCVN 7284-0:2003",
+      "year": "2003",
+      "title_vi": "Tài liệu kỹ thuật của sản phẩm - Chữ viết - Phần 0: Yêu cầu chung",
+      "title_en": "Technical product documentation - Lettering - Part 0: General requirements",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 3098-0:1997",
+      "latest_iso": "ISO 3098-1:2015",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": ["TCVN 6:1985", "TCVN 6-85"],
+      "replaced_by": [],
+      "aliases": ["TCVN 7284-0", "ISO 3098-0", "ISO 3098-0:1997", "ISO 3098-1:2015"],
+      "warnings": [
+        "At ISO level, ISO 3098-0:1997 was superseded by ISO 3098-1:2015."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/57310.html"
+      ]
+    },
+    {
+      "code": "TCVN 7284-2:2003",
+      "year": "2003",
+      "title_vi": "Tài liệu kỹ thuật của sản phẩm - Chữ viết - Phần 2: Bảng chữ cái Latinh, chữ số và dấu",
+      "title_en": "Technical product documentation - Lettering - Part 2: Latin alphabet, numerals and marks",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 3098-2:2000",
+      "latest_iso": "ISO 3098-2:2000",
+      "iso_status": "active",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 7284-2", "ISO 3098-2", "ISO 3098-2:2000"],
+      "warnings": [],
+      "official_urls": [
+        "https://www.iso.org/standard/30502.html"
+      ]
+    },
+    {
+      "code": "TCVN 7284-5:2005",
+      "year": "2005",
+      "title_vi": "Tài liệu kỹ thuật của sản phẩm - Chữ viết - Phần 5: Chữ viết trong thiết kế có sự trợ giúp của máy tính (CAD) của bảng chữ cái Latinh, chữ số và dấu",
+      "title_en": "Technical product documentation - Lettering - Part 5: CAD lettering of the Latin alphabet, numerals and marks",
+      "domain": "drawing_layout",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 3098-5:1997",
+      "latest_iso": "ISO 3098-5:1997",
+      "iso_status": "active",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 7284-5", "ISO 3098-5", "ISO 3098-5:1997"],
+      "warnings": [],
+      "official_urls": [
+        "https://www.iso.org/standard/23295.html"
+      ]
+    },
+    {
+      "code": "TCVN 7582-1:2006",
+      "year": "2006",
+      "title_vi": "Bản vẽ kỹ thuật - Phương pháp chiếu - Phần 1: Tóm lược",
+      "title_en": "Technical drawings - Projection methods - Part 1: Synopsis",
+      "domain": "projections",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 5456-1:1996",
+      "latest_iso": "ISO 5456-1:1996",
+      "iso_status": "active",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 7582-1", "TCVN 7582", "ISO 5456-1", "ISO 5456-1:1996"],
+      "warnings": [
+        "CODE TRAP: TCVN 7582-1..4:2006 covers Projection methods (ISO 5456-1..4:1996). It is NOT Parts list (ISO 7573 -> TCVN 3824:2008)!"
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/11496.html"
+      ]
+    },
+    {
+      "code": "TCVN 7582-2:2006",
+      "year": "2006",
+      "title_vi": "Bản vẽ kỹ thuật - Phương pháp chiếu - Phần 2: Biểu diễn trực giao",
+      "title_en": "Technical drawings - Projection methods - Part 2: Orthographic representations",
+      "domain": "projections",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 5456-2:1996",
+      "latest_iso": "ISO 5456-2:1996",
+      "iso_status": "active",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 7582-2", "ISO 5456-2", "ISO 5456-2:1996"],
+      "warnings": [
+        "CODE TRAP: TCVN 7582-2:2006 is Orthographic projection (ISO 5456-2:1996), NOT Parts list (TCVN 3824:2008 / ISO 7573)."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/11497.html"
+      ]
+    },
+    {
+      "code": "TCVN 7582-3:2006",
+      "year": "2006",
+      "title_vi": "Bản vẽ kỹ thuật - Phương pháp chiếu - Phần 3: Biểu diễn hình chiếu trục đo",
+      "title_en": "Technical drawings - Projection methods - Part 3: Axonometric representations",
+      "domain": "projections",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 5456-3:1996",
+      "latest_iso": "ISO 5456-3:1996",
+      "iso_status": "active",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 7582-3", "ISO 5456-3", "ISO 5456-3:1996"],
+      "warnings": [
+        "CODE TRAP: TCVN 7582-3:2006 is Axonometric representations (ISO 5456-3:1996), NOT Parts list (TCVN 3824:2008)."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/11498.html"
+      ]
+    },
+    {
+      "code": "TCVN 7582-4:2006",
+      "year": "2006",
+      "title_vi": "Bản vẽ kỹ thuật - Phương pháp chiếu - Phần 4: Phép chiếu xuyên tâm",
+      "title_en": "Technical drawings - Projection methods - Part 4: Central projection",
+      "domain": "projections",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 5456-4:1996",
+      "latest_iso": "ISO 5456-4:1996",
+      "iso_status": "active",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 7582-4", "ISO 5456-4", "ISO 5456-4:1996"],
+      "warnings": [
+        "CODE TRAP: TCVN 7582-4:2006 is Central projection (ISO 5456-4:1996), NOT Parts list (TCVN 3824:2008)."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/23359.html"
+      ]
+    },
+    {
+      "code": "TCVN 8-1:2015",
+      "year": "2015",
+      "title_vi": "Bản vẽ kỹ thuật - Nguyên tắc chung về biểu diễn - Phần 1: Giới thiệu và mục lục",
+      "title_en": "Technical drawings - General principles of presentation - Part 1: Introduction and index",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 128-1:2003",
+      "latest_iso": "ISO 128-1:2020",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": ["TCVN 8-1:2002"],
+      "replaced_by": [],
+      "aliases": ["TCVN 8-1", "ISO 128-1:2003", "ISO 128-1:2020"],
+      "warnings": [
+        "At ISO level, ISO 128-1:2003 was updated to ISO 128-1:2020; line parts consolidated into ISO 128-2:2022 and view/section parts into ISO 128-3:2022."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/74636.html"
+      ]
+    },
+    {
+      "code": "TCVN 8-20:2002",
+      "year": "2002",
+      "title_vi": "Bản vẽ kỹ thuật - Nguyên tắc chung về biểu diễn - Phần 20: Quy ước cơ bản về nét vẽ",
+      "title_en": "Technical drawings - General principles of presentation - Part 20: Basic conventions for lines",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 128-20:1996",
+      "latest_iso": "ISO 128-2:2022",
+      "iso_status": "consolidated_into_newer_iso",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 8-20", "ISO 128-20", "ISO 128-20:1996"],
+      "warnings": [
+        "At ISO level, ISO 128-20/21/22/23/24/25 were consolidated into ISO 128-2:2022. TCVN 8-20:2002 remains active in Vietnam."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/82680.html"
+      ]
+    },
+    {
+      "code": "TCVN 8-22:2002",
+      "year": "2002",
+      "title_vi": "Bản vẽ kỹ thuật - Nguyên tắc chung về biểu diễn - Phần 22: Quy ước cơ bản và áp dụng cho đường dẫn và đường chú dẫn",
+      "title_en": "Technical drawings - General principles of presentation - Part 22: Basic conventions and applications for leader lines and reference lines",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 128-22:1999",
+      "latest_iso": "ISO 128-2:2022",
+      "iso_status": "consolidated_into_newer_iso",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 8-22", "ISO 128-22", "ISO 128-22:1999"],
+      "warnings": [
+        "At ISO level, ISO 128-22:1999 was consolidated into ISO 128-2:2022."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/82680.html"
+      ]
+    },
+    {
+      "code": "TCVN 8-24:2002",
+      "year": "2002",
+      "title_vi": "Bản vẽ kỹ thuật - Nguyên tắc chung về biểu diễn - Phần 24: Nét vẽ trên bản vẽ cơ khí",
+      "title_en": "Technical drawings - General principles of presentation - Part 24: Lines on mechanical engineering drawings",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 128-24:1999",
+      "latest_iso": "ISO 128-2:2022",
+      "iso_status": "consolidated_into_newer_iso",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 8-24", "ISO 128-24", "ISO 128-24:1999"],
+      "warnings": [
+        "At ISO level, ISO 128-24:1999 was consolidated into ISO 128-2:2022."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/82680.html"
+      ]
+    },
+    {
+      "code": "ISO 128-2:2022",
+      "year": "2022",
+      "title_vi": "Tài liệu kỹ thuật sản phẩm - Nguyên tắc chung về biểu diễn - Phần 2: Quy ước cơ bản về nét vẽ (chưa chuyển đổi TCVN)",
+      "title_en": "Technical product documentation (TPD) - General principles of representation - Part 2: Basic conventions for lines",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 128-2:2022",
+      "latest_iso": "ISO 128-2:2022",
+      "iso_status": "active",
+      "replaces": ["ISO 128-20:1996", "ISO 128-21:1997", "ISO 128-22:1999", "ISO 128-23:1999", "ISO 128-24:1999", "ISO 128-25:1999"],
+      "replaced_by": [],
+      "aliases": ["ISO 128-2"],
+      "warnings": [
+        "Not yet adopted as a unified TCVN; in Vietnam cite TCVN 8-20:2002, TCVN 8-22:2002, and TCVN 8-24:2002."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/82680.html"
+      ]
+    },
+    {
+      "code": "TCVN 8-30:2003",
+      "year": "2003",
+      "title_vi": "Bản vẽ kỹ thuật - Nguyên tắc chung về biểu diễn - Phần 30: Quy ước cơ bản về hình chiếu",
+      "title_en": "Technical drawings - General principles of presentation - Part 30: Basic conventions for views",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 128-30:2001",
+      "latest_iso": "ISO 128-3:2022",
+      "iso_status": "consolidated_into_newer_iso",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 8-30", "ISO 128-30", "ISO 128-30:2001"],
+      "warnings": [
+        "At ISO level, ISO 128-30/34/40/44/50 were consolidated into ISO 128-3:2022. TCVN 8-30:2003 remains active in Vietnam."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/82681.html"
+      ]
+    },
+    {
+      "code": "TCVN 8-34:2002",
+      "year": "2002",
+      "title_vi": "Bản vẽ kỹ thuật - Nguyên tắc chung về biểu diễn - Phần 34: Hình chiếu trên bản vẽ cơ khí",
+      "title_en": "Technical drawings - General principles of presentation - Part 34: Views on mechanical engineering drawings",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 128-34:2001",
+      "latest_iso": "ISO 128-3:2022",
+      "iso_status": "consolidated_into_newer_iso",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 8-34", "ISO 128-34", "ISO 128-34:2001"],
+      "warnings": [
+        "At ISO level, ISO 128-34:2001 was consolidated into ISO 128-3:2022."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/82681.html"
+      ]
+    },
+    {
+      "code": "TCVN 8-40:2003",
+      "year": "2003",
+      "title_vi": "Bản vẽ kỹ thuật - Nguyên tắc chung về biểu diễn - Phần 40: Quy ước cơ bản về mặt cắt và hình cắt",
+      "title_en": "Technical drawings - General principles of presentation - Part 40: Basic conventions for cuts and sections",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 128-40:2001",
+      "latest_iso": "ISO 128-3:2022",
+      "iso_status": "consolidated_into_newer_iso",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 8-40", "ISO 128-40", "ISO 128-40:2001"],
+      "warnings": [
+        "At ISO level, ISO 128-40:2001 was consolidated into ISO 128-3:2022."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/82681.html"
+      ]
+    },
+    {
+      "code": "TCVN 8-44:2003",
+      "year": "2003",
+      "title_vi": "Bản vẽ kỹ thuật - Nguyên tắc chung về biểu diễn - Phần 44: Hình cắt trên bản vẽ cơ khí",
+      "title_en": "Technical drawings - General principles of presentation - Part 44: Sections on mechanical engineering drawings",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 128-44:2001",
+      "latest_iso": "ISO 128-3:2022",
+      "iso_status": "consolidated_into_newer_iso",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 8-44", "ISO 128-44", "ISO 128-44:2001"],
+      "warnings": [
+        "At ISO level, ISO 128-44:2001 was consolidated into ISO 128-3:2022."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/82681.html"
+      ]
+    },
+    {
+      "code": "TCVN 8-50:2005",
+      "year": "2005",
+      "title_vi": "Bản vẽ kỹ thuật - Nguyên tắc chung về biểu diễn - Phần 50: Quy ước cơ bản để biểu diễn diện tích trên mặt cắt và hình cắt",
+      "title_en": "Technical drawings - General principles of presentation - Part 50: Basic conventions for representing areas on cuts and sections",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 128-50:2001",
+      "latest_iso": "ISO 128-3:2022",
+      "iso_status": "consolidated_into_newer_iso",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 8-50", "ISO 128-50", "ISO 128-50:2001"],
+      "warnings": [
+        "At ISO level, ISO 128-50:2001 was consolidated into ISO 128-3:2022."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/82681.html"
+      ]
+    },
+    {
+      "code": "ISO 128-3:2022",
+      "year": "2022",
+      "title_vi": "Tài liệu kỹ thuật sản phẩm - Nguyên tắc chung về biểu diễn - Phần 3: Hình chiếu, hình cắt và mặt cắt (chưa chuyển đổi TCVN)",
+      "title_en": "Technical product documentation (TPD) - General principles of representation - Part 3: Views, sections and cuts",
+      "domain": "lines_and_views",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 128-3:2022",
+      "latest_iso": "ISO 128-3:2022",
+      "iso_status": "active",
+      "replaces": ["ISO 128-30:2001", "ISO 128-34:2001", "ISO 128-40:2001", "ISO 128-44:2001", "ISO 128-50:2001"],
+      "replaced_by": [],
+      "aliases": ["ISO 128-3"],
+      "warnings": [
+        "Not yet adopted as a unified TCVN; in Vietnam cite TCVN 8-30:2003, 8-34:2002, 8-40:2003, 8-44:2003, and 8-50:2005."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/82681.html"
+      ]
+    },
+    {
+      "code": "TCVN 5907:1995",
+      "year": "1995",
+      "title_vi": "Bản vẽ kỹ thuật - Biểu diễn ren và chi tiết có ren - Phần 1: Quy ước chung",
+      "title_en": "Technical drawings - Screw threads and threaded parts - Part 1: General conventions",
+      "domain": "machine_elements",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 6410-1:1993",
+      "latest_iso": "ISO 6410-1:2021",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": ["TCVN 204-66", "TCVN 12-85"],
+      "replaced_by": [],
+      "aliases": ["TCVN 5907", "ISO 6410-1:1993", "ISO 6410-1:2021", "ISO 6410-1", "TCVN 204-66", "TCVN 12-85"],
+      "warnings": [
+        "Replaces legacy TCVN 204-66 and TCVN 12-85. At ISO level, ISO 6410-1:1993 was updated to ISO 6410-1:2021."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/74968.html"
+      ]
+    },
+    {
+      "code": "TCVN 13:2008",
+      "year": "2008",
+      "title_vi": "Bản vẽ kỹ thuật - Biểu diễn quy ước bánh răng",
+      "title_en": "Technical drawings - Conventional representation of gears",
+      "domain": "machine_elements",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 2203:1973",
+      "latest_iso": "ISO 2203:1973",
+      "iso_status": "active",
+      "replaces": ["TCVN 13:1978", "TCVN 13-78"],
+      "replaced_by": [],
+      "aliases": ["TCVN 13", "ISO 2203:1973", "ISO 2203"],
+      "warnings": [],
+      "official_urls": [
+        "https://www.iso.org/standard/7013.html"
+      ]
+    },
+    {
+      "code": "TCVN 7584:2006",
+      "year": "2006",
+      "title_vi": "Bánh răng trụ dùng cho ngành cơ khí chung và công nghiệp nặng - Môđun",
+      "title_en": "Cylindrical gears for general engineering and for heavy engineering - Modules",
+      "domain": "machine_elements",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 54:1996",
+      "latest_iso": "ISO 54:1996",
+      "iso_status": "active",
+      "replaces": ["TCVN 2257:1977", "TCVN 2257-77"],
+      "replaced_by": [],
+      "aliases": ["TCVN 7584", "ISO 54:1996", "ISO 54"],
+      "warnings": [
+        "CODE TRAP: TCVN 7584:2006 is Cylindrical gear modules (ISO 54:1996), NOT Cones / Tapers (ISO 3040:2016)!"
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/23151.html"
+      ]
+    },
+    {
+      "code": "TCVN 14-1:2008",
+      "year": "2008",
+      "title_vi": "Bản vẽ kỹ thuật - Lò xo - Phần 1: Biểu diễn đơn giản hóa",
+      "title_en": "Technical product documentation - Springs - Part 1: Simplified representation",
+      "domain": "machine_elements",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 2162-1:1993",
+      "latest_iso": "ISO 2162-1:1993",
+      "iso_status": "active",
+      "replaces": ["TCVN 14:1978"],
+      "replaced_by": [],
+      "aliases": ["TCVN 14-1", "ISO 2162-1", "ISO 2162-1:1993"],
+      "warnings": [],
+      "official_urls": [
+        "https://www.iso.org/standard/6951.html"
+      ]
+    },
+    {
+      "code": "TCVN 14-2:2008",
+      "year": "2008",
+      "title_vi": "Bản vẽ kỹ thuật - Lò xo - Phần 2: Trình bày thông số của lò xo nén trụ",
+      "title_en": "Technical product documentation - Springs - Part 2: Presentation of data for cylindrical helical compression springs",
+      "domain": "machine_elements",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 2162-2:1993",
+      "latest_iso": "ISO 2162-2:1993",
+      "iso_status": "active",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 14-2", "ISO 2162-2", "ISO 2162-2:1993"],
+      "warnings": [],
+      "official_urls": [
+        "https://www.iso.org/standard/6952.html"
+      ]
+    },
+    {
+      "code": "TCVN 3746:1983",
+      "year": "1983",
+      "title_vi": "Hệ thống tài liệu thiết kế - Ký hiệu quy ước các mối hàn trên bản vẽ",
+      "title_en": "Design documentation system - Symbolic representation of welded joints on drawings",
+      "domain": "welding",
+      "system": "TCVN/ISO",
+      "status_vn": "legacy_active",
+      "iso_equivalent": null,
+      "latest_iso": "ISO 2553:2019",
+      "iso_status": "legacy_national",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 3746", "TCVN 3746-83"],
+      "warnings": [
+        "Legacy active TCVN (1983). For international / ISO-harmonized drawings, use ISO 2553:2019 (which includes both System A European/ISO and System B Pacific Rim/AWS arrow-side conventions).",
+        "Do NOT confuse with TCVN 3743:1983 (industrial lighting, non-mechanical trap)."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "ISO 2553:2019",
+      "year": "2019",
+      "title_vi": "Hàn và các quá trình liên quan - Biểu diễn ký hiệu trên bản vẽ - Mối hàn (chưa chuyển đổi TCVN)",
+      "title_en": "Welding and allied processes - Symbolic representation on drawings - Welded joints",
+      "domain": "welding",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 2553:2019",
+      "latest_iso": "ISO 2553:2019",
+      "iso_status": "active",
+      "replaces": ["ISO 2553:2013"],
+      "replaced_by": [],
+      "aliases": ["ISO 2553"],
+      "warnings": [
+        "Not yet adopted as a TCVN. Explicitly specify System A (dual reference line, ISO/EU) or System B (single reference line, AWS/ASME) on drawings."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/68857.html"
+      ]
+    },
+    {
+      "code": "TCVN 1691:1975",
+      "year": "1975",
+      "title_vi": "Mối hàn hồ quang điện bằng tay - Kiểu, kích thước cơ bản",
+      "title_en": "Manual electric arc welded joints - Types and basic dimensions",
+      "domain": "welding",
+      "system": "TCVN/ISO",
+      "status_vn": "legacy_active",
+      "iso_equivalent": null,
+      "latest_iso": "ISO 9692-1:2013",
+      "iso_status": "legacy_national",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 1691", "TCVN 1691-75"],
+      "warnings": [
+        "Legacy active TCVN (1975) for manual arc weld joint types and preparation dimensions."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "TCVN 6115-1:2015",
+      "year": "2015",
+      "title_vi": "Hàn và các quá trình liên quan - Phân loại các khuyết tật hình học ở kim loại - Phần 1: Hàn nóng chảy",
+      "title_en": "Welding and allied processes - Classification of geometric imperfections in metallic materials - Part 1: Fusion welding",
+      "domain": "welding",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 6520-1:2007",
+      "latest_iso": "ISO 6520-1:2007",
+      "iso_status": "active",
+      "replaces": ["TCVN 6115:1996"],
+      "replaced_by": [],
+      "aliases": ["TCVN 6115", "TCVN 6115-1", "ISO 6520", "ISO 6520-1", "ISO 6520-1:2007"],
+      "warnings": [],
+      "official_urls": [
+        "https://www.iso.org/standard/40367.html"
+      ]
+    },
+    {
+      "code": "TCVN 3743:1983",
+      "year": "1983",
+      "title_vi": "Chiếu sáng nhân tạo các nhà công nghiệp và công trình công nghiệp",
+      "title_en": "Artificial lighting for industrial buildings and facilities (NON-MECHANICAL TRAP)",
+      "domain": "non_mechanical",
+      "system": "NON_MECHANICAL",
+      "status_vn": "non_mechanical_trap",
+      "iso_equivalent": null,
+      "latest_iso": null,
+      "iso_status": "not_applicable",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 3743", "TCVN 3743-83"],
+      "warnings": [
+        "NON-MECHANICAL TRAP: TCVN 3743:1983 is Industrial Artificial Lighting, NOT welding symbols! For welding symbols use TCVN 3746:1983 (legacy active) or ISO 2553:2019."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "TCVN 7583-1:2006",
+      "year": "2006",
+      "title_vi": "Bản vẽ kỹ thuật - Ghi kích thước và dung sai - Phần 1: Nguyên tắc chung",
+      "title_en": "Technical drawings - Indication of dimensions and tolerances - Part 1: General principles",
+      "domain": "dimensioning",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 129-1:2004",
+      "latest_iso": "ISO 129-1:2018",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": ["TCVN 5705:1993"],
+      "replaced_by": [],
+      "aliases": ["TCVN 7583-1", "TCVN 7583", "ISO 129-1:2004", "ISO 129-1:2018", "ISO 129-1"],
+      "warnings": [
+        "Replaces legacy TCVN 5705:1993. At ISO level, ISO 129-1:2004 has been updated to ISO 129-1:2018."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/63616.html"
+      ]
+    },
+    {
+      "code": "TCVN 5705:1993",
+      "year": "1993",
+      "title_vi": "Quy tắc ghi kích thước (tiêu chuẩn cũ theo ISO R129:1959)",
+      "title_en": "Rules for indication of dimensions (legacy, ISO R129:1959)",
+      "domain": "dimensioning",
+      "system": "TCVN/ISO",
+      "status_vn": "superseded",
+      "iso_equivalent": "ISO/R 129:1959",
+      "latest_iso": "ISO 129-1:2018",
+      "iso_status": "withdrawn",
+      "replaces": [],
+      "replaced_by": ["TCVN 7583-1:2006"],
+      "aliases": ["TCVN 5705", "ISO R129:1959"],
+      "warnings": [
+        "SUPERSEDED / LEGACY: Based on ISO/R 129:1959. Use TCVN 7583-1:2006 (ISO 129-1:2004; latest ISO 129-1:2018) instead."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "TCVN 5706:1993",
+      "year": "1993",
+      "title_vi": "Bản vẽ kỹ thuật - Ghi dung sai kích thước dài và góc",
+      "title_en": "Technical drawings - Tolerancing of linear and angular dimensions",
+      "domain": "dimensioning",
+      "system": "TCVN/ISO",
+      "status_vn": "legacy_active",
+      "iso_equivalent": "ISO 406:1987",
+      "latest_iso": "ISO 129-1:2018",
+      "iso_status": "withdrawn_merged_into_iso_129_1",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 5706", "ISO 406:1987", "ISO 406"],
+      "warnings": [
+        "At ISO level, ISO 406:1987 was withdrawn and its rules merged into ISO 129-1:2018 (and ISO 14405-1 for size tolerances)."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "ISO 3040:2016",
+      "year": "2016",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Ghi kích thước và dung sai - Hình côn (chưa chuyển đổi TCVN)",
+      "title_en": "Geometrical product specifications (GPS) - Dimensioning and tolerancing - Cones",
+      "domain": "tapers_cones",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 3040:2016",
+      "latest_iso": "ISO 3040:2016",
+      "iso_status": "active",
+      "replaces": ["ISO 3040:2009"],
+      "replaced_by": [],
+      "aliases": ["ISO 3040"],
+      "warnings": [
+        "Not yet adopted as a TCVN. Do NOT confuse with TCVN 7584:2006 (which is Cylindrical gear modules, ISO 54:1996). Legacy VN references include TCVN 4367:1986 and TCVN 135:1963."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/65481.html"
+      ]
+    },
+    {
+      "code": "TCVN 4367:1986",
+      "year": "1986",
+      "title_vi": "Dung sai hình côn và góc côn",
+      "title_en": "Tolerances for cones and cone angles (legacy)",
+      "domain": "tapers_cones",
+      "system": "TCVN/ISO",
+      "status_vn": "legacy_active",
+      "iso_equivalent": null,
+      "latest_iso": "ISO 3040:2016",
+      "iso_status": "legacy_national",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 4367", "TCVN 4367-86"],
+      "warnings": [
+        "Legacy active TCVN (1986). For modern GPS cone dimensioning and tolerancing, also consult ISO 3040:2016."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "TCVN 135:1963",
+      "year": "1963",
+      "title_vi": "Độ côn tiêu chuẩn",
+      "title_en": "Standard tapers (legacy)",
+      "domain": "tapers_cones",
+      "system": "TCVN/ISO",
+      "status_vn": "legacy_active",
+      "iso_equivalent": null,
+      "latest_iso": "ISO 1119:2011",
+      "iso_status": "legacy_national",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 135", "TCVN 135-63"],
+      "warnings": [
+        "Legacy active TCVN (1963) for standard taper series. Compare against ISO 1119:2011 (series of conical tapers and taper angles) and ISO 3040:2016."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "TCVN 2244:1999",
+      "year": "1999",
+      "title_vi": "Hệ thống dung sai và lắp ghép ISO - Cơ sở của dung sai, sai lệch và lắp ghép",
+      "title_en": "ISO system of limits and fits - Bases of tolerances, deviations and fits",
+      "domain": "limits_and_fits",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 286-1:1988",
+      "latest_iso": "ISO 286-1:2010",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": ["TCVN 2244:1991"],
+      "replaced_by": [],
+      "aliases": ["TCVN 2244", "ISO 286-1:1988", "ISO 286-1:2010", "ISO 286-1"],
+      "warnings": [
+        "TCVN 2244:1999 corresponds to ISO 286-1:1988 (latest ISO 286-1:2010). Note: VSQI does NOT use split codes 'TCVN 2244-1' or 'TCVN 2244-2'; Part 2 is TCVN 2245:1999."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/45975.html"
+      ]
+    },
+    {
+      "code": "TCVN 2245:1999",
+      "year": "1999",
+      "title_vi": "Hệ thống dung sai và lắp ghép ISO - Bảng cấp dung sai tiêu chuẩn và sai lệch giới hạn của lỗ và trục",
+      "title_en": "ISO system of limits and fits - Tables of standard tolerance grades and limit deviations for holes and shafts",
+      "domain": "limits_and_fits",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 286-2:1988",
+      "latest_iso": "ISO 286-2:2010",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": ["TCVN 2245:1991"],
+      "replaced_by": [],
+      "aliases": ["TCVN 2245", "ISO 286-2:1988", "ISO 286-2:2010", "ISO 286-2"],
+      "warnings": [
+        "TCVN 2245:1999 corresponds to ISO 286-2:1988 (latest ISO 286-2:2010). Do NOT cite non-existent 'TCVN 2244-2'."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/45976.html"
+      ]
+    },
+    {
+      "code": "TCVN 2244-1",
+      "year": null,
+      "title_vi": "MÃ KHÔNG TỒN TẠI trong danh mục VSQI — Dùng TCVN 2244:1999 và TCVN 2245:1999",
+      "title_en": "NON-EXISTENT VSQI CODE — Use TCVN 2244:1999 (Part 1) and TCVN 2245:1999 (Part 2)",
+      "domain": "limits_and_fits",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 286-1:1988",
+      "latest_iso": "ISO 286-1:2010",
+      "iso_status": "invalid_national_code",
+      "replaces": [],
+      "replaced_by": ["TCVN 2244:1999", "TCVN 2245:1999"],
+      "aliases": ["TCVN 2244-1:1999", "TCVN 2244-2", "TCVN 2244-2:1999"],
+      "warnings": [
+        "CODE TRAP: Split codes 'TCVN 2244-1' and 'TCVN 2244-2' do NOT exist in VSQI! Vietnam published ISO 286-1 as TCVN 2244:1999 and ISO 286-2 as TCVN 2245:1999."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "ISO 14405-1:2016",
+      "year": "2016",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Dung sai kích thước - Phần 1: Kích thước dài (chưa chuyển đổi TCVN)",
+      "title_en": "Geometrical product specifications (GPS) - Dimensional tolerancing - Part 1: Linear sizes",
+      "domain": "limits_and_fits",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 14405-1:2016",
+      "latest_iso": "ISO 14405-1:2016",
+      "iso_status": "active",
+      "replaces": ["ISO 14405-1:2010"],
+      "replaced_by": [],
+      "aliases": ["ISO 14405-1"],
+      "warnings": [
+        "Defines ISO GPS default two-point size (LP) and specification modifiers such as (E) envelope requirement, (LP), (GG), (GX), (GN), (ACS). Not yet adopted as TCVN."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/62772.html"
+      ]
+    },
+    {
+      "code": "ISO 14405-2:2018",
+      "year": "2018",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Dung sai kích thước - Phần 2: Kích thước khác với kích thước dài hoặc góc (chưa chuyển đổi TCVN)",
+      "title_en": "Geometrical product specifications (GPS) - Dimensional tolerancing - Part 2: Dimensions other than linear or angular sizes",
+      "domain": "limits_and_fits",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 14405-2:2018",
+      "latest_iso": "ISO 14405-2:2018",
+      "iso_status": "active",
+      "replaces": ["ISO 14405-2:2011"],
+      "replaced_by": [],
+      "aliases": ["ISO 14405-2"],
+      "warnings": [
+        "Explains why +/- tolerances on non-size dimensions (step distances, center distances) are ambiguous under GPS and recommends geometrical tolerances instead."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/69092.html"
+      ]
+    },
+    {
+      "code": "ISO 14405-3:2016",
+      "year": "2016",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Dung sai kích thước - Phần 3: Kích thước góc (chưa chuyển đổi TCVN)",
+      "title_en": "Geometrical product specifications (GPS) - Dimensional tolerancing - Part 3: Angular sizes",
+      "domain": "limits_and_fits",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 14405-3:2016",
+      "latest_iso": "ISO 14405-3:2016",
+      "iso_status": "active",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["ISO 14405-3"],
+      "warnings": [
+        "Not yet adopted as a TCVN."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/57885.html"
+      ]
+    },
+    {
+      "code": "TCVN 2263-1:2007",
+      "year": "2007",
+      "title_vi": "Dung sai chung - Phần 1: Dung sai cho các kích thước dài và kích thước góc không chỉ dẫn dung sai riêng",
+      "title_en": "General tolerances - Part 1: Tolerances for linear and angular dimensions without individual tolerance indications",
+      "domain": "general_tolerances",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 2768-1:1989",
+      "latest_iso": "ISO 2768-1:1989",
+      "iso_status": "active",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 2263-1", "ISO 2768-1:1989", "ISO 2768-1"],
+      "warnings": [
+        "Parallel Vietnamese publication exists as TCVN 7294-1:2003 (also ISO 2768-1:1989); TCVN 2263-1:2007 is the primary active designation."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/7748.html"
+      ]
+    },
+    {
+      "code": "TCVN 7294-1:2003",
+      "year": "2003",
+      "title_vi": "Dung sai chung - Phần 1: Dung sai của kích thước dài và góc không chỉ dẫn dung sai riêng (song hành với TCVN 2263-1:2007)",
+      "title_en": "General tolerances - Part 1: Tolerances for linear and angular dimensions without individual tolerance indications (parallel TCVN)",
+      "domain": "general_tolerances",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 2768-1:1989",
+      "latest_iso": "ISO 2768-1:1989",
+      "iso_status": "active",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 7294-1"],
+      "warnings": [
+        "Parallel to TCVN 2263-1:2007 (both equivalent to ISO 2768-1:1989). Prefer citing TCVN 2263-1:2007 for consistency with TCVN 2263-2:2007."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/7748.html"
+      ]
+    },
+    {
+      "code": "TCVN 2263-2:2007",
+      "year": "2007",
+      "title_vi": "Dung sai chung - Phần 2: Dung sai hình học cho các yếu tố không chỉ dẫn dung sai riêng",
+      "title_en": "General tolerances - Part 2: Geometrical tolerances for features without individual tolerance indications",
+      "domain": "general_tolerances",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 2768-2:1989",
+      "latest_iso": "ISO 22081:2021",
+      "iso_status": "withdrawn_replaced_by_iso_22081_2021",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 2263-2", "ISO 2768-2:1989", "ISO 2768-2"],
+      "warnings": [
+        "CRITICAL ISO UPDATE: ISO 2768-2:1989 was WITHDRAWN at ISO level and replaced by ISO 22081:2021 (General geometrical specifications and general size specifications). TCVN 2263-2:2007 remains active in Vietnam for legacy drawings, but new international ISO GPS drawings must use ISO 22081:2021 instead of ISO 2768-mK."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/7749.html",
+        "https://www.iso.org/standard/72512.html"
+      ]
+    },
+    {
+      "code": "ISO 22081:2021",
+      "year": "2021",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Dung sai hình học chung và dung sai kích thước chung (chưa chuyển đổi TCVN)",
+      "title_en": "Geometrical product specifications (GPS) - Geometrical tolerancing - General geometrical specifications and general size specifications",
+      "domain": "general_tolerances",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 22081:2021",
+      "latest_iso": "ISO 22081:2021",
+      "iso_status": "active",
+      "replaces": ["ISO 2768-2:1989"],
+      "replaced_by": [],
+      "aliases": ["ISO 22081"],
+      "warnings": [
+        "Replaces withdrawn ISO 2768-2:1989 at ISO level. Uses general surface profile tolerance relative to a specified datum system rather than H/K/L classes. Not yet adopted as TCVN."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/72512.html"
+      ]
+    },
+    {
+      "code": "TCVN 5906:2007",
+      "year": "2007",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Dung sai hình học - Dung sai hình dạng, hướng, vị trí và độ đảo",
+      "title_en": "Geometrical product specifications (GPS) - Geometrical tolerancing - Tolerances of form, orientation, location and run-out",
+      "domain": "gdt",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 1101:2004",
+      "latest_iso": "ISO 1101:2017",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": ["TCVN 5906:1995", "TCVN 384:1993", "TCVN 2510:1978"],
+      "replaced_by": [],
+      "aliases": ["TCVN 5906", "ISO 1101:2004", "ISO 1101:2017", "ISO 1101", "TCVN 5906:1995", "TCVN 384:1993", "TCVN 2510:1978"],
+      "warnings": [
+        "Replaces TCVN 5906:1995, TCVN 384:1993, and TCVN 2510:1978. At ISO level, ISO 1101:2004 was updated to ISO 1101:2017 (adds CZ, SZ, UZ, OZ, plane/feature indicators)."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/66777.html"
+      ]
+    },
+    {
+      "code": "ISO 5459:2024",
+      "year": "2024",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Dung sai hình học - Chuẩn và hệ chuẩn (chưa chuyển đổi TCVN)",
+      "title_en": "Geometrical product specifications (GPS) - Geometrical tolerancing - Datums and datum systems",
+      "domain": "gdt",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 5459:2024",
+      "latest_iso": "ISO 5459:2024",
+      "iso_status": "active",
+      "replaces": ["ISO 5459:2011"],
+      "replaced_by": [],
+      "aliases": ["ISO 5459", "ISO 5459:2011"],
+      "warnings": [
+        "Latest ISO datum system standard (2024). Not yet adopted as TCVN."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/79311.html"
+      ]
+    },
+    {
+      "code": "ISO 8015:2011",
+      "year": "2011",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Cơ sở - Khái niệm, nguyên tắc và quy tắc (Nguyên tắc Độc lập)",
+      "title_en": "Geometrical product specifications (GPS) - Fundamentals - Concepts, principles and rules (Independency Principle)",
+      "domain": "gdt",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 8015:2011",
+      "latest_iso": "ISO 8015:2011",
+      "iso_status": "active",
+      "replaces": ["ISO 8015:1985"],
+      "replaced_by": [],
+      "aliases": ["ISO 8015"],
+      "warnings": [
+        "Establishes the ISO GPS Independency Principle as default: size tolerance does NOT automatically control form unless the Envelope Requirement (E) is explicitly specified."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/46393.html"
+      ]
+    },
+    {
+      "code": "ISO 2692:2021",
+      "year": "2021",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Dung sai hình học - Yêu cầu vật liệu tối đa (MMR), tối thiểu (LMR) và tương hỗ (RPR)",
+      "title_en": "Geometrical product specifications (GPS) - Geometrical tolerancing - Maximum material requirement (MMR), least material requirement (LMR) and reciprocity requirement (RPR)",
+      "domain": "gdt",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 2692:2021",
+      "latest_iso": "ISO 2692:2021",
+      "iso_status": "active",
+      "replaces": ["ISO 2692:2014"],
+      "replaced_by": [],
+      "aliases": ["ISO 2692", "ISO 2692:2014"],
+      "warnings": [
+        "Not yet adopted as a TCVN. Defines (M) MMR, (L) LMR, and (R) RPR rules in ISO GPS."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/75398.html"
+      ]
+    },
+    {
+      "code": "ASME Y14.5-2018 (R2024)",
+      "year": "2018",
+      "title_vi": "Tiêu chuẩn Hoa Kỳ về Ghi kích thước và Dung sai hình học (GD&T) - ASME Y14.5-2018 (tái khẳng định 2024)",
+      "title_en": "Dimensioning and Tolerancing - ASME Y14.5-2018 (Reaffirmed 2024)",
+      "domain": "gdt",
+      "system": "ASME",
+      "status_vn": "not_adopted",
+      "iso_equivalent": null,
+      "latest_iso": "ISO 1101:2017",
+      "iso_status": "different_system_asme",
+      "replaces": ["ASME Y14.5-2009"],
+      "replaced_by": [],
+      "aliases": ["ASME Y14.5-2018", "ASME Y14.5", "ASME Y14.5-2024"],
+      "warnings": [
+        "ASME SYSTEM: Default is Rule #1 (Envelope Principle — perfect form at MMC), NOT ISO Independency Principle. Override with (I) for Independency.",
+        "ASME Y14.5-2018 REMOVED concentricity and symmetry (only 12 geometric characteristics remain; use position or runout instead)."
+      ],
+      "official_urls": [
+        "https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing"
+      ]
+    },
+    {
+      "code": "BS 8888:2025",
+      "year": "2025",
+      "title_vi": "Tiêu chuẩn Anh về Đặc tả kỹ thuật sản phẩm (TPD) theo hệ ISO GPS",
+      "title_en": "Technical product documentation and specification (BS 8888:2025)",
+      "domain": "framework",
+      "system": "BS",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO GPS framework",
+      "latest_iso": "ISO 8015:2011",
+      "iso_status": "active",
+      "replaces": ["BS 8888:2020"],
+      "replaced_by": [],
+      "aliases": ["BS 8888", "BS 8888:2020"],
+      "warnings": [
+        "British Standard wrapper consolidating ISO TPD & ISO GPS standards (2025 edition)."
+      ],
+      "official_urls": [
+        "https://knowledge.bsigroup.com/products/technical-product-documentation-and-specification"
+      ]
+    },
+    {
+      "code": "TCVN 5120:2007",
+      "year": "2007",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Nhám bề mặt: Phương pháp prôfin - Thuật ngữ, định nghĩa và các thông số nhám bề mặt",
+      "title_en": "Geometrical Product Specifications (GPS) - Surface texture: Profile method - Terms, definitions and surface texture parameters",
+      "domain": "surface_texture",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 4287:1997",
+      "latest_iso": "ISO 21920-2:2021",
+      "iso_status": "withdrawn_replaced_by_iso_21920_2_2021",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 5120", "ISO 4287:1997", "ISO 4287"],
+      "warnings": [
+        "At ISO level, ISO 4287:1997 was withdrawn and replaced by ISO 21920-2:2021. TCVN 5120:2007 remains active in Vietnam."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/72226.html"
+      ]
+    },
+    {
+      "code": "TCVN 2511:2007",
+      "year": "2007",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Nhám bề mặt: Phương pháp prôfin - Các thông số mô típ",
+      "title_en": "Geometrical Product Specifications (GPS) - Surface texture: Profile method - Motif parameters",
+      "domain": "surface_texture",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 12085:1996",
+      "latest_iso": "ISO 21920-2:2021",
+      "iso_status": "withdrawn_replaced_by_iso_21920_2_2021",
+      "replaces": ["TCVN 2511:1995"],
+      "replaced_by": [],
+      "aliases": ["TCVN 2511", "ISO 12085:1996", "ISO 12085"],
+      "warnings": [
+        "Replaces legacy TCVN 2511:1995 (14 surface roughness classes). At ISO level, ISO 12085:1996 was withdrawn and replaced by ISO 21920-2:2021."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/72226.html"
+      ]
+    },
+    {
+      "code": "TCVN 2511:1995",
+      "year": "1995",
+      "title_vi": "Nhám bề mặt - Thông số và trị số (14 cấp độ nhám cũ)",
+      "title_en": "Surface roughness - Parameters and values (legacy 14 roughness classes)",
+      "domain": "surface_texture",
+      "system": "TCVN/ISO",
+      "status_vn": "superseded",
+      "iso_equivalent": null,
+      "latest_iso": "ISO 21920-2:2021",
+      "iso_status": "withdrawn",
+      "replaces": [],
+      "replaced_by": ["TCVN 2511:2007", "TCVN 5120:2007"],
+      "aliases": ["TCVN 2511-95"],
+      "warnings": [
+        "SUPERSEDED: TCVN 2511:1995 (legacy 14 roughness classes / cấp nhám 1..14) was replaced by TCVN 2511:2007 and TCVN 5120:2007. Specify explicit Ra/Rz numerical values per TCVN 5707:2007 or ISO 21920-1:2021."
+      ],
+      "official_urls": []
+    },
+    {
+      "code": "TCVN 5707:2007",
+      "year": "2007",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Ghi nhám bề mặt trong tài liệu kỹ thuật sản phẩm",
+      "title_en": "Geometrical Product Specifications (GPS) - Indication of surface texture in technical product documentation",
+      "domain": "surface_texture",
+      "system": "TCVN/ISO",
+      "status_vn": "active",
+      "iso_equivalent": "ISO 1302:2002",
+      "latest_iso": "ISO 21920-1:2021",
+      "iso_status": "withdrawn_replaced_by_iso_21920_1_2021",
+      "replaces": ["TCVN 5707:1993"],
+      "replaced_by": [],
+      "aliases": ["TCVN 5707", "ISO 1302:2002", "ISO 1302"],
+      "warnings": [
+        "At ISO level, ISO 1302:2002 was withdrawn and replaced by ISO 21920-1:2021 (note: ISO 21920-1 switches default from 16%-rule to max-rule unless specified, and adds mandatory horizontal line for parameter indications)."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/72225.html"
+      ]
+    },
+    {
+      "code": "ISO 21920-1:2021",
+      "year": "2021",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Nhám bề mặt: Prôfin - Phần 1: Chỉ dẫn nhám bề mặt (chưa chuyển đổi TCVN)",
+      "title_en": "Geometrical product specifications (GPS) - Surface texture: Profile - Part 1: Indication of surface texture",
+      "domain": "surface_texture",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 21920-1:2021",
+      "latest_iso": "ISO 21920-1:2021",
+      "iso_status": "active",
+      "replaces": ["ISO 1302:2002"],
+      "replaced_by": [],
+      "aliases": ["ISO 21920-1"],
+      "warnings": [
+        "Replaces withdrawn ISO 1302:2002 at ISO level. Not yet adopted as TCVN (VN active equivalent is TCVN 5707:2007)."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/72225.html"
+      ]
+    },
+    {
+      "code": "ISO 21920-2:2021",
+      "year": "2021",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Nhám bề mặt: Prôfin - Phần 2: Thuật ngữ, định nghĩa và thông số nhám bề mặt (chưa chuyển đổi TCVN)",
+      "title_en": "Geometrical product specifications (GPS) - Surface texture: Profile - Part 2: Terms, definitions and surface texture parameters",
+      "domain": "surface_texture",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 21920-2:2021",
+      "latest_iso": "ISO 21920-2:2021",
+      "iso_status": "active",
+      "replaces": ["ISO 4287:1997", "ISO 12085:1996", "ISO 13565-1:1996", "ISO 13565-2:1996", "ISO 13565-3:1998"],
+      "replaced_by": [],
+      "aliases": ["ISO 21920-2"],
+      "warnings": [
+        "Replaces withdrawn ISO 4287:1997 and ISO 12085:1996 at ISO level. Not yet adopted as TCVN."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/72226.html"
+      ]
+    },
+    {
+      "code": "ISO 21920-3:2021",
+      "year": "2021",
+      "title_vi": "Đặc tính hình học của sản phẩm (GPS) - Nhám bề mặt: Prôfin - Phần 3: Toán tử đặc tả (chưa chuyển đổi TCVN)",
+      "title_en": "Geometrical product specifications (GPS) - Surface texture: Profile - Part 3: Specification operators",
+      "domain": "surface_texture",
+      "system": "TCVN/ISO",
+      "status_vn": "not_adopted",
+      "iso_equivalent": "ISO 21920-3:2021",
+      "latest_iso": "ISO 21920-3:2021",
+      "iso_status": "active",
+      "replaces": ["ISO 4288:1996"],
+      "replaced_by": [],
+      "aliases": ["ISO 21920-3"],
+      "warnings": [
+        "Replaces withdrawn ISO 4288:1996 at ISO level (evaluation length / cut-off / default specification operators). Not yet adopted as TCVN."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/72227.html"
+      ]
+    },
+    {
+      "code": "TCVN 7573:2006",
+      "year": "2006",
+      "title_vi": "Thép tấm cacbon cán nóng chất lượng thương mại và dập vuốt",
+      "title_en": "Hot-rolled carbon steel sheet of commercial and drawing qualities (NON-MECHANICAL DRAWING TRAP)",
+      "domain": "non_mechanical",
+      "system": "NON_MECHANICAL",
+      "status_vn": "non_mechanical_trap",
+      "iso_equivalent": "ISO 16160:2005",
+      "latest_iso": "ISO 16160:2018",
+      "iso_status": "superseded_by_newer_edition",
+      "replaces": [],
+      "replaced_by": [],
+      "aliases": ["TCVN 7573"],
+      "warnings": [
+        "CODE TRAP: TCVN 7573:2006 is hot-rolled carbon steel sheet (ISO 16160:2005), NOT Parts list (ISO 7573)! The Vietnamese standard for Parts list (ISO 7573) is TCVN 3824:2008."
+      ],
+      "official_urls": [
+        "https://www.iso.org/standard/70137.html"
+      ]
+    }
+  ]
+}
