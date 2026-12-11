@@ -443,6 +443,136 @@
       "domain": "drawing_review",
       "title": "Technical documentation package, welded assemblies, and drawing sheet folding (Tập tài liệu thiết kế, cụm hàn và gấp bản vẽ A0-A3)",
       "content": "A complete mechanical design documentation package includes: calculation report (thuyết minh tính toán), assembly drawings (bản vẽ lắp), part manufacturing drawings (bản vẽ chế tạo — shafts, gears, sheet metal, castings), trial technical report, operating manual, and exploded spare parts catalog. Welded assemblies act as permanent single components with integrated cut-list BOMs. Sheets A0-A3 must fold to A4 with the title block facing out at bottom-right."
+    },
+    {
+      "clause_id": "TCVN-2324-1978-SPLINE-SERIES",
+      "standard_code": "TCVN 2324:1978",
+      "iso_code": "ISO 14:1982",
+      "clause_ref": "Table 4.6 (Light/Medium/Heavy Series)",
+      "system": "TCVN/ISO",
+      "domain": "keys_splines",
+      "title": "Straight-sided spline series light, medium, heavy dimensions z x d x D x b (Kích thước then hoa chữ nhật loạt nhẹ, trung bình, nặng TCVN 2324-78)",
+      "content": "TCVN 2324:1978 (ISO 14:1982 / GOST 1139-80; Ninh Duc Ton Table 4.6, p.138-139) standardizes straight-sided rectangular splines in three series by torque capacity: Light (nhẹ, 6-10 teeth, d=23-112 mm, e.g. 6x23x26x6, 8x36x40x7), Medium (trung bình, 6-10 teeth, d=11-112 mm, e.g. 6x28x34x7, 8x36x42x7, 8x42x48x8), and Heavy (nặng, 10-20 teeth, d=16-112 mm, e.g. 10x36x45x5, 16x56x65x5). Non-centering major diameter D takes H12/a11; non-centering minor diameter d takes hub H11."
+    },
+    {
+      "clause_id": "TCVN-2324-1978-SPLINE-FITS",
+      "standard_code": "TCVN 2324:1978",
+      "iso_code": "ISO 14:1982",
+      "clause_ref": "Tables 4.7-4.14 & Bang 20-7",
+      "system": "TCVN/ISO",
+      "domain": "keys_splines",
+      "title": "Straight-sided spline fit selection for sliding, removable, and fixed joints (Chọn kiểu lắp mối ghép then hoa theo phương pháp định tâm d, D, b)",
+      "content": "Per Ninh Duc Ton (Tables 4.9-4.14, p.141-143) and Trinh Chat T2 (Table 20-7/20-8, p.126-128): when centering on minor diameter d (hardened HRC 54-60 ground hubs), use H7/f7 + D9/h9 for sliding (di động), H7/js6 + F8/h7 for removable fixed, and H7/n6 + F8/js7 for heavy fixed joints (with D = H12/a11). When centering on major diameter D (hub < HRC 50 broached), use H7/f7 + F8/f7 for sliding and H7/js6 + F8/h7 for removable (with hub d = H11). Drawing callout example: d-8x36 H7/f7 x 40 H12/a11 x 7 D9/h9."
+    },
+    {
+      "clause_id": "TCVN-1067-1984-NOTATION-DECODE",
+      "standard_code": "TCVN 1067:1984",
+      "iso_code": "ISO 1328-1:2013",
+      "clause_ref": "Section 7.2.2 Notation",
+      "system": "TCVN/ISO",
+      "domain": "gears",
+      "title": "Cylindrical gear accuracy notation decoding 7-7-7-B / 8-7-6-Ba (Giải mã ký hiệu cấp chính xác và khe hở cạnh răng TCVN 1067-84)",
+      "content": "Per TCVN 1067:1984 (Ninh Duc Ton Section 7.2.2, p.251), cylindrical gear accuracy is written as <kinematic>-<smoothness>-<contact>-<BacklashType><tol_letter>, e.g. '8-7-6-Ba TCVN 1067-84' (kinematic grade 8, smoothness grade 7, contact grade 6, backlash type B, non-corresponding tolerance letter a) or compact '7-B' when all three grades equal 7 and tolerance letter matches backlash type (H/E->h, D->d, C->c, B->b, A->a). Smoothness grade may be at most 1 grade finer than kinematic grade."
+    },
+    {
+      "clause_id": "TCVN-1067-1984-VELOCITY-GRADES",
+      "standard_code": "TCVN 1067:1984",
+      "iso_code": "ISO 1328-1:2013",
+      "clause_ref": "Table 7.14 Velocity Selection",
+      "system": "TCVN/ISO",
+      "domain": "gears",
+      "title": "Gear accuracy grade selection by peripheral velocity v and flank roughness (Chọn cấp chính xác bánh răng theo vận tốc vòng v và độ nhám mặt răng)",
+      "content": "Per Ninh Duc Ton Table 7.14 (p.268-269) for module m > 1 mm: Spur gears (bánh răng thẳng) use Grade 9 for v <= 2 m/s (Rz <= 40 um), Grade 8 for v <= 6 m/s (Rz <= 20 um), Grade 7 for v <= 10 m/s (Ra <= 1.25 um), Grade 6 for v <= 15 m/s (Ra <= 0.63 um), Grade 5 for v > 20 m/s. Helical/herringbone gears (bánh răng nghiêng/chữ V) permit higher speeds at the same grade: Grade 9 <= 4 m/s, Grade 8 <= 10 m/s, Grade 7 <= 15 m/s, Grade 6 <= 30 m/s, Grade 5 > 40 m/s."
+    },
+    {
+      "clause_id": "TCVN-1067-1984-PITCH-HELIX-TOLS",
+      "standard_code": "TCVN 1067:1984",
+      "iso_code": "ISO 1328-1:2013",
+      "clause_ref": "Tables 7.7, 7.8, 7.9, 7.12",
+      "system": "TCVN/ISO",
+      "domain": "gears",
+      "title": "Cylindrical gear pitch, profile, radial runout, and helix tolerances Fp, Fr, fpt, ff, Fbeta (Dung sai bước, profin, độ đảo và hướng răng TCVN 1067-84)",
+      "content": "TCVN 1067:1984 (Ninh Duc Ton Tables 7.7-7.12, p.255-265) tabulates: cumulative pitch tolerance Fp by pitch diameter d (grades 3-8; grade 9 controls Fr and F''i instead); radial runout Fr, single pitch ±fpt, and profile tolerance ff by module m (1-3.5, >3.5-6.3, >6.3-10, >10-16 mm) and pitch diameter d (<=125, >125-400, >400-800 mm); and tooth alignment/helix tolerance Fbeta by face width b (<=40, >40-100, >100-160, >160-250 mm)."
+    },
+    {
+      "clause_id": "TCVN-1067-1984-BACKLASH-CENTER-DIST",
+      "standard_code": "TCVN 1067:1984",
+      "iso_code": "ISO 1328-1:2013",
+      "clause_ref": "Table 7.16 Backlash & Center Distance",
+      "system": "TCVN/ISO",
+      "domain": "gears",
+      "title": "Minimum guaranteed gear backlash jnmin and center-distance tolerance ±fa (Khe hở cạnh răng nhỏ nhất jnmin và sai lệch khoảng cách trục ±fa)",
+      "content": "Per TCVN 1067:1984 (Ninh Duc Ton Table 7.16, p.271), minimum guaranteed normal backlash jnmin depends on center distance aw and backlash class H..A independent of accuracy grade: e.g. for 125 < aw <= 180 mm, H=0, E=40, D=63, C=100, B=160, A=250 um; corresponding center-distance limit deviations ±fa are Class II (H/E)=±20, III (D)=±30, IV (C)=±50, V (B)=±80, VI (A)=±120 um."
+    },
+    {
+      "clause_id": "TRINHCHAT-T2-CH20-REDUCER-FITS",
+      "standard_code": "TCVN 2245:1999",
+      "iso_code": "ISO 286-2:2010",
+      "clause_ref": "Trinh Chat T2 Ch. 20 Table 20-4",
+      "system": "TCVN/ISO",
+      "domain": "limits_fits",
+      "title": "Standard gearbox & machine joint fits: gears, couplings, caps, dowels, sleeves (Bảng chọn kiểu lắp tiêu chuẩn hộp giảm tốc — Trịnh Chất Tập 2 Ch. 20)",
+      "content": "Per Trinh Chat & Le Van Uyen Vol. 2 (Tables 20-2..20-4, p.118-122; Fig 20-8, p.133): gears, pulleys, sprockets, and couplings mount on shafts with H7/k6 (normal), H7/js6 (light/removable), or H7/m6..r6 (heavy/impact) plus key; bearing caps into H7 housing use H7/e8 or H7/d11 (H7/h6 or H8/f7 for precision seals); oil slingers and spacer sleeves use H7/js6, H8/h7, or H7/k6; locating dowel pins use H7/m6..p6 or 1:50 taper pins; bearing cartridge cups use H7/h6..k6; bronze worm wheel rims press onto hubs with H7/r6, H7/s6, or H7/u7."
+    },
+    {
+      "clause_id": "TRINHCHAT-T2-CH18-HOUSING-SIZING",
+      "standard_code": "TRINHCHAT-T2-CH18",
+      "iso_code": "ISO 185:2020",
+      "clause_ref": "Trinh Chat T2 Table 18-1",
+      "system": "TCVN/ISO",
+      "domain": "gearbox_design",
+      "title": "Cast iron gearbox housing structural sizing formulas Table 18-1 (Công thức kích thước kết cấu vỏ hộp giảm tốc đúc Bảng 18-1)",
+      "content": "Per Trinh Chat & Le Van Uyen Vol. 2 (Table 18-1, p.85) for cast iron (GX15-32) reducer housings based on center distance aw (mm): body wall delta = 0.03*aw + 3 >= 6 mm; cover wall delta1 = 0.9*delta; stiffening rib thickness e = (0.8..1.0)*delta (height h < 5*delta, draft ~2 deg); foundation bolt d1 > 0.04*aw + 10 >= 12 mm; bearing-side bolt d2 = (0.7..0.8)*d1; flange bolt d3 = (0.8..0.9)*d2; bearing cap screw d4 = (0.6..0.7)*d2; inspection cover screw d5 = (0.5..0.6)*d2 — all rounded to standard ISO metric threads M6..M36."
+    },
+    {
+      "clause_id": "TRINHCHAT-T2-CH18-HOUSING-FLANGES-CLEARANCES",
+      "standard_code": "TRINHCHAT-T2-CH18",
+      "iso_code": "ISO 185:2020",
+      "clause_ref": "Trinh Chat T2 Table 18-1 & 18.1.2",
+      "system": "TCVN/ISO",
+      "domain": "gearbox_design",
+      "title": "Gearbox flange thicknesses, base dimensions, internal gear clearances, and gasket prohibition (Chiều dày mặt bích, đế hộp, khe hở bánh răng và mặt phân cách vỏ hộp)",
+      "content": "Per Trinh Chat T2 (Table 18-1 & Section 18.1.2, p.85-87): body flange thickness S3 = (1.4..1.8)*d3, cover flange S4 = (0.9..1.0)*S3; bearing boss bolt center E2 ≈ 1.6*d2, R2 ≈ 1.3*d2, flange width K2 = E2 + R2 + (3..5) mm, K3 ≈ K2 - (3..5) mm; base flange S1 = (1.3..1.5)*d1 (no boss), width K1 ≈ 3*d1; internal gear-to-wall clearance Delta >= (1..1.2)*delta, gear tip-to-sump clearance Delta1 >= (3..5)*delta (0.4-0.8 L oil/kW). Do NOT place gaskets between cover and body parting planes passing through bearing bores."
+    },
+    {
+      "clause_id": "TRINHCHAT-T2-CH18-ACCESSORIES",
+      "standard_code": "TRINHCHAT-T2-CH18",
+      "iso_code": "ISO 261:1998",
+      "clause_ref": "Tables 18-2, 18-4, 18-5, 18-6, 18-7",
+      "system": "TCVN/ISO",
+      "domain": "gearbox_design",
+      "title": "Gearbox housing accessories: dowel pins, inspection covers, breather and oil drain plugs (Chốt định vị, cửa thăm, nút thông hơi và nút tháo dầu hộp giảm tốc)",
+      "content": "Per Trinh Chat T2 (Tables 18-4..18-7, p.90-94): locate split cover and body using two diagonal dowel pins (cylindrical or 1:50 taper d=6..12 mm); top inspection cover sizes (Table 18-5) are 100x75 (M8x22 x4), 150x100 (M8x22 x4), or 200x150 mm (M10x22 x6); breather plug (Table 18-6) uses M27x2 or M48x3; cylindrical oil drain plug (Table 18-7) uses M16x1.5 to M36x3 with sump floor sloped 1-2 deg toward the drain hole."
+    },
+    {
+      "clause_id": "TRINHCHAT-T2-CH21-SHAFT-GEAR-DRAWINGS",
+      "standard_code": "TRINHCHAT-T2-CH21",
+      "iso_code": "ISO 129-1:2018",
+      "clause_ref": "Ch. 21.1, 21.3.1, 21.3.2 & Tables 21-1..21-5",
+      "system": "TCVN/ISO",
+      "domain": "drawing_review",
+      "title": "Manufacturing drawing rules for shafts, gears, and bolt patterns (Quy tắc bản vẽ chế tạo trục, bánh răng và tọa độ lỗ ren — Trịnh Chất Tập 2 Ch. 21)",
+      "content": "Per Trinh Chat T2 (Ch. 21, p.142-160): dimension parts following machining operations without closed chains (mark reference dimensions); specify shaft end chamfers by diameter (0.5-3 mm), bearing seat roughness (Table 21-4: Ra 1.25 for d<=80 mm, Ra 2.5 for d>80 mm, class 0), gear flank roughness by contact grade (Table 21-3: grade 6 Ra 0.63, grade 7 Ra 1.25-2.5, grade 8 Ra 2.5/Rz 20), 3-part gear data table (Table 21-5), and serial-production bolt-hole center tolerances (Table 21-1: M3-M4 ±0.08, M5-M6 ±0.12, M8-M16 ±0.20, M18-M30 ±0.35 mm)."
+    },
+    {
+      "clause_id": "TRINHCHAT-T2-CH21-CAST-HOUSING-DRAWING",
+      "standard_code": "TRINHCHAT-T2-CH21",
+      "iso_code": "ISO 1101:2017",
+      "clause_ref": "Ch. 21.3.5 & Fig 21-18",
+      "system": "TCVN/ISO",
+      "domain": "drawing_review",
+      "title": "Cast reducer housing manufacturing drawing technical requirements (Yêu cầu kỹ thuật bản vẽ chế tạo vỏ hộp giảm tốc đúc — Hình 21-18)",
+      "content": "Per Trinh Chat T2 (Fig 21-18, p.169): cast gray iron (GX15-32) reducer housing detail drawings must list technical notes for unspecified casting fillets (R3-5 mm), draft angles, zero porosity on functional faces, artificial aging (stress relief annealing), protective painting of unmachined/machined exterior faces, bearing bore roundness tolerance (<= 0.012 mm), bore coaxiality and axis inclination tolerances, and general untoleranced limits (H14, h14, ±IT14/2 or ISO 2768-m)."
+    },
+    {
+      "clause_id": "TRINHCHAT-T2-CH22-ASSEMBLY-DRAWING",
+      "standard_code": "TRINHCHAT-T2-CH22",
+      "iso_code": "ISO 7573:2008",
+      "clause_ref": "Ch. 22.1 & 22.2",
+      "system": "TCVN/ISO",
+      "domain": "drawing_review",
+      "title": "Gearbox assembly drawing dimensions, primary views, and BOM conventions (Quy tắc bản vẽ lắp hộp giảm tốc: 3 nhóm kích thước, hình chiếu chính và bảng kê)",
+      "content": "Per Trinh Chat T2 (Ch. 22, p.172-175): gearbox assembly drawings use 1:1 (or 1:2, 1:2.5) scale on A0/A1 with sectional top view through all coplanar shaft axes as primary view (sectional front view for crossed worm axes). Show 3 actual dimension groups: (a) envelope LxBxH, (b) mating dimensions (center distances ±fa, gear/coupling fits H7/k6 or H7/m6, bearing seats k6/H7), and (c) interface dimensions (shaft ends, shaft height, foundation bolt grid, base thickness). Arrange item balloons vertically/horizontally outside outlines with BOM per TCVN 3824."
     }
   ]
 }

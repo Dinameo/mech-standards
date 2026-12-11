@@ -42,7 +42,11 @@ LLMs must **NEVER** recall tolerance table values, fit limits, general tolerance
 | Rolling bearing shaft & housing fits (`ISO 492` / `TCVN 1484` + ISO 286) | `lookup_bearing_fit` | `mech-standards bearing-fit <d_mm> --od <D_mm> --load-type ...` |
 | Standard machine tapers (`MT0`–`MT7`, `ISO30`–`ISO50`, `BS1`–`BS12`, `ME4`–`ME200`) | `lookup_standard_taper` | `mech-standards std-taper <MT2\|ISO40\|BS10\|ME80>` |
 | Standard engineering materials (`C45`, `CT3`, `SUS304`, `GX20-40`, `Al6061-T6`...) | `lookup_material` | `mech-standards material "<query>"` |
-| Structured HCMUTE + TCVN/ISO drawing review checklist | `get_drawing_review_checklist` | `mech-standards checklist --type <all\|general\|manufacturing\|assembly\|schematic>` |
+| Structured HCMUTE + Trinh Chat T2 + TCVN/ISO drawing review checklist | `get_drawing_review_checklist` | `mech-standards checklist --type <all\|general\|manufacturing\|assembly\|schematic>` |
+| Standard gearbox & machine joint fits (`H7/k6`, `H7/m6`, `H7/e8`, `H7/s6` + Ra/GD&T) | `lookup_machine_joint_fit` | `mech-standards joint-fit <joint_type> <D_mm> --load <light\|normal\|heavy>` |
+| Straight-sided splines (`TCVN 2324` / `ISO 14`: `z×d×D×b` + live ISO 286 limits) | `lookup_spline_fit` | `mech-standards spline <d_mm> --series <light\|medium\|heavy> --centering <minor_d\|major_D\|flank_b> --fit <sliding\|removable\|fixed>` |
+| Cylindrical gear accuracy (`TCVN 1067:1984` / `ISO 1328-1`: `7-7-7-B`, `F_p`, `f_pt`, `F_beta`, `j_nmin`) | `lookup_gear_accuracy` | `mech-standards gear-accuracy --spec <7-7-7-B> --module <m> --pitch-dia <d> --velocity <v> --type <spur\|helical>` |
+| Cast iron gearbox housing structural sizing (Trinh Chat T2 Table 18-1..18-7) | `calc_gearbox_housing_dims` | `mech-standards housing-dims <aw_mm> --stages <1\|2\|3>` |
 | Inspect 3D STEP/IGES CAD model features & mass (`[cad]` extra) | `inspect_step_model` | `mech-standards inspect-step <part.step> --material C45` |
 | Export 3D STEP/IGES to 2D TCVN/ISO/ASME DXF/SVG/PDF (`[cad]` extra) | `export_step_drawing` | `mech-standards export-drawing <part.step> --out <dir> --sheet A3 --system ISO` |
 

@@ -1,4 +1,4 @@
-"""MCP stdio server (`mech-standards-mcp`) exposing all 18 deterministic mechanical standards & CAD tools."""
+"""MCP stdio server (`mech-standards-mcp`) exposing all 22 deterministic mechanical standards & CAD tools."""
 
 from __future__ import annotations
 
@@ -26,6 +26,9 @@ from mech_standards.engine import (
     calc_bonus_tolerance as _calc_bonus_tolerance,
 )
 from mech_standards.engine import (
+    calc_gearbox_housing_dims as _calc_gearbox_housing_dims,
+)
+from mech_standards.engine import (
     calc_taper as _calc_taper,
 )
 from mech_standards.engine import (
@@ -38,16 +41,25 @@ from mech_standards.engine import (
     lookup_fit as _lookup_fit,
 )
 from mech_standards.engine import (
+    lookup_gear_accuracy as _lookup_gear_accuracy,
+)
+from mech_standards.engine import (
     lookup_general_tolerance as _lookup_general_tolerance,
 )
 from mech_standards.engine import (
     lookup_key_keyway as _lookup_key_keyway,
 )
 from mech_standards.engine import (
+    lookup_machine_joint_fit as _lookup_machine_joint_fit,
+)
+from mech_standards.engine import (
     lookup_material as _lookup_material,
 )
 from mech_standards.engine import (
     lookup_metric_thread as _lookup_metric_thread,
+)
+from mech_standards.engine import (
+    lookup_spline_fit as _lookup_spline_fit,
 )
 from mech_standards.engine import (
     lookup_standard_taper as _lookup_standard_taper,
@@ -80,7 +92,7 @@ SERVER_INSTRUCTIONS = (
 
 
 def create_server() -> Any:
-    """Create and configure the mech-standards MCP server with all 18 tools, resources, and prompts."""
+    """Create and configure the mech-standards MCP server with all 22 tools, resources, and prompts."""
     server = _BaseMCPServer(
         name="mech-standards",
         version=__version__,
@@ -297,8 +309,68 @@ def create_server() -> Any:
 
     @server.tool()
     def get_drawing_review_checklist(drawing_type: str = "all") -> dict[str, Any]:
-        """Return structured HCMUTE + TCVN/ISO mechanical drawing review checklist rules filtered by drawing_type ('all', 'general', 'manufacturing', 'assembly', or 'schematic')."""
+        """Return structured HCMUTE + Trinh Chat T2 + TCVN/ISO mechanical drawing review checklist rules filtered by drawing_type ('all', 'general', 'manufacturing', 'assembly', or 'schematic')."""
         return _invoke_tool(_get_drawing_review_checklist, drawing_type=drawing_type)
+
+    @server.tool()
+    def lookup_machine_joint_fit(
+        joint_type: str,
+        nominal_mm: float,
+        load_condition: str = "normal",
+    ) -> dict[str, Any]:
+        """Select standard machine & gearbox joint ISO 286 fits (gear_to_shaft, coupling_to_shaft, bearing_inner_to_shaft, bearing_outer_to_housing, bearing_cap_to_housing, oil_slinger_to_shaft, spacer_sleeve_to_shaft, dowel_pin_to_housing, bearing_cup_to_housing, worm_wheel_rim_to_hub) with live um clearances/interferences, recommended Ra, GD&T controls, and Trinh Chat T2 / Ninh Duc Ton citations."""
+        return _invoke_tool(
+            _lookup_machine_joint_fit,
+            joint_type=joint_type,
+            nominal_mm=nominal_mm,
+            load_condition=load_condition,
+        )
+
+    @server.tool()
+    def lookup_spline_fit(
+        nominal_d_mm: float,
+        series: str = "medium",
+        centering: str = "minor_d",
+        fit_type: str = "sliding",
+    ) -> dict[str, Any]:
+        """Look up TCVN 2324:1978 / ISO 14:1982 straight-sided spline geometry (z x d x D x b across light/medium/heavy series), centering mode (minor_d, major_D, flank_b), drawing callout, and live ISO 286 um limits for d, D, and tooth width b."""
+        return _invoke_tool(
+            _lookup_spline_fit,
+            nominal_d_mm=nominal_d_mm,
+            series=series,
+            centering=centering,
+            fit_type=fit_type,
+        )
+
+    @server.tool()
+    def lookup_gear_accuracy(
+        accuracy_spec: str | None = None,
+        module_mm: float | None = None,
+        pitch_diameter_mm: float | None = None,
+        peripheral_velocity_ms: float | None = None,
+        gear_type: str = "spur",
+    ) -> dict[str, Any]:
+        """Decode TCVN 1067:1984 / ISO 1328-1 cylindrical gear accuracy notation (e.g., '7-7-7-B', '8-7-7-C', '8-7-6-Ba'), recommend grade from peripheral velocity v (m/s) for spur or helical gears, and return tabulated F_p, F_r, f_pt, f_f, F_beta, and minimum backlash j_nmin with center-distance tolerance ±f_a."""
+        return _invoke_tool(
+            _lookup_gear_accuracy,
+            accuracy_spec=accuracy_spec,
+            module_mm=module_mm,
+            pitch_diameter_mm=pitch_diameter_mm,
+            peripheral_velocity_ms=peripheral_velocity_ms,
+            gear_type=gear_type,
+        )
+
+    @server.tool()
+    def calc_gearbox_housing_dims(
+        center_distance_aw_mm: float,
+        stages: int = 1,
+    ) -> dict[str, Any]:
+        """Deterministically calculate cast iron (GX15-32) gearbox housing structural dimensions per Trinh Chat T2 Table 18-1..18-7: wall thicknesses delta/delta1, stiffening ribs e/h, rounded ISO metric bolts d1..d5 (M6..M36), flange & base thicknesses, internal clearances, inspection cover, breather, dowel pins, and oil drain plug."""
+        return _invoke_tool(
+            _calc_gearbox_housing_dims,
+            center_distance_aw_mm=center_distance_aw_mm,
+            stages=stages,
+        )
 
     @server.tool()
     def inspect_step_model(

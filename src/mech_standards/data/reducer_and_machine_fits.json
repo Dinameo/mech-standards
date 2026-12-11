@@ -1,0 +1,475 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "description": "Curated gearbox & machine element joint fits and cast iron gearbox housing structural sizing formulas.",
+    "standards": [
+      "TCVN 2244:1999",
+      "TCVN 2245:1999",
+      "ISO 286-1:2010",
+      "ISO 286-2:2010",
+      "TCVN 1484:1985",
+      "ISO 492:2014"
+    ],
+    "sources": [
+      "Trinh Chat & Le Van Uyen, Tinh toan thiet ke he dan dong co khi (Tap 2), NXB Giao duc — Ch. 13, 18 (Bang 18-1..18-8), Ch. 20 (Bang 20-2..20-13), Ch. 21 (Bang 21-1..21-5), Ch. 22",
+      "Ninh Duc Ton, So tay dung sai lap ghep, NXB Giao duc (2005) — Ch. 1, Ch. 3"
+    ]
+  },
+  "machine_joint_fits": {
+    "gear_to_shaft": {
+      "joint_type": "gear_to_shaft",
+      "aliases": ["gear", "banh_rang_truc", "gear_hub", "pinion_to_shaft"],
+      "name_vi": "Lắp ghép bánh răng lên trục",
+      "name_en": "Gear / Pinion Hub to Shaft",
+      "basis": "hole_basis",
+      "requires_secondary_fastening": true,
+      "secondary_fastening_note": "Fix against rotation and axial displacement with parallel key (DIN 6885-A / TCVN 2261), shaft shoulder, and spacer sleeve or retaining ring.",
+      "load_conditions": {
+        "light": {
+          "fit": "H7/js6",
+          "alternatives": ["H7/h6"],
+          "rationale_vi": "Chịu tải tĩnh hoặc tải nhẹ, không va đập, cần tháo lắp thường xuyên hoặc dễ điều chỉnh; phải cố định thêm bằng then.",
+          "rationale_en": "Light or steady load without shock where easy/frequent disassembly is required; always secure with a key.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        },
+        "normal": {
+          "fit": "H7/k6",
+          "alternatives": ["H7/js6", "H7/m6"],
+          "rationale_vi": "Lắp trung gian tiêu chuẩn cho bánh răng hộp giảm tốc, định tâm tốt khi chiều dài moay-ơ l >= (1.2..1.5)d, không yêu cầu tháo lắp thường xuyên; cố định thêm bằng then.",
+          "rationale_en": "Standard transition fit for industrial reducer gears providing reliable centering (hub length l >= 1.2..1.5 d); secure with key.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121; Ch. 21.3.1, p.154)"
+        },
+        "heavy": {
+          "fit": "H7/m6",
+          "alternatives": ["H7/n6", "H7/r6", "H7/s6"],
+          "rationale_vi": "Chịu tải nặng, va đập hoặc chấn động (ví dụ bánh răng cấp chậm tải nặng, bánh răng côn); cần độ đồng tâm cao, cố định phụ thêm bằng then (H7/r6 có thể không cần then ở tải vừa nhưng khuyến nghị có then khi va đập).",
+          "rationale_en": "Heavy, shock, or reversing torque (e.g., low-speed reducer stage or bevel gear) requiring high concentricity; supplement with key.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.122; Ch. 22.1.1, p.172)"
+        }
+      },
+      "recommended_ra_um": {
+        "hole_bore": 1.6,
+        "shaft_seat": 1.25,
+        "range_um": "1.25 - 2.5 (preferred 1.25 - 1.6 for IT6/IT7 seats)",
+        "source": "Trinh Chat T2 (Bang 21-2, p.151)"
+      },
+      "gdt_controls": [
+        "Radial runout of gear pitch/tip cylinder relative to bore datum A (0.025-0.05 mm per TCVN 1067 / Bang 21-11)",
+        "Axial runout of hub reference face relative to bore datum A (0.02-0.04 mm)",
+        "Cylindricity of shaft seat (<= 0.5 * IT6)"
+      ]
+    },
+    "coupling_to_shaft": {
+      "joint_type": "coupling_to_shaft",
+      "aliases": ["coupling", "pulley_to_shaft", "sprocket_to_shaft", "khop_noi_truc", "banh_dai_truc", "dia_xich_truc"],
+      "name_vi": "Lắp ghép khớp nối / bánh đai / đĩa xích lên đầu trục",
+      "name_en": "Coupling / Belt Pulley / Chain Sprocket to Shaft End",
+      "basis": "hole_basis",
+      "requires_secondary_fastening": true,
+      "secondary_fastening_note": "Secure with parallel key (DIN 6885-A) and axial end-plate/retaining bolt or set screw.",
+      "load_conditions": {
+        "light": {
+          "fit": "H7/js6",
+          "alternatives": ["H7/h6"],
+          "rationale_vi": "Tải tĩnh nhẹ, không va đập, thuận tiện tháo lắp khớp nối hoặc bánh đai khi bảo trì.",
+          "rationale_en": "Light steady load where convenient field removal of coupling/pulley is needed.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        },
+        "normal": {
+          "fit": "H7/k6",
+          "alternatives": ["H7/js6"],
+          "rationale_vi": "Kiểu lắp tiêu chuẩn cho nửa khớp nối, đĩa xích, bánh đai hộp giảm tốc; định tâm tốt và truyền mômen qua then.",
+          "rationale_en": "Standard gearbox shaft-end fit for flexible couplings, sprockets, and pulleys with key drive.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        },
+        "heavy": {
+          "fit": "H7/m6",
+          "alternatives": ["H7/p6", "H7/r6"],
+          "rationale_vi": "Tải nặng, va đập hoặc khởi động/đảo chiều liên tục (khớp nối răng, tang quay, đĩa xích tải nặng).",
+          "rationale_en": "Heavy shock or reversing drive couplings (gear couplings, heavy drums/sprockets).",
+          "source": "Trinh Chat T2 (Bang 20-4, p.122)"
+        }
+      },
+      "recommended_ra_um": {
+        "hole_bore": 1.6,
+        "shaft_seat": 1.25,
+        "range_um": "1.25 - 2.5",
+        "source": "Trinh Chat T2 (Bang 21-2, p.151; Hinh 21-15, p.165)"
+      },
+      "gdt_controls": [
+        "Radial runout of coupling OD / pulley rim relative to bore datum A (0.04-0.08 mm)",
+        "Axial runout of flange/rim face relative to bore datum A (0.04-0.15 mm)",
+        "Keyway symmetry relative to bore axis A (<= 0.04-0.06 mm)"
+      ]
+    },
+    "bearing_inner_to_shaft": {
+      "joint_type": "bearing_inner_to_shaft",
+      "aliases": ["bearing_inner", "vong_trong_o_lan", "bearing_shaft"],
+      "name_vi": "Lắp ghép vòng trong ổ lăn lên ngõng trục",
+      "name_en": "Rolling Bearing Inner Ring to Shaft Journal",
+      "basis": "hole_basis",
+      "requires_secondary_fastening": false,
+      "cross_link_tool": "lookup_bearing_fit",
+      "secondary_fastening_note": "Bearing inner ring bore has negative ISO 492 / TCVN 1484 tolerance (extending below zero); call lookup_bearing_fit for exact load-type/bearing-type matrix. Locate axially with shaft shoulder and locknut/snap ring.",
+      "load_conditions": {
+        "light": {
+          "fit": "H7/js6",
+          "alternatives": ["H7/h6", "H7/js5"],
+          "rationale_vi": "Vòng trong chịu tải cục bộ (dùng h6) hoặc tải chu kỳ nhẹ / tải dao động (dùng js6); lưu ý vòng trong ổ lăn có miền dung sai âm theo ISO 492.",
+          "rationale_en": "Light circumferential or oscillating inner-ring load (js6; use h6 for stationary inner ring). Note ISO 492 negative bore tolerance.",
+          "source": "Trinh Chat T2 (Bang 20-9, p.130); ISO 492:2014"
+        },
+        "normal": {
+          "fit": "H7/k6",
+          "alternatives": ["H7/k5", "H7/js6"],
+          "rationale_vi": "Trục quay — vòng trong chịu tải tuần hoàn mức bình thường (hộp giảm tốc tiêu chuẩn dùng k6 cho ổ bi/ổ đũa cỡ trung bình).",
+          "rationale_en": "Rotating shaft with normal circumferential inner-ring load (k6 standard for industrial reducers).",
+          "source": "Trinh Chat T2 (Bang 20-9, p.130; Hinh 20-8, p.133); ISO 492:2014"
+        },
+        "heavy": {
+          "fit": "H7/m6",
+          "alternatives": ["H7/n6", "H7/m5"],
+          "rationale_vi": "Tải nặng, va đập hoặc ổ đũa đường kính lớn — dùng m6 hoặc n6 để chống trượt xoay vòng trong trên trục.",
+          "rationale_en": "Heavy/shock loads or larger roller bearings — m6 or n6 prevents inner-ring creep and fretting.",
+          "source": "Trinh Chat T2 (Bang 20-9, p.130); ISO 492:2014"
+        }
+      },
+      "recommended_ra_um": {
+        "hole_bore": 0.63,
+        "shaft_seat": 1.25,
+        "range_um": "1.25 (d <= 80 mm, class 0) / 2.5 (d > 80 mm, class 0); 0.63 for precision class 6/5",
+        "source": "Trinh Chat T2 (Bang 21-4, p.152)"
+      },
+      "gdt_controls": [
+        "Cylindricity/roundness of bearing seat (<= 0.5 * IT6, typically 0.006-0.012 mm)",
+        "Radial runout of paired bearing seats relative to common axis A-B",
+        "Axial runout of locating shaft shoulder face relative to axis A-B (0.015-0.025 mm)"
+      ]
+    },
+    "bearing_outer_to_housing": {
+      "joint_type": "bearing_outer_to_housing",
+      "aliases": ["bearing_outer", "vong_ngoai_o_lan", "bearing_housing"],
+      "name_vi": "Lắp ghép vòng ngoài ổ lăn vào lỗ vỏ hộp giảm tốc",
+      "name_en": "Rolling Bearing Outer Ring to Housing Bore",
+      "basis": "shaft_basis",
+      "requires_secondary_fastening": false,
+      "cross_link_tool": "lookup_bearing_fit",
+      "secondary_fastening_note": "Bearing outer ring OD has negative ISO 492 tolerance (acts like shaft-basis h); call lookup_bearing_fit for exact rotating-outer / indeterminate housing zones.",
+      "load_conditions": {
+        "light": {
+          "fit": "H8/h6",
+          "alternatives": ["H7/h6"],
+          "rationale_vi": "Vỏ hộp tháo được hoặc ổ chịu tải nhẹ, vòng ngoài chịu tải cục bộ cần dịch chuyển dọc trục tự do khi giãn nở nhiệt.",
+          "rationale_en": "Split housing or light stationary outer-ring load allowing free axial thermal float.",
+          "source": "Trinh Chat T2 (Bang 20-13, p.133); ISO 492:2014"
+        },
+        "normal": {
+          "fit": "H7/h6",
+          "alternatives": ["JS7/h6"],
+          "rationale_vi": "Đại đa số vỏ hộp giảm tốc có trục quay, vòng ngoài chịu tải cục bộ — chọn lỗ H7 giúp lắp ráp thuận tiện và không gây kẹt ổ.",
+          "rationale_en": "Standard gearbox housing bore (H7) for stationary outer-ring load under rotating shaft.",
+          "source": "Trinh Chat T2 (Bang 20-13, p.133); ISO 492:2014"
+        },
+        "heavy": {
+          "fit": "JS7/h6",
+          "alternatives": ["K7/h6", "M7/h6", "N7/h6"],
+          "rationale_vi": "Tải nặng, dao động hoặc vòng ngoài chịu tải tuần hoàn (vỏ quay) — dùng JS7, K7, M7 hoặc N7 để giữ chặt vòng ngoài.",
+          "rationale_en": "Heavy oscillating or rotating outer-ring loads — JS7, K7, M7, or N7 housing bore prevents outer-ring creep.",
+          "source": "Trinh Chat T2 (Bang 20-13, p.133); ISO 492:2014"
+        }
+      },
+      "recommended_ra_um": {
+        "hole_bore": 1.25,
+        "shaft_seat": 0.63,
+        "range_um": "1.25 (D <= 80 mm, class 0) / 2.5 (D > 80 mm, class 0); 0.63 for precision class 6/5",
+        "source": "Trinh Chat T2 (Bang 21-4, p.152)"
+      },
+      "gdt_controls": [
+        "Roundness/cylindricity of housing bore (<= 0.012 mm per Hinh 21-18, p.169)",
+        "Coaxiality of paired housing bores on same shaft axis (0.02-0.025 mm)",
+        "Parallelism of gear shaft bore axes (0.02-0.05 mm over bore span) and center distance ±fa"
+      ]
+    },
+    "bearing_cap_to_housing": {
+      "joint_type": "bearing_cap_to_housing",
+      "aliases": ["bearing_cap", "nap_o_vo_hop", "end_cover"],
+      "name_vi": "Lắp ghép nắp ổ lăn vào lỗ vỏ hộp giảm tốc",
+      "name_en": "Bearing End Cap / Cover to Housing Bore",
+      "basis": "hole_basis",
+      "requires_secondary_fastening": true,
+      "secondary_fastening_note": "Fasten with cap screws d4 (4 or 6 bolts per Bang 18-2, p.88) and metallic shims for axial bearing clearance adjustment.",
+      "load_conditions": {
+        "light": {
+          "fit": "H7/d11",
+          "alternatives": ["H7/e8", "H11/d11"],
+          "rationale_vi": "Nắp ổ kín không yêu cầu định tâm cao, lắp có khe hở rộng vào lỗ vỏ hộp H7 để dễ chế tạo và tháo lắp.",
+          "rationale_en": "Blind/closed bearing cover where precision concentricity is non-critical; generous clearance in H7 housing bore.",
+          "source": "Trinh Chat T2 (Ch. 20, Bang 20-4, p.121; Hinh 20-8, p.133)"
+        },
+        "normal": {
+          "fit": "H7/e8",
+          "alternatives": ["H8/f7", "H7/d11"],
+          "rationale_vi": "Nắp ổ thủng/kín tiêu chuẩn lắp vào lỗ H7 của vỏ hộp giảm tốc, đảm bảo khe hở lắp ghép nhẹ nhàng nhưng vẫn định vị tốt vòng phớt chắn dầu.",
+          "rationale_en": "Standard through/blind bearing cap fit in H7 housing bore providing easy assembly with controlled seal alignment.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        },
+        "heavy": {
+          "fit": "H7/h6",
+          "alternatives": ["H8/f7", "H7/f7"],
+          "rationale_vi": "Nắp ổ định tâm chính xác (nắp ổ lắp phớt môi/vòng bít kín hoặc chịu lực dọc trục lớn ở ổ đũa côn).",
+          "rationale_en": "Precision-centered bearing cap (lip-seal concentricity or heavy axial thrust retention).",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        }
+      },
+      "recommended_ra_um": {
+        "hole_bore": 1.6,
+        "shaft_seat": 2.5,
+        "range_um": "2.5 - 6.3 (spigot OD 2.5; mating flange face 2.5)",
+        "source": "Trinh Chat T2 (Bang 21-2, p.151)"
+      },
+      "gdt_controls": [
+        "Coaxiality of shaft seal bore to centering spigot OD (0.04-0.06 mm)",
+        "Perpendicularity of mounting flange face to spigot axis (0.03-0.05 mm)"
+      ]
+    },
+    "oil_slinger_to_shaft": {
+      "joint_type": "oil_slinger_to_shaft",
+      "aliases": ["oil_slinger", "vong_chan_dau", "oil_shield"],
+      "name_vi": "Lắp ghép vòng chắn dầu lên trục",
+      "name_en": "Oil Slinger / Grease Shield Ring to Shaft",
+      "basis": "hole_basis",
+      "requires_secondary_fastening": false,
+      "secondary_fastening_note": "Clamped axially between gear hub/shoulder and bearing inner ring (typical 1-3 mm clearance from inner housing wall per Ch. 18, p.87).",
+      "load_conditions": {
+        "light": {
+          "fit": "H8/h7",
+          "alternatives": ["H7/h6"],
+          "rationale_vi": "Vòng chắn dầu lắp trượt nhẹ lên trục, dễ tháo lắp khi kẹp dọc trục giữa ổ và bánh răng.",
+          "rationale_en": "Easy sliding assembly onto shaft when clamped axially between bearing and gear hub.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        },
+        "normal": {
+          "fit": "H7/js6",
+          "alternatives": ["H8/h7", "H7/k6"],
+          "rationale_vi": "Kiểu lắp tiêu chuẩn cho vòng chắn dầu quay cùng trục, đảm bảo kín khít và đồng tâm tránh chạm thành vỏ hộp.",
+          "rationale_en": "Standard transition fit keeping oil slinger concentric with shaft and sealed against lubricant creep.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        },
+        "heavy": {
+          "fit": "H7/k6",
+          "alternatives": ["H7/js6"],
+          "rationale_vi": "Vòng chắn dầu trên trục tốc độ cao hoặc chịu rung động, tránh xoay trượt tương đối với trục.",
+          "rationale_en": "Tighter transition fit for high-speed or vibrating shafts to prevent relative slip.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        }
+      },
+      "recommended_ra_um": {
+        "hole_bore": 2.5,
+        "shaft_seat": 1.6,
+        "range_um": "1.6 - 3.2",
+        "source": "Trinh Chat T2 (Bang 21-2, p.151)"
+      },
+      "gdt_controls": [
+        "Parallelism of both clamping end faces (0.02-0.04 mm)",
+        "Perpendicularity of end face to bore axis (0.02-0.04 mm)"
+      ]
+    },
+    "spacer_sleeve_to_shaft": {
+      "joint_type": "spacer_sleeve_to_shaft",
+      "aliases": ["spacer_sleeve", "bac_chan_truc", "spacer", "locating_sleeve"],
+      "name_vi": "Lắp ghép bạc chặn / ống lót định vị lên trục",
+      "name_en": "Spacer / Locating Sleeve to Shaft",
+      "basis": "hole_basis",
+      "requires_secondary_fastening": false,
+      "secondary_fastening_note": "Clamped axially between bearing inner ring and gear/coupling hub; end faces must be ground parallel.",
+      "load_conditions": {
+        "light": {
+          "fit": "H8/h7",
+          "alternatives": ["H7/h6"],
+          "rationale_vi": "Bạc chặn không truyền mômen, lắp dễ dàng trượt dọc trục để định vị khoảng cách.",
+          "rationale_en": "Non-torque-carrying axial spacer with easy slip-on assembly.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        },
+        "normal": {
+          "fit": "H7/js6",
+          "alternatives": ["H8/h7", "H7/k6"],
+          "rationale_vi": "Bạc chặn tiêu chuẩn trên trục hộp giảm tốc (ví dụ định vị bánh răng và ổ lăn, hoặc bạc lắp phớt chắn dầu).",
+          "rationale_en": "Standard gearbox shaft spacer sleeve fit (also suitable when sleeve OD runs against a lip seal).",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        },
+        "heavy": {
+          "fit": "H7/k6",
+          "alternatives": ["H7/js6"],
+          "rationale_vi": "Bạc chặn trục tốc độ cao hoặc bề mặt ngoài chạy với phớt môi cần độ đảo nhỏ.",
+          "rationale_en": "Higher-concentricity transition fit for high-speed shafts or seal-running sleeves.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        }
+      },
+      "recommended_ra_um": {
+        "hole_bore": 1.6,
+        "shaft_seat": 1.6,
+        "range_um": "1.6 - 2.5 (OD 0.4 - 0.8 if running with rotary lip seal)",
+        "source": "Trinh Chat T2 (Bang 21-2, p.151)"
+      },
+      "gdt_controls": [
+        "Parallelism of end faces (0.015-0.025 mm)",
+        "Perpendicularity of end faces to bore axis (0.02 mm)"
+      ]
+    },
+    "dowel_pin_to_housing": {
+      "joint_type": "dowel_pin_to_housing",
+      "aliases": ["dowel_pin", "chot_dinh_vi", "locating_pin"],
+      "name_vi": "Lắp ghép chốt định vị nắp và thân vỏ hộp giảm tốc",
+      "name_en": "Locating Dowel Pin to Split Gearbox Housing",
+      "basis": "hole_basis",
+      "requires_secondary_fastening": false,
+      "secondary_fastening_note": "Use 2 diagonally placed dowel pins (cylindrical per Bang 18-4a or 1:50 taper pin per Bang 18-4b, p.90-91) reamed together with housing cover and base before boring bearing seats.",
+      "load_conditions": {
+        "light": {
+          "fit": "H7/m6",
+          "alternatives": ["H7/k6"],
+          "rationale_vi": "Chốt trụ định vị nắp và thân hộp giảm tốc cho phép tháo lắp kiểm tra định kỳ (H7/k6 hoặc H7/m6).",
+          "rationale_en": "Locating cylindrical dowel fit permitting occasional cover removal without galling.",
+          "source": "Trinh Chat T2 (Ch. 18.1.3b Hinh 18-8a, p.90; Bang 20-4)"
+        },
+        "normal": {
+          "fit": "H7/n6",
+          "alternatives": ["H7/m6", "H7/p6"],
+          "rationale_vi": "Chốt trụ định vị tiêu chuẩn lắp chặt trên vỏ hộp giảm tốc đúc (hoặc thay bằng chốt côn 1:50 theo Bảng 18-4b giúp tháo lắp nhiều lần vẫn chính xác).",
+          "rationale_en": "Standard tight locating dowel fit in cast gearbox flanges (1:50 taper pins per Bang 18-4b are preferred for repeated reassembly).",
+          "source": "Trinh Chat T2 (Ch. 18.1.3b, p.90-91; Bang 20-4, p.122)"
+        },
+        "heavy": {
+          "fit": "H7/p6",
+          "alternatives": ["H7/n6", "H7/r6"],
+          "rationale_vi": "Chốt trụ lắp có độ dôi đảm bảo, chịu lực cắt/rung động lớn và cố định lâu dài không tháo.",
+          "rationale_en": "Guaranteed interference press-fit dowel for heavy shear/vibration permanent retention.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.122)"
+        }
+      },
+      "recommended_ra_um": {
+        "hole_bore": 1.6,
+        "shaft_seat": 0.8,
+        "range_um": "0.8 - 1.6 (reamed dowel hole Ra 1.6; ground pin Ra 0.8-1.6)",
+        "source": "Trinh Chat T2 (Bang 18-4a/b, p.90-91; Bang 21-2, p.151)"
+      },
+      "gdt_controls": [
+        "Perpendicularity of dowel hole axis to housing parting plane (0.02 mm)",
+        "Position tolerance between locating dowel pair (0.02-0.05 mm; line-reamed at assembly)"
+      ]
+    },
+    "bearing_cup_to_housing": {
+      "joint_type": "bearing_cup_to_housing",
+      "aliases": ["bearing_cup", "coc_lot", "bearing_cartridge", "bearing_housing_sleeve"],
+      "name_vi": "Lắp ghép cốc lót đỡ ổ lăn vào vỏ hộp giảm tốc",
+      "name_en": "Bearing Cartridge / Cup Sleeve to Housing Bore",
+      "basis": "hole_basis",
+      "requires_secondary_fastening": true,
+      "secondary_fastening_note": "Retain flange axially with bolts and adjusting shims (commonly used on bevel pinion shafts per Hinh 20-8, p.133).",
+      "load_conditions": {
+        "light": {
+          "fit": "H7/h6",
+          "alternatives": ["H8/h7"],
+          "rationale_vi": "Cốc lót cần dịch chuyển dọc trục nhẹ nhàng khi điều chỉnh ăn khớp bánh răng côn hoặc khe hở ổ lăn.",
+          "rationale_en": "Close sliding fit allowing smooth axial shimming/adjustment of bevel pinion mesh.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        },
+        "normal": {
+          "fit": "H7/js6",
+          "alternatives": ["H7/h6", "H7/k6"],
+          "rationale_vi": "Cốc lót lắp trung gian chính xác vào vỏ hộp, vừa giữ độ đồng tâm cao vừa có thể tháo điều chỉnh.",
+          "rationale_en": "Precision transition fit maintaining concentricity while permitting axial adjustment.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121)"
+        },
+        "heavy": {
+          "fit": "H7/k6",
+          "alternatives": ["H7/js6"],
+          "rationale_vi": "Cốc lót chịu tải hướng kính/va đập lớn (như trục bánh răng côn chủ động trong Hình 20-8, Ø100 H7/k6).",
+          "rationale_en": "Heavy-duty cartridge fit preventing fretting under bevel-gear radial/overturning loads (Hinh 20-8: Ø100 H7/k6).",
+          "source": "Trinh Chat T2 (Bang 20-4, p.121; Hinh 20-8, p.133)"
+        }
+      },
+      "recommended_ra_um": {
+        "hole_bore": 1.25,
+        "shaft_seat": 1.25,
+        "range_um": "1.25 - 2.5",
+        "source": "Trinh Chat T2 (Bang 21-2 & 21-4, p.151-152)"
+      },
+      "gdt_controls": [
+        "Coaxiality between inner bearing bore and outer locating cylinder (0.015-0.02 mm)",
+        "Perpendicularity of mounting flange face to locating cylinder axis (0.02 mm)"
+      ]
+    },
+    "worm_wheel_rim_to_hub": {
+      "joint_type": "worm_wheel_rim_to_hub",
+      "aliases": ["worm_wheel_rim", "vanh_banh_vit", "bronze_rim_to_hub"],
+      "name_vi": "Lắp ghép vành răng đồng thanh bánh vít lên moay-ơ gang/thép",
+      "name_en": "Bronze Worm Wheel Rim to Cast Iron / Steel Hub",
+      "basis": "hole_basis",
+      "requires_secondary_fastening": true,
+      "secondary_fastening_note": "Combine interference shrink/press fit with 3-4 axial locking screws/pins at the rim-hub interface (Trinh Chat T2, Bang 20-4 p.122).",
+      "load_conditions": {
+        "light": {
+          "fit": "H7/r6",
+          "alternatives": ["H7/p6"],
+          "rationale_vi": "Lắp có độ dôi vừa cho vành bánh vít chịu tải nhẹ đến trung bình, kết hợp vít chống xoay ở mặt phân cách.",
+          "rationale_en": "Medium press/shrink interference fit for light-to-moderate torque bronze worm rims with axial safety screws.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.122)"
+        },
+        "normal": {
+          "fit": "H7/s6",
+          "alternatives": ["H7/r6"],
+          "rationale_vi": "Lắp có độ dôi lớn tiêu chuẩn cho vành bánh vít hộp giảm tốc trục vít chịu tải nặng và nhiệt độ làm việc tăng.",
+          "rationale_en": "Standard heavy interference shrink fit maintaining grip under worm-gear torque and thermal expansion.",
+          "source": "Trinh Chat T2 (Bang 20-4, p.122)"
+        },
+        "heavy": {
+          "fit": "H7/u7",
+          "alternatives": ["H7/s6", "H8/u8"],
+          "rationale_vi": "Lắp ép nóng độ dôi rất lớn cho vành bánh vít tải cực nặng / mômen xoắn lớn (kiểm tra bền ứng suất tiếp tuyến trên vành đồng thanh).",
+          "rationale_en": "Heavy shrink-fit interference for severe-duty worm wheels (verify hoop stress in bronze rim).",
+          "source": "Trinh Chat T2 (Bang 20-2, p.118; Bang 20-4, p.122)"
+        }
+      },
+      "recommended_ra_um": {
+        "hole_bore": 1.25,
+        "shaft_seat": 0.8,
+        "range_um": "0.8 - 1.6 (fine finish minimizes asperity crush during press/shrink fitting)",
+        "source": "Trinh Chat T2 (Bang 21-2, p.151)"
+      },
+      "gdt_controls": [
+        "Cylindricity of hub OD and rim bore (<= 0.5 * IT6)",
+        "Coaxiality of worm wheel pitch circle to finished hub bore (0.025-0.04 mm)",
+        "Perpendicularity of rim seating shoulder to hub axis (0.02 mm)"
+      ]
+    }
+  },
+  "gearbox_housing_bang_18_1": {
+    "material_default": "GX15-32 (cast iron, TCVN 1659-75 / ISO 185)",
+    "standard_iso_metric_bolts_mm": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30, 33, 36],
+    "inspection_covers_bang_18_5": [
+      {"max_aw_mm": 160, "A_mm": 100, "B_mm": 75, "A1_mm": 150, "B1_mm": 100, "C_mm": 125, "C1_mm": null, "K_mm": 87, "R_mm": 12, "screw": "M8x22", "screw_count": 4},
+      {"max_aw_mm": 280, "A_mm": 150, "B_mm": 100, "A1_mm": 190, "B1_mm": 140, "C_mm": 175, "C1_mm": null, "K_mm": 120, "R_mm": 12, "screw": "M8x22", "screw_count": 4},
+      {"max_aw_mm": 9999, "A_mm": 200, "B_mm": 150, "A1_mm": 250, "B1_mm": 200, "C_mm": 230, "C1_mm": 130, "K_mm": 180, "R_mm": 12, "screw": "M10x22", "screw_count": 6}
+    ],
+    "oil_drain_plugs_bang_18_7": [
+      {"max_aw_mm": 125, "thread": "M16x1.5", "b_mm": 12, "m_mm": 8, "L_mm": 23, "D_mm": 26, "S_mm": 17, "D0_mm": 19.6},
+      {"max_aw_mm": 200, "thread": "M20x2", "b_mm": 15, "m_mm": 9, "L_mm": 28, "D_mm": 30, "S_mm": 22, "D0_mm": 25.4},
+      {"max_aw_mm": 280, "thread": "M22x2", "b_mm": 15, "m_mm": 10, "L_mm": 29, "D_mm": 32, "S_mm": 22, "D0_mm": 25.4},
+      {"max_aw_mm": 400, "thread": "M27x2", "b_mm": 18, "m_mm": 12, "L_mm": 34, "D_mm": 38, "S_mm": 27, "D0_mm": 31.2},
+      {"max_aw_mm": 550, "thread": "M30x2", "b_mm": 18, "m_mm": 14, "L_mm": 36, "D_mm": 45, "S_mm": 32, "D0_mm": 36.9},
+      {"max_aw_mm": 750, "thread": "M33x2", "b_mm": 20, "m_mm": 14, "L_mm": 38, "D_mm": 48, "S_mm": 32, "D0_mm": 36.9},
+      {"max_aw_mm": 9999, "thread": "M36x3", "b_mm": 25, "m_mm": 16, "L_mm": 45, "D_mm": 50, "S_mm": 36, "D0_mm": 41.6}
+    ],
+    "breather_plugs_bang_18_6": [
+      {"max_aw_mm": 350, "thread": "M27x2", "G_mm": 36, "E_mm": 45, "S_mm": 32},
+      {"max_aw_mm": 9999, "thread": "M48x3", "G_mm": 62, "E_mm": 70, "S_mm": 55}
+    ],
+    "dowel_pins_bang_18_4": [
+      {"max_aw_mm": 140, "d_mm": 6, "taper": "1:50", "c_mm": 1.0, "length_range_mm": "20-110"},
+      {"max_aw_mm": 250, "d_mm": 8, "taper": "1:50", "c_mm": 1.2, "length_range_mm": "25-140"},
+      {"max_aw_mm": 400, "d_mm": 10, "taper": "1:50", "c_mm": 1.6, "length_range_mm": "30-180"},
+      {"max_aw_mm": 9999, "d_mm": 12, "taper": "1:50", "c_mm": 1.6, "length_range_mm": "36-220"}
+    ]
+  }
+}

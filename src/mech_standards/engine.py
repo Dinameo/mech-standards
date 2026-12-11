@@ -22,6 +22,12 @@ from mech_standards.p0_solvers import (
     lookup_standard_taper,
     solve_dimension_chain,
 )
+from mech_standards.p1_solvers import (
+    calc_gearbox_housing_dims,
+    lookup_gear_accuracy,
+    lookup_machine_joint_fit,
+    lookup_spline_fit,
+)
 
 
 @lru_cache(maxsize=4)
@@ -668,14 +674,18 @@ def search_standards_clauses(
 
 __all__ = [
     "calc_bonus_tolerance",
+    "calc_gearbox_housing_dims",
     "calc_taper",
     "get_drawing_review_checklist",
     "lookup_bearing_fit",
     "lookup_fit",
+    "lookup_gear_accuracy",
     "lookup_general_tolerance",
     "lookup_key_keyway",
+    "lookup_machine_joint_fit",
     "lookup_material",
     "lookup_metric_thread",
+    "lookup_spline_fit",
     "lookup_standard_taper",
     "lookup_surface_texture",
     "lookup_tolerance_zone",

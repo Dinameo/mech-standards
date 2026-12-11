@@ -11,14 +11,18 @@ from mech_standards import __version__
 from mech_standards.db import build_database
 from mech_standards.engine import (
     calc_bonus_tolerance,
+    calc_gearbox_housing_dims,
     calc_taper,
     get_drawing_review_checklist,
     lookup_bearing_fit,
     lookup_fit,
+    lookup_gear_accuracy,
     lookup_general_tolerance,
     lookup_key_keyway,
+    lookup_machine_joint_fit,
     lookup_material,
     lookup_metric_thread,
+    lookup_spline_fit,
     lookup_standard_taper,
     lookup_surface_texture,
     lookup_tolerance_zone,
@@ -157,6 +161,28 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_chk = sub.add_parser("checklist", help="Return HCMUTE + TCVN/ISO structured drawing review checklist.")
     p_chk.add_argument("--type", dest="drawing_type", default="all", help="all, general, manufacturing, assembly, or schematic.")
+
+    p_jfit = sub.add_parser("joint-fit", help="Look up standard machine/gearbox joint fit + live ISO 286 limits (Trinh Chat T2 Ch. 20).")
+    p_jfit.add_argument("joint_type", help="Joint type (e.g. gear_to_shaft, coupling_to_shaft, bearing_cap_to_housing, dowel_pin_to_housing, worm_wheel_rim_to_hub).")
+    p_jfit.add_argument("nominal_mm", type=float, help="Nominal mating diameter in mm.")
+    p_jfit.add_argument("--load", dest="load_condition", default="normal", choices=("light", "normal", "heavy"), help="Load/operation condition (default: normal).")
+
+    p_spline = sub.add_parser("spline", help="Look up TCVN 2324 / ISO 14 straight-sided spline geometry & live ISO 286 limits.")
+    p_spline.add_argument("nominal_d_mm", type=float, help="Standard spline minor diameter d in mm (e.g. 23, 28, 36, 42, 52).")
+    p_spline.add_argument("--series", default="medium", choices=("light", "medium", "heavy"), help="Spline series (default: medium).")
+    p_spline.add_argument("--centering", default="minor_d", choices=("minor_d", "major_D", "flank_b"), help="Centering surface (default: minor_d).")
+    p_spline.add_argument("--fit", dest="fit_type", default="sliding", choices=("sliding", "removable", "fixed"), help="Spline fit type (default: sliding).")
+
+    p_gear = sub.add_parser("gear-accuracy", help="Decode TCVN 1067:1984 / ISO 1328-1 gear accuracy, recommend grade from v, and look up tolerances.")
+    p_gear.add_argument("--spec", dest="accuracy_spec", default=None, help="Gear accuracy notation (e.g. '7-7-7-B', '8-7-7-C', '8-7-6-Ba').")
+    p_gear.add_argument("--module", dest="module_mm", type=float, default=None, help="Normal/transverse module m in mm (1..16).")
+    p_gear.add_argument("--pitch-dia", dest="pitch_diameter_mm", type=float, default=None, help="Pitch diameter d in mm.")
+    p_gear.add_argument("--velocity", dest="peripheral_velocity_ms", type=float, default=None, help="Peripheral pitch-line velocity v in m/s.")
+    p_gear.add_argument("--type", dest="gear_type", default="spur", choices=("spur", "helical"), help="Gear tooth type (default: spur).")
+
+    p_house = sub.add_parser("housing-dims", help="Calculate cast iron gearbox housing dimensions per Trinh Chat T2 Table 18-1..18-7.")
+    p_house.add_argument("center_distance_aw_mm", type=float, help="Largest stage center distance aw in mm.")
+    p_house.add_argument("--stages", type=int, default=1, choices=(1, 2, 3), help="Number of reducer stages (1, 2, or 3; default: 1).")
 
     p_step = sub.add_parser(
         "inspect-step",
@@ -301,6 +327,32 @@ def main(argv: list[str] | None = None) -> int:
             res = lookup_material(args.query)
         elif args.command == "checklist":
             res = get_drawing_review_checklist(args.drawing_type)
+        elif args.command == "joint-fit":
+            res = lookup_machine_joint_fit(
+                joint_type=args.joint_type,
+                nominal_mm=args.nominal_mm,
+                load_condition=args.load_condition,
+            )
+        elif args.command == "spline":
+            res = lookup_spline_fit(
+                nominal_d_mm=args.nominal_d_mm,
+                series=args.series,
+                centering=args.centering,
+                fit_type=args.fit_type,
+            )
+        elif args.command == "gear-accuracy":
+            res = lookup_gear_accuracy(
+                accuracy_spec=args.accuracy_spec,
+                module_mm=args.module_mm,
+                pitch_diameter_mm=args.pitch_diameter_mm,
+                peripheral_velocity_ms=args.peripheral_velocity_ms,
+                gear_type=args.gear_type,
+            )
+        elif args.command == "housing-dims":
+            res = calc_gearbox_housing_dims(
+                center_distance_aw_mm=args.center_distance_aw_mm,
+                stages=args.stages,
+            )
         elif args.command == "inspect-step":
             from mech_standards.cad import inspect_step_model
 
