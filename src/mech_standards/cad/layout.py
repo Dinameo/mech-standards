@@ -176,6 +176,9 @@ class DrawingSheet:
     texts: list[SheetText] = field(default_factory=list)
     view_boxes: dict[str, Rect2D] = field(default_factory=dict)
     reserved_boxes: dict[str, Rect2D] = field(default_factory=dict)
+    gdt_frame_boxes: list[Rect2D] = field(default_factory=list)
+    datum_boxes: list[Rect2D] = field(default_factory=list)
+    leader_shelf_boxes: list[Rect2D] = field(default_factory=list)
     standards_summary: dict[str, Any] = field(default_factory=dict)
     technical_notes: list[str] = field(default_factory=list)
 
@@ -347,11 +350,12 @@ def _add_linear_dimension(
     offset: float,
     label: str,
     orientation: str,
-) -> None:
-    """Render a clean TCVN 7583-1:2006 linear dimension with extension lines, filled arrowheads, and centered text."""
+) -> Rect2D:
+    """Render a clean TCVN 7583-1:2006 linear dimension and return its bounding Rect2D."""
     ext_gap = 1.5
     ext_over = 2.0
     layer = "DIM"
+    text_h = 3.2
     if orientation == "horizontal":
         # offset > 0 places dim ABOVE, offset < 0 places dim BELOW
         sgn = 1.0 if offset >= 0 else -1.0
@@ -362,17 +366,26 @@ def _add_linear_dimension(
         xa, xb = (x1, x2) if x1 <= x2 else (x2, x1)
         _add_arrowhead(sheet, xa, dy, -1.0, 0.0, layer=layer)
         _add_arrowhead(sheet, xb, dy, 1.0, 0.0, layer=layer)
+        if offset >= 0:
+            ty = dy + 1.0
+            valign = "bottom"
+            y_lo, y_hi = min(y1 + ext_gap, dy - 1.0), ty + text_h
+        else:
+            ty = dy - 1.0
+            valign = "top"
+            y_lo, y_hi = ty - text_h, max(y1 - ext_gap, dy + 1.0)
         sheet.texts.append(
             SheetText(
                 x=0.5 * (xa + xb),
-                y=dy + 1.2,
+                y=ty,
                 text=label,
-                height_mm=3.2,
+                height_mm=text_h,
                 layer="TEXT",
                 align="center",
-                valign="bottom",
+                valign=valign,
             )
         )
+        return Rect2D(xa, y_lo, xb, y_hi)
     else:
         # vertical: offset < 0 places dim LEFT, offset > 0 places dim RIGHT
         sgn = 1.0 if offset >= 0 else -1.0
@@ -383,18 +396,36 @@ def _add_linear_dimension(
         ya, yb = (y1, y2) if y1 <= y2 else (y2, y1)
         _add_arrowhead(sheet, dx, ya, 0.0, -1.0, layer=layer)
         _add_arrowhead(sheet, dx, yb, 0.0, 1.0, layer=layer)
+        tx = dx - 1.4
         sheet.texts.append(
             SheetText(
-                x=dx - 1.5,
+                x=tx,
                 y=0.5 * (ya + yb),
                 text=label,
-                height_mm=3.2,
+                height_mm=text_h,
                 layer="TEXT",
                 align="center",
                 valign="bottom",
                 rotation_deg=90.0,
             )
         )
+        x_lo = min(tx - text_h, dx + sgn * ext_over)
+        x_hi = max(x1 + sgn * ext_gap, dx + 1.0)
+        return Rect2D(x_lo, ya, x_hi, yb)
+
+
+def _leader_shelf_rect(elbow_x: float, elbow_y: float, text: str, shelf_dir: float) -> tuple[float, Rect2D]:
+    """Compute exact end_x and bounding rectangle of a leader horizontal shelf + text."""
+    text_h = 2.6
+    text_width = max(12.0, len(text) * 1.95 + 3.0)
+    end_x = elbow_x + shelf_dir * text_width
+    rect = Rect2D(
+        min(elbow_x, end_x) - 0.5,
+        elbow_y - 0.8,
+        max(elbow_x, end_x) + 0.5,
+        elbow_y + 0.9 + text_h + 0.6,
+    )
+    return end_x, rect
 
 
 def _add_leader_callout(
@@ -406,10 +437,9 @@ def _add_leader_callout(
     text: str,
     shelf_dir: float = 1.0,
     layer: str = "DIM",
-) -> None:
+) -> Rect2D:
     """Draw a leader line with filled arrowhead at target, oblique arm to elbow, and horizontal landing shelf."""
-    text_width = max(12.0, len(text) * 2.0 + 3.0)
-    end_x = elbow_x + shelf_dir * text_width
+    end_x, shelf_rect = _leader_shelf_rect(elbow_x, elbow_y, text, shelf_dir)
     sheet.lines.append(SheetLine(target_x, target_y, elbow_x, elbow_y, layer, 0.25))
     sheet.lines.append(SheetLine(elbow_x, elbow_y, end_x, elbow_y, layer, 0.25))
     _add_arrowhead(
@@ -425,14 +455,16 @@ def _add_leader_callout(
     sheet.texts.append(
         SheetText(
             x=min(elbow_x, end_x) + 1.0,
-            y=elbow_y + 1.0,
+            y=elbow_y + 0.9,
             text=text,
-            height_mm=2.8,
+            height_mm=2.6,
             layer="TEXT",
             align="left",
             valign="bottom",
         )
     )
+    sheet.leader_shelf_boxes.append(shelf_rect)
+    return shelf_rect
 
 
 def _draw_gdt_symbol_vector(
@@ -504,6 +536,21 @@ def _draw_gdt_symbol_vector(
         )
 
 
+_GDT_BOX_H = 6.5
+
+
+def _measure_gdt_frame_width(gdt_result: dict[str, Any]) -> float:
+    """Compute exact width (mm) of a rendered GD&T feature control frame."""
+    sym_w = _GDT_BOX_H
+    tol_prefix = "Ø" if gdt_result["diameter_zone"] else ""
+    tol_str = f"{tol_prefix}{_fmt_num(gdt_result['tolerance_mm'], 3)}"
+    mods = list(gdt_result.get("material_modifiers", [])) + list(gdt_result.get("extra_modifiers", []))
+    mod_count = len(mods)
+    tol_w = max(12.0, len(tol_str) * 2.1 + 3.0 + mod_count * 4.2)
+    datum_w = 6.0 * len(gdt_result.get("datums", []))
+    return sym_w + tol_w + datum_w
+
+
 def _draw_gdt_frame(
     sheet: DrawingSheet,
     x: float,
@@ -511,8 +558,8 @@ def _draw_gdt_frame(
     gdt_result: dict[str, Any],
 ) -> Rect2D:
     """Draw a vector GD&T feature control frame anchored at bottom-left (x, y) and return its bounding rect."""
-    box_h = 6.5
-    sym_w = 6.5
+    box_h = _GDT_BOX_H
+    sym_w = _GDT_BOX_H
     tol_prefix = "Ø" if gdt_result["diameter_zone"] else ""
     tol_str = f"{tol_prefix}{_fmt_num(gdt_result['tolerance_mm'], 3)}"
     mods = list(gdt_result.get("material_modifiers", [])) + list(gdt_result.get("extra_modifiers", []))
@@ -558,7 +605,9 @@ def _draw_gdt_frame(
         )
         cur_x += datum_w
 
-    return Rect2D(x, y, cur_x, y + box_h)
+    rect = Rect2D(x, y, cur_x, y + box_h)
+    sheet.gdt_frame_boxes.append(rect)
+    return rect
 
 
 def _draw_datum_triangle(
@@ -567,12 +616,12 @@ def _draw_datum_triangle(
     y: float,
     letter: str,
     side: str = "bottom",
-) -> None:
-    """Draw a TCVN 5906 / ISO 5459 filled datum triangle + stem + boxed datum letter."""
-    tri_h = 2.6
-    tri_half_w = 2.2
-    stem_len = 4.5
-    box_s = 5.5
+) -> Rect2D:
+    """Draw a TCVN 5906 / ISO 5459 filled datum triangle + stem + boxed datum letter and return its box Rect2D."""
+    tri_h = 2.2
+    tri_half_w = 1.8
+    stem_len = 2.8
+    box_s = 5.0
     layer = "GDT"
     if side == "bottom":
         pts = ((x, y), (x - tri_half_w, y - tri_h), (x + tri_half_w, y - tri_h))
@@ -586,19 +635,22 @@ def _draw_datum_triangle(
         sheet.lines.append(SheetLine(x - tri_h, y, x - tri_h - stem_len, y, layer, 0.25))
         bx0, by0 = x - tri_h - stem_len - box_s, y - box_s * 0.5
 
-    _add_rect_outline(sheet, Rect2D(bx0, by0, bx0 + box_s, by0 + box_s), layer, 0.25)
+    box_rect = Rect2D(bx0, by0, bx0 + box_s, by0 + box_s)
+    _add_rect_outline(sheet, box_rect, layer, 0.25)
     sheet.texts.append(
         SheetText(
             bx0 + box_s * 0.5,
             by0 + box_s * 0.5,
             letter,
-            2.9,
+            2.8,
             layer=layer,
             align="center",
             valign="middle",
             bold=True,
         )
     )
+    sheet.datum_boxes.append(box_rect)
+    return box_rect
 
 
 def _draw_roughness_symbol(
@@ -775,6 +827,37 @@ def _draw_border_and_titleblock(
     _draw_projection_symbol(sheet, split_x + 79.0, y0 + 7.0, sheet.system)
 
 
+def _clip_line_to_rect(
+    x1: float, y1: float, x2: float, y2: float, rect: Rect2D
+) -> tuple[float, float, float, float] | None:
+    """Liang-Barsky line segment clipping against an axis-aligned rectangle."""
+    dx = x2 - x1
+    dy = y2 - y1
+    t0, t1 = 0.0, 1.0
+    for p, q in (
+        (-dx, x1 - rect.x_min),
+        (dx, rect.x_max - x1),
+        (-dy, y1 - rect.y_min),
+        (dy, rect.y_max - y1),
+    ):
+        if abs(p) < 1e-12:
+            if q < 0:
+                return None
+        else:
+            r = q / p
+            if p < 0:
+                if r > t1:
+                    return None
+                t0 = max(t0, r)
+            else:
+                if r < t0:
+                    return None
+                t1 = min(t1, r)
+    if t0 > t1:
+        return None
+    return (x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy)
+
+
 def _place_primitives_in_view(
     sheet: DrawingSheet,
     view: ProjectedView,
@@ -783,21 +866,24 @@ def _place_primitives_in_view(
     scale: float,
     include_hidden: bool = True,
     include_centerlines: bool = True,
+    clip_rect: Rect2D | None = None,
 ) -> None:
     """Transform projected primitives from model-mm into sheet-mm and append to sheet."""
 
-    def _emit(prims: list[Primitive2D], layer: str, lw: float) -> None:
+    def _emit(prims: list[Primitive2D], layer: str, lw: float, do_clip: bool = False) -> None:
         for p in prims:
             if isinstance(p, Line2D):
+                sx1 = ox + (p.x1 - view.x_min) * scale
+                sy1 = oy + (p.y1 - view.y_min) * scale
+                sx2 = ox + (p.x2 - view.x_min) * scale
+                sy2 = oy + (p.y2 - view.y_min) * scale
+                if do_clip and clip_rect is not None:
+                    clipped = _clip_line_to_rect(sx1, sy1, sx2, sy2, clip_rect)
+                    if clipped is None:
+                        continue
+                    sx1, sy1, sx2, sy2 = clipped
                 sheet.lines.append(
-                    SheetLine(
-                        ox + (p.x1 - view.x_min) * scale,
-                        oy + (p.y1 - view.y_min) * scale,
-                        ox + (p.x2 - view.x_min) * scale,
-                        oy + (p.y2 - view.y_min) * scale,
-                        layer=layer,
-                        lineweight_mm=lw,
-                    )
+                    SheetLine(sx1, sy1, sx2, sy2, layer=layer, lineweight_mm=lw)
                 )
             elif isinstance(p, Circle2D):
                 sheet.circles.append(
@@ -828,7 +914,7 @@ def _place_primitives_in_view(
                 sheet.polylines.append(SheetPolyline(pts, layer=layer, lineweight_mm=lw, closed=False))
 
     if include_centerlines:
-        _emit(list(view.centerlines), layer="CENTER", lw=0.18)
+        _emit(list(view.centerlines), layer="CENTER", lw=0.18, do_clip=True)
     if include_hidden:
         _emit(view.hidden, layer="HIDDEN", lw=0.25)
     _emit(view.visible, layer="OUTLINE", lw=0.50)
@@ -842,18 +928,21 @@ def _compute_ortho_placement(
     system: str,
     border: Rect2D,
     reserved: dict[str, Rect2D],
+    gdt_headroom: float = 12.0,
+    gdt_max_width: float = 0.0,
 ) -> dict[str, Rect2D] | None:
     """Attempt collision-free aligned placement of (front, top, side) at candidate `scale`."""
     fw, fh = front.width * scale, front.height * scale
     tw, th = top.width * scale, top.height * scale
     sw, sh = side.width * scale, side.height * scale
 
-    dim_left = 18.0
-    dim_top = 15.0
-    dim_bottom = 14.0
-    dim_right = 18.0
+    dim_left = 22.0
+    dim_top = 18.0
+    dim_bottom = 21.0
+    dim_right = 20.0
     gap_x = 26.0
     gap_y = 24.0
+    side_top_pad = max(12.0, gdt_headroom)
 
     # Candidate x origin for Front & Top (strictly aligned horizontally)
     fx0 = border.x_min + dim_left
@@ -861,12 +950,10 @@ def _compute_ortho_placement(
 
     if system == "ISO":
         # First-Angle (Method E): Front TOP-LEFT, Side RIGHT of Front, Top BELOW Front
-        # Place Front near upper portion of sheet so Side clears Notes/Title Block, and Top sits below Front
-        fy1_max = border.y_max - dim_top
+        fy1_max = border.y_max - max(dim_top, side_top_pad)
         fy0_min = border.y_min + dim_bottom + th + gap_y
         if fy0_min + fh > fy1_max:
             return None
-        # Try placing high first, then centered in vertical space
         candidate_fy0s = [
             fy1_max - fh,
             0.5 * ((fy1_max - fh) + fy0_min),
@@ -878,11 +965,26 @@ def _compute_ortho_placement(
             ty1 = fy0 - gap_y
             top_box = Rect2D(fx0, ty1 - th, fx0 + tw, ty1)
 
-            # Expand slightly to protect dimension labels from colliding with reserved regions
+            side_right_x = max(side_box.x_max + dim_right, side_box.x_min + gdt_max_width + 2.0)
             padded = {
-                "front": Rect2D(front_box.x_min - dim_left, front_box.y_min - 8.0, front_box.x_max + 8.0, front_box.y_max + dim_top),
-                "top": Rect2D(top_box.x_min - dim_left, top_box.y_min - dim_bottom, top_box.x_max + 10.0, top_box.y_max + 8.0),
-                "side": Rect2D(side_box.x_min - 8.0, side_box.y_min - 8.0, side_box.x_max + dim_right, side_box.y_max + 12.0),
+                "front": Rect2D(
+                    front_box.x_min - dim_left,
+                    front_box.y_min - 11.0,
+                    front_box.x_max + 8.0,
+                    front_box.y_max + dim_top,
+                ),
+                "top": Rect2D(
+                    top_box.x_min - dim_left,
+                    top_box.y_min - dim_bottom,
+                    top_box.x_max + 10.0,
+                    top_box.y_max + 8.0,
+                ),
+                "side": Rect2D(
+                    side_box.x_min - 8.0,
+                    side_box.y_min - 8.0,
+                    side_right_x,
+                    side_box.y_max + side_top_pad,
+                ),
             }
             if not all(r.inside(border) for r in padded.values()):
                 continue
@@ -915,10 +1017,26 @@ def _compute_ortho_placement(
             ty0 = fy0 + fh + gap_y
             top_box = Rect2D(fx0, ty0, fx0 + tw, ty0 + th)
 
+            side_right_x = max(side_box.x_max + dim_right, side_box.x_min + gdt_max_width + 2.0)
             padded = {
-                "front": Rect2D(front_box.x_min - dim_left, front_box.y_min - dim_bottom, front_box.x_max + 8.0, front_box.y_max + 8.0),
-                "top": Rect2D(top_box.x_min - dim_left, top_box.y_min - 8.0, top_box.x_max + 10.0, top_box.y_max + dim_top),
-                "side": Rect2D(side_box.x_min - 8.0, side_box.y_min - dim_bottom, side_box.x_max + dim_right, side_box.y_max + 12.0),
+                "front": Rect2D(
+                    front_box.x_min - dim_left,
+                    front_box.y_min - dim_bottom,
+                    front_box.x_max + 8.0,
+                    front_box.y_max + 8.0,
+                ),
+                "top": Rect2D(
+                    top_box.x_min - dim_left,
+                    top_box.y_min - 8.0,
+                    top_box.x_max + 10.0,
+                    top_box.y_max + dim_top,
+                ),
+                "side": Rect2D(
+                    side_box.x_min - 8.0,
+                    side_box.y_min - dim_bottom,
+                    side_right_x,
+                    side_box.y_max + side_top_pad,
+                ),
             }
             if not all(r.inside(border) for r in padded.values()):
                 continue
@@ -939,6 +1057,122 @@ def _dot3(a: list[float] | tuple[float, float, float], b: tuple[float, float, fl
     return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 
 
+def _point_in_rect(x: float, y: float, rect: Rect2D, margin: float = 0.0) -> bool:
+    return (
+        rect.x_min - margin <= x <= rect.x_max + margin
+        and rect.y_min - margin <= y <= rect.y_max + margin
+    )
+
+
+def _place_collision_free_leader(
+    sheet: DrawingSheet,
+    vname: str,
+    vbox: Rect2D,
+    anchor_fn: Any,
+    text: str,
+    border: Rect2D,
+    obstacles: list[Rect2D],
+    view_boxes: dict[str, Rect2D],
+    reserved_boxes: dict[str, Rect2D],
+) -> Rect2D:
+    """Find a guaranteed inside-border, obstacle-free elbow + horizontal shelf for a leader callout."""
+    inner_border = Rect2D(border.x_min + 1.0, border.y_min + 1.0, border.x_max - 1.0, border.y_max - 1.0)
+    other_views = [r for k, r in view_boxes.items() if k != vname]
+    all_forbidden_elbows = other_views + list(reserved_boxes.values())
+
+    # View-aware angle priority: for Front view, avoid right corridor toward Side view first
+    if vname == "front":
+        angles = (65.0, 115.0, 135.0, 50.0, 295.0, 245.0, 225.0, 310.0, 155.0, 205.0, 20.0, 340.0)
+    elif vname == "side":
+        angles = (25.0, 335.0, 310.0, 50.0, 290.0, 250.0, 10.0, 350.0, 70.0, 115.0, 225.0, 145.0)
+    else:
+        angles = (25.0, 335.0, 295.0, 245.0, 65.0, 115.0, 155.0, 205.0, 315.0, 45.0, 225.0, 135.0)
+
+    def _is_valid(ex: float, ey: float, sdir: float) -> tuple[bool, Rect2D]:
+        _, srect = _leader_shelf_rect(ex, ey, text, sdir)
+        if not srect.inside(inner_border):
+            return False, srect
+        if any(_point_in_rect(ex, ey, fr, margin=0.5) for fr in all_forbidden_elbows):
+            return False, srect
+        if any(srect.overlaps(obs, clearance=0.8) for obs in obstacles):
+            return False, srect
+        return True, srect
+
+    # Pass 1: radial angles outside vbox across progressive standoff tiers
+    for tier in range(6):
+        standoff = 4.5 + tier * 5.5
+        for ang_deg in angles:
+            tx, ty = anchor_fn(ang_deg)
+            rad = math.radians(ang_deg)
+            dx, dy = math.cos(rad), math.sin(rad)
+
+            # Project ray from (tx, ty) strictly outside vbox by `standoff`
+            t_exit = 0.0
+            if dx > 1e-3:
+                t_exit = max(t_exit, (vbox.x_max - tx) / dx)
+            elif dx < -1e-3:
+                t_exit = max(t_exit, (vbox.x_min - tx) / dx)
+            if dy > 1e-3:
+                t_exit = max(t_exit, (vbox.y_max - ty) / dy)
+            elif dy < -1e-3:
+                t_exit = max(t_exit, (vbox.y_min - ty) / dy)
+
+            # Use shorter distance to clear whichever boundary (X or Y) is crossed first
+            t_candidates: list[float] = []
+            if dx > 0.25:
+                t_candidates.append(max(0.0, (vbox.x_max - tx) / dx) + standoff)
+            elif dx < -0.25:
+                t_candidates.append(max(0.0, (vbox.x_min - tx) / dx) + standoff)
+            if dy > 0.25:
+                t_candidates.append(max(0.0, (vbox.y_max - ty) / dy) + standoff)
+            elif dy < -0.25:
+                t_candidates.append(max(0.0, (vbox.y_min - ty) / dy) + standoff)
+            t_dist = min(t_candidates) if t_candidates else (t_exit + standoff)
+
+            ex = tx + t_dist * dx
+            ey = ty + t_dist * dy
+
+            preferred_dirs = (1.0, -1.0) if dx >= 0 else (-1.0, 1.0)
+            for sdir in preferred_dirs:
+                ok, _ = _is_valid(ex, ey, sdir)
+                if ok:
+                    placed = _add_leader_callout(sheet, tx, ty, ex, ey, text, shelf_dir=sdir)
+                    obstacles.append(placed)
+                    return placed
+
+    # Pass 2: structured grid scan in open canvas strictly inside border (nearest to target)
+    tx0, ty0 = anchor_fn(65.0)
+    best: tuple[float, float, float, float, float, float] | None = None
+    y_cursor = inner_border.y_max - 5.0
+    while y_cursor >= inner_border.y_min + 2.0:
+        x_cursor = inner_border.x_min + 2.0
+        while x_cursor <= inner_border.x_max - 14.0:
+            for sdir in (1.0, -1.0):
+                ok, _ = _is_valid(x_cursor, y_cursor, sdir)
+                if ok:
+                    ang_to = math.degrees(math.atan2(y_cursor - ty0, x_cursor - tx0)) % 360.0
+                    tx_c, ty_c = anchor_fn(ang_to)
+                    dist = math.hypot(x_cursor - tx_c, y_cursor - ty_c)
+                    if best is None or dist < best[0]:
+                        best = (dist, tx_c, ty_c, x_cursor, y_cursor, sdir)
+            x_cursor += 8.0
+        y_cursor -= 5.5
+
+    if best is not None:
+        _, tx_b, ty_b, ex_b, ey_b, sdir_b = best
+        placed = _add_leader_callout(sheet, tx_b, ty_b, ex_b, ey_b, text, shelf_dir=sdir_b)
+        obstacles.append(placed)
+        return placed
+
+    # Absolute last-resort clamped inside border
+    tx_f, ty_f = anchor_fn(90.0)
+    ex_f = min(max(tx_f, inner_border.x_min + 2.0), inner_border.x_max - 20.0)
+    ey_f = min(vbox.y_max + 5.0, inner_border.y_max - 5.0)
+    placed = _add_leader_callout(sheet, tx_f, ty_f, ex_f, ey_f, text, shelf_dir=1.0)
+    obstacles.append(placed)
+    return placed
+
+
 def _annotate_circular_and_profile_features(
     sheet: DrawingSheet,
     views: dict[str, ProjectedView],
@@ -946,12 +1180,12 @@ def _annotate_circular_and_profile_features(
     scale: float,
     inspection: dict[str, Any],
     resolved_tols: list[dict[str, Any]],
+    border: Rect2D,
+    obstacles: list[Rect2D],
+    reserved_boxes: dict[str, Rect2D],
 ) -> list[dict[str, Any]]:
-    """Place non-overlapping grouped diameter, fillet radius, and taper callouts in appropriate views."""
+    """Place collision-free grouped diameter, fillet radius, and taper callouts in appropriate views."""
     callouts_log: list[dict[str, Any]] = []
-    # Predefined leader angles (degrees) cycled per view so multiple callouts fan out cleanly
-    leader_angles = (35.0, 145.0, 325.0, 215.0, 55.0, 125.0, 305.0, 235.0)
-    used_slots: dict[str, int] = {"front": 0, "top": 0, "side": 0}
 
     def _match_tol(diam: float) -> dict[str, Any] | None:
         for t in resolved_tols:
@@ -965,7 +1199,6 @@ def _annotate_circular_and_profile_features(
         by_view_and_diam: dict[tuple[str, float], list[dict[str, Any]]] = {}
         for f in feats:
             ax = f["axis"]
-            # Find the orthographic view whose viewing normal aligns with feature axis
             chosen_view: str | None = None
             for vname in ("front", "top", "side"):
                 if abs(_dot3(ax, views[vname].n)) > 0.99:
@@ -986,31 +1219,6 @@ def _annotate_circular_and_profile_features(
             cy = vbox.y_min + (cy_m - view.y_min) * scale
             r_sh = float(rep["radius_mm"]) * scale
 
-            slot_idx = used_slots[vname]
-            used_slots[vname] += 1
-            ang_deg = leader_angles[slot_idx % len(leader_angles)]
-            ang = math.radians(ang_deg)
-
-            # Arrowhead touches the circle circumference
-            tx = cx + r_sh * math.cos(ang)
-            ty = cy + r_sh * math.sin(ang)
-
-            # Extend elbow outside the view bounding box cleanly
-            dx = math.cos(ang)
-            dy = math.sin(ang)
-            dist = max(r_sh + 10.0, 14.0 + (slot_idx // 4) * 7.0)
-            ex = cx + dist * dx
-            ey = cy + dist * dy
-            # Ensure elbow clears the view box slightly
-            if dx >= 0 and ex < vbox.x_max + 4.0:
-                ex = vbox.x_max + 5.0
-            elif dx < 0 and ex > vbox.x_min - 4.0:
-                ex = vbox.x_min - 5.0
-            if dy >= 0 and ey < vbox.y_max + 2.0 and abs(dx) < 0.7:
-                ey = vbox.y_max + 4.0
-            elif dy < 0 and ey > vbox.y_min - 2.0 and abs(dx) < 0.7:
-                ey = vbox.y_min - 4.0
-
             count = len(grp)
             prefix = f"{count}×" if count > 1 else ""
             tol_match = _match_tol(d_mm)
@@ -1019,8 +1227,23 @@ def _annotate_circular_and_profile_features(
             else:
                 text = f"{prefix}Ø{_fmt_num(d_mm)}"
 
-            shelf_dir = 1.0 if dx >= 0 else -1.0
-            _add_leader_callout(sheet, tx, ty, ex, ey, text, shelf_dir=shelf_dir)
+            def _circle_anchor(
+                ang_deg: float, c_x: float = cx, c_y: float = cy, rad_sh: float = r_sh
+            ) -> tuple[float, float]:
+                a = math.radians(ang_deg)
+                return (c_x + rad_sh * math.cos(a), c_y + rad_sh * math.sin(a))
+
+            _place_collision_free_leader(
+                sheet=sheet,
+                vname=vname,
+                vbox=vbox,
+                anchor_fn=_circle_anchor,
+                text=text,
+                border=border,
+                obstacles=obstacles,
+                view_boxes=view_boxes,
+                reserved_boxes=reserved_boxes,
+            )
             callouts_log.append(
                 {"view": vname, "kind": feat_kind, "count": count, "diameter_mm": d_mm, "label": text}
             )
@@ -1042,15 +1265,25 @@ def _annotate_circular_and_profile_features(
         cx = vbox.x_min + (cx_m - view.x_min) * scale
         cy = vbox.y_min + (cy_m - view.y_min) * scale
         r_sh = float(rep["radius_mm"]) * scale
-        # Point leader cleanly from center toward top-right corner outside
-        ang = math.radians(45.0)
         tx = cx - r_sh * 0.707 if rep.get("is_concave") else cx + r_sh * 0.707
         ty = cy - r_sh * 0.707 if rep.get("is_concave") else cy + r_sh * 0.707
-        ex = tx + 10.0 * math.cos(ang)
-        ey = ty + 10.0 * math.sin(ang)
         prefix = f"{len(grp)}×" if len(grp) > 1 else ""
         label = f"{prefix}R{_fmt_num(r_mm)}"
-        _add_leader_callout(sheet, tx, ty, ex, ey, label, shelf_dir=1.0)
+
+        def _fixed_anchor(_ang: float, p_x: float = tx, p_y: float = ty) -> tuple[float, float]:
+            return (p_x, p_y)
+
+        _place_collision_free_leader(
+            sheet=sheet,
+            vname=vname,
+            vbox=vbox,
+            anchor_fn=_fixed_anchor,
+            text=label,
+            border=border,
+            obstacles=obstacles,
+            view_boxes=view_boxes,
+            reserved_boxes=reserved_boxes,
+        )
         callouts_log.append({"view": vname, "kind": "fillet", "count": len(grp), "radius_mm": r_mm, "label": label})
 
     # 3. Annotate cones / tapers in the profile view (Front preferred)
@@ -1070,9 +1303,22 @@ def _annotate_circular_and_profile_features(
         cy = vbox.y_min + (cy_m - view.y_min) * scale
         r_avg = 0.25 * (float(cone["large_diameter_mm"]) + float(cone["small_diameter_mm"])) * scale
         tx, ty = cx, cy + r_avg
-        ex, ey = cx + 8.0, vbox.y_max + 7.0
         label = f"▷ {cone['taper_ratio_1_to_k']}"
-        _add_leader_callout(sheet, tx, ty, ex, ey, label, shelf_dir=1.0)
+
+        def _cone_anchor(_ang: float, p_x: float = tx, p_y: float = ty) -> tuple[float, float]:
+            return (p_x, p_y)
+
+        _place_collision_free_leader(
+            sheet=sheet,
+            vname=chosen_view,
+            vbox=vbox,
+            anchor_fn=_cone_anchor,
+            text=label,
+            border=border,
+            obstacles=obstacles,
+            view_boxes=view_boxes,
+            reserved_boxes=reserved_boxes,
+        )
         callouts_log.append(
             {
                 "view": chosen_view,
@@ -1155,34 +1401,74 @@ def build_drawing_sheet(
         "roughness": rough_rect,
     }
 
-    # 3. Automatic TCVN 7286:2003 scale selection or explicit scale placement
+    # 3. Automatic TCVN 7286:2003 scale selection or explicit scale placement (reserving exact GD&T headroom)
     front, top, side, iso = views["front"], views["top"], views["side"], views["iso"]
+    gdt_headroom = (4.0 + len(verified_gdt) * _GDT_BOX_H + 2.5) if verified_gdt else 12.0
+    gdt_max_w = max((_measure_gdt_frame_width(g["verified"]) for g in verified_gdt), default=0.0)
     placed_boxes: dict[str, Rect2D] | None = None
     chosen_label = ""
     chosen_scale = 1.0
 
     if scale.strip().lower() == "auto":
         for sc_label, sc_val in STANDARD_SCALES:
-            boxes = _compute_ortho_placement(front, top, side, sc_val, sys_norm, border, reserved)
+            boxes = _compute_ortho_placement(
+                front,
+                top,
+                side,
+                sc_val,
+                sys_norm,
+                border,
+                reserved,
+                gdt_headroom=gdt_headroom,
+                gdt_max_width=gdt_max_w,
+            )
             if boxes is not None:
                 placed_boxes = boxes
                 chosen_label = sc_label
                 chosen_scale = sc_val
                 break
         if placed_boxes is None:
-            # Fallback to smallest standard scale
             chosen_label, chosen_scale = STANDARD_SCALES[-1]
-            placed_boxes = _compute_ortho_placement(front, top, side, chosen_scale, sys_norm, border, reserved)
+            placed_boxes = _compute_ortho_placement(
+                front,
+                top,
+                side,
+                chosen_scale,
+                sys_norm,
+                border,
+                reserved,
+                gdt_headroom=gdt_headroom,
+                gdt_max_width=gdt_max_w,
+            )
             if placed_boxes is None:
-                # Emergency dynamic fit for extreme gigantic parts (>10m)
                 max_w = max(front.width + side.width, 1.0)
                 max_h = max(front.height + top.height, 1.0)
                 chosen_scale = min((border.width * 0.45) / max_w, (border.height * 0.55) / max_h)
                 chosen_label = f"1:{math.ceil(1.0 / max(chosen_scale, 1e-6))}"
-                placed_boxes = _compute_ortho_placement(front, top, side, chosen_scale, sys_norm, border, reserved)
+                placed_boxes = _compute_ortho_placement(
+                    front,
+                    top,
+                    side,
+                    chosen_scale,
+                    sys_norm,
+                    border,
+                    reserved,
+                    gdt_headroom=gdt_headroom,
+                    gdt_max_width=gdt_max_w,
+                )
     else:
         chosen_label, chosen_scale = parse_scale(scale)
-        placed_boxes = _compute_ortho_placement(front, top, side, chosen_scale, sys_norm, border, reserved)
+        placed_boxes = _compute_ortho_placement(
+            front,
+            top,
+            side,
+            chosen_scale,
+            sys_norm,
+            border,
+            reserved,
+            gdt_headroom=gdt_headroom,
+            gdt_max_width=gdt_max_w,
+        )
         if placed_boxes is None:
             raise ValueError(
                 f"Requested scale '{chosen_label}' does not fit without overlap on {sheet_key}. "
@@ -1216,24 +1502,32 @@ def build_drawing_sheet(
     _draw_roughness_symbol(sheet, rough_rect.x_min + 2.0, rough_rect.y_min + 3.0, default_ra_um)
 
     # 5. Render Front, Top, Side orthographic views
+    clip_inner = Rect2D(border.x_min + 1.0, border.y_min + 1.0, border.x_max - 1.0, border.y_max - 1.0)
+    obstacles: list[Rect2D] = list(reserved.values())
     for vname in ("front", "top", "side"):
         v = views[vname]
         box = placed_boxes[vname]
-        _place_primitives_in_view(sheet, v, box.x_min, box.y_min, chosen_scale, True, True)
-        # View subtitle cleanly below view (or above for Front)
-        label_y = box.y_max + 2.5 if vname == "front" else box.y_min - 5.0
+        _place_primitives_in_view(sheet, v, box.x_min, box.y_min, chosen_scale, True, True, clip_rect=clip_inner)
+        obstacles.append(box)
+        if vname == "front" or (vname == "top" and sys_norm == "ASME"):
+            label_y = box.y_max + 2.2
+        else:
+            label_y = box.y_min - 5.2
+        lbl_x = 0.5 * (box.x_min + box.x_max)
+        lbl_half_w = max(8.0, len(v.label) * 1.0)
         sheet.texts.append(
             SheetText(
-                x=0.5 * (box.x_min + box.x_max),
+                x=lbl_x,
                 y=label_y,
                 text=v.label,
-                height_mm=2.5,
+                height_mm=2.4,
                 layer="TEXT",
                 align="center",
                 valign="bottom",
                 bold=True,
             )
         )
+        obstacles.append(Rect2D(lbl_x - lbl_half_w, label_y - 0.5, lbl_x + lbl_half_w, label_y + 3.0))
 
     # 6. Render Isometric Reference View inside iso_rect
     iso_pad = 6.0
@@ -1259,49 +1553,50 @@ def build_drawing_sheet(
         )
     )
 
-    # 7. Deterministic Overall Bounding Dimensions (L, W, H — zero redundancy, zero overlap)
+    # 7. Deterministic Overall Bounding Dimensions (L, W, H — clear of Datum A & B boxes)
     fbox = placed_boxes["front"]
     tbox = placed_boxes["top"]
-    # Overall Height H on left of Front view
-    _add_linear_dimension(
-        sheet,
-        fbox.x_min,
-        fbox.y_min,
-        fbox.x_min,
-        fbox.y_max,
-        offset=-9.5,
-        label=_fmt_num(front.height),
-        orientation="vertical",
+    # Overall Height H on left of Front view (offset -14.5 clears Datum B box which ends at -10.0)
+    obstacles.append(
+        _add_linear_dimension(
+            sheet,
+            fbox.x_min,
+            fbox.y_min,
+            fbox.x_min,
+            fbox.y_max,
+            offset=-14.5,
+            label=_fmt_num(front.height),
+            orientation="vertical",
+        )
     )
-    # Overall Length L on top of Front (ISO) or bottom of Front (ASME)
-    _add_linear_dimension(
-        sheet,
-        fbox.x_min,
-        fbox.y_max if sys_norm == "ISO" else fbox.y_min,
-        fbox.x_max,
-        fbox.y_max if sys_norm == "ISO" else fbox.y_min,
-        offset=8.5 if sys_norm == "ISO" else -8.5,
-        label=_fmt_num(front.width),
-        orientation="horizontal",
+    # Overall Length L on top of Front (ISO: +9.0) or bottom of Front (ASME: -14.5 clears Datum A at -10.0)
+    obstacles.append(
+        _add_linear_dimension(
+            sheet,
+            fbox.x_min,
+            fbox.y_max if sys_norm == "ISO" else fbox.y_min,
+            fbox.x_max,
+            fbox.y_max if sys_norm == "ISO" else fbox.y_min,
+            offset=9.0 if sys_norm == "ISO" else -14.5,
+            label=_fmt_num(front.width),
+            orientation="horizontal",
+        )
     )
     # Overall Depth W on left of Top view
-    _add_linear_dimension(
-        sheet,
-        tbox.x_min,
-        tbox.y_min,
-        tbox.x_min,
-        tbox.y_max,
-        offset=-9.5,
-        label=_fmt_num(top.height),
-        orientation="vertical",
+    obstacles.append(
+        _add_linear_dimension(
+            sheet,
+            tbox.x_min,
+            tbox.y_min,
+            tbox.x_min,
+            tbox.y_max,
+            offset=-10.5,
+            label=_fmt_num(top.height),
+            orientation="vertical",
+        )
     )
 
-    # 8. Circular features (grouped holes & cylinders), fillets, and tapers
-    feature_callouts = _annotate_circular_and_profile_features(
-        sheet, views, placed_boxes, chosen_scale, inspection, resolved_tols
-    )
-
-    # 9. Datum triangles (from datum candidates / referenced GD&T datums) & verified GD&T frames
+    # 8. Datum triangles (strictly clear of dim lines) & stacked GD&T frames (composite stack, single stem)
     referenced_datums: set[str] = set()
     for item in verified_gdt:
         referenced_datums.update(item["verified"].get("datums", []))
@@ -1309,19 +1604,39 @@ def build_drawing_sheet(
         d["suggested_datum"] for d in inspection.get("datum_candidates", []) if d.get("suggested_datum") in ("A", "B")
     ]
     if "A" in referenced_datums or "A" in suggested_datums:
-        _draw_datum_triangle(sheet, fbox.x_min + fbox.width * 0.35, fbox.y_min, "A", side="bottom")
+        # Clamp Datum A x strictly between Front left/right extension lines
+        da_x = min(max(fbox.x_min + fbox.width * 0.30, fbox.x_min + 4.0), fbox.x_max - 4.0)
+        obstacles.append(_draw_datum_triangle(sheet, da_x, fbox.y_min, "A", side="bottom"))
     if "B" in referenced_datums or "B" in suggested_datums:
-        _draw_datum_triangle(sheet, fbox.x_min, fbox.y_min + fbox.height * 0.28, "B", side="left")
+        # Clamp Datum B y strictly between Front bottom/top extension lines
+        db_y = min(max(fbox.y_min + fbox.height * 0.50, fbox.y_min + 3.5), fbox.y_max - 3.5)
+        obstacles.append(_draw_datum_triangle(sheet, fbox.x_min, db_y, "B", side="left"))
 
-    # Place verified GD&T feature control frames cleanly stacked above Side view
+    # Stack verified GD&T frames edge-to-edge above Side view with ONE single stem to bottom frame only
     sbox = placed_boxes["side"]
-    gdt_x = sbox.x_min
-    gdt_y = sbox.y_max + 4.0
-    for item in verified_gdt:
-        frame_rect = _draw_gdt_frame(sheet, gdt_x, gdt_y, item["verified"])
-        # Short leader connecting bottom-left of frame to Side view top edge
-        sheet.lines.append(SheetLine(gdt_x + 3.0, gdt_y, gdt_x + 3.0, sbox.y_max, "GDT", 0.25))
-        gdt_y = frame_rect.y_max + 2.5
+    if verified_gdt:
+        gdt_x = sbox.x_min
+        base_y = sbox.y_max + 4.0
+        # Single stem connecting Side view top edge to bottom of the lowest GD&T frame only
+        sheet.lines.append(SheetLine(gdt_x + 3.0, sbox.y_max, gdt_x + 3.0, base_y, "GDT", 0.25))
+        cur_y = base_y
+        for item in verified_gdt:
+            frame_rect = _draw_gdt_frame(sheet, gdt_x, cur_y, item["verified"])
+            obstacles.append(frame_rect)
+            cur_y = frame_rect.y_max
+
+    # 9. Circular features (grouped holes & cylinders), fillets, and tapers (100% collision-aware)
+    feature_callouts = _annotate_circular_and_profile_features(
+        sheet,
+        views,
+        sheet.view_boxes,
+        chosen_scale,
+        inspection,
+        resolved_tols,
+        border,
+        obstacles,
+        reserved,
+    )
 
     # 10. Deterministic Technical Notes Block
     cutoff = surf_info.get("cutoff_and_evaluation_mm") or {}

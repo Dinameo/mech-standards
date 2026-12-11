@@ -38,8 +38,19 @@ from mech_standards.cad import (
     export_step_drawing,
     inspect_step_model,
 )
-from mech_standards.cad.layout import STANDARD_SCALES, Rect2D
-from mech_standards.cad.step_reader import _silence_occt_messenger
+from mech_standards.cad.layout import (
+    SHEET_TEMPLATES,
+    STANDARD_SCALES,
+    DrawingSheet,
+    Rect2D,
+    build_drawing_sheet,
+)
+from mech_standards.cad.projector import project_four_views
+from mech_standards.cad.step_reader import (
+    _silence_occt_messenger,
+    inspect_shape,
+    load_cad_shape,
+)
 
 
 def _to_edge(shape: TopoDS_Shape) -> Any:
@@ -546,3 +557,310 @@ def test_mcp_stdio_cad_tools_end_to_end(cad_fixtures: dict[str, Path], tmp_path:
     assert Path(out["exp"]["files"]["pdf"]["path"]).exists()
     assert out["bad_gdt_err"] is True
     assert "REMOVED in ASME Y14.5-2018" in out["bad_gdt_msg"]
+
+
+# ---------------------------------------------------------------------------
+# 5. QA Gate Regression Tests — Strict Entity-Level Geometric Audit
+# ---------------------------------------------------------------------------
+def _segment_intersects_open_rect(
+    x1: float, y1: float, x2: float, y2: float, rect: Rect2D, eps: float = 0.05
+) -> bool:
+    """Return True if segment (x1,y1)-(x2,y2) enters the strict interior of rect (shrunk by eps)."""
+    r = Rect2D(rect.x_min + eps, rect.y_min + eps, rect.x_max - eps, rect.y_max - eps)
+    if r.x_min >= r.x_max or r.y_min >= r.y_max:
+        return False
+    dx = x2 - x1
+    dy = y2 - y1
+    t0, t1 = 0.0, 1.0
+    for p, q in (
+        (-dx, x1 - r.x_min),
+        (dx, r.x_max - x1),
+        (-dy, y1 - r.y_min),
+        (dy, r.y_max - y1),
+    ):
+        if abs(p) < 1e-12:
+            if q < 0:
+                return False
+        else:
+            u = q / p
+            if p < 0:
+                t0 = max(t0, u)
+            else:
+                t1 = min(t1, u)
+            if t0 > t1:
+                return False
+    return t0 < t1 - 1e-9 or (
+        r.x_min <= x1 <= r.x_max and r.y_min <= y1 <= r.y_max
+    )
+
+
+def _text_approx_rect(txt: Any) -> Rect2D:
+    """Conservative bounding rectangle for a SheetText entity."""
+    w = max(txt.height_mm * 0.6, len(txt.text) * txt.height_mm * 0.55)
+    h = txt.height_mm
+    if abs(txt.rotation_deg - 90.0) < 1e-3:
+        # 90-deg CCW rotation: local +X -> paper +Y, local +Y -> paper -X
+        if txt.align == "center":
+            y0, y1 = txt.y - 0.5 * w, txt.y + 0.5 * w
+        elif txt.align == "right":
+            y0, y1 = txt.y - w, txt.y
+        else:
+            y0, y1 = txt.y, txt.y + w
+        if txt.valign == "middle":
+            x0, x1 = txt.x - 0.5 * h, txt.x + 0.5 * h
+        elif txt.valign == "top":
+            x0, x1 = txt.x, txt.x + h
+        else:
+            x0, x1 = txt.x - h, txt.x
+        return Rect2D(x0, y0, x1, y1)
+
+    if txt.align == "center":
+        x0, x1 = txt.x - 0.5 * w, txt.x + 0.5 * w
+    elif txt.align == "right":
+        x0, x1 = txt.x - w, txt.x
+    else:
+        x0, x1 = txt.x, txt.x + w
+    if txt.valign == "middle":
+        y0, y1 = txt.y - 0.5 * h, txt.y + 0.5 * h
+    elif txt.valign == "top":
+        y0, y1 = txt.y - h, txt.y
+    else:
+        y0, y1 = txt.y, txt.y + h
+    return Rect2D(x0, y0, x1, y1)
+
+
+def _assert_strict_entity_geometry(sheet: DrawingSheet) -> None:
+    """Entity-level geometric audit verifying zero border overflow, datum strikes, GDT crossing, or shelf intrusions."""
+    tmpl = SHEET_TEMPLATES[sheet.sheet_size]
+    border = Rect2D(
+        tmpl["margin_left_mm"],
+        tmpl["margin_bottom_mm"],
+        tmpl["width_mm"] - tmpl["margin_right_mm"],
+        tmpl["height_mm"] - tmpl["margin_top_mm"],
+    )
+    tol = 1e-3
+
+    # 1. Every SheetLine stays strictly inside the inner drawing border
+    for ln in sheet.lines:
+        assert border.x_min - tol <= ln.x1 <= border.x_max + tol, f"Line x1 out of border: {ln}"
+        assert border.x_min - tol <= ln.x2 <= border.x_max + tol, f"Line x2 out of border: {ln}"
+        assert border.y_min - tol <= ln.y1 <= border.y_max + tol, f"Line y1 out of border: {ln}"
+        assert border.y_min - tol <= ln.y2 <= border.y_max + tol, f"Line y2 out of border: {ln}"
+
+    # 2. Every SheetText bounding box stays inside the inner drawing border
+    for txt in sheet.texts:
+        tb = _text_approx_rect(txt)
+        assert tb.x_min >= border.x_min - 0.5 and tb.x_max <= border.x_max + 0.5, (
+            f"Text X out of border: {txt} -> {tb} vs {border}"
+        )
+        assert tb.y_min >= border.y_min - 0.5 and tb.y_max <= border.y_max + 0.5, (
+            f"Text Y out of border: {txt} -> {tb} vs {border}"
+        )
+
+    # 3. Every GD&T frame box stays inside border, and NO GDT stem line crosses through any GDT frame interior
+    for frame in sheet.gdt_frame_boxes:
+        assert frame.inside(border), f"GD&T frame {frame} exceeds border {border}"
+
+    for ln in sheet.lines:
+        if ln.layer != "GDT":
+            continue
+        # A GDT line that starts strictly outside a frame must NEVER enter its interior
+        for frame in sheet.gdt_frame_boxes:
+            p1_outside = not (
+                frame.x_min - 0.05 <= ln.x1 <= frame.x_max + 0.05
+                and frame.y_min - 0.05 <= ln.y1 <= frame.y_max + 0.05
+            )
+            p2_outside = not (
+                frame.x_min - 0.05 <= ln.x2 <= frame.x_max + 0.05
+                and frame.y_min - 0.05 <= ln.y2 <= frame.y_max + 0.05
+            )
+            if p1_outside or p2_outside:
+                assert not _segment_intersects_open_rect(ln.x1, ln.y1, ln.x2, ln.y2, frame), (
+                    f"GDT line {ln} cuts through GD&T frame {frame}!"
+                )
+
+    # 4. ZERO DIM lines intersect the interior of any Datum box
+    for ln in sheet.lines:
+        if ln.layer != "DIM":
+            continue
+        for dbox in sheet.datum_boxes:
+            assert not _segment_intersects_open_rect(ln.x1, ln.y1, ln.x2, ln.y2, dbox), (
+                f"DIM line {ln} cuts through Datum box {dbox}!"
+            )
+
+    # 5. ZERO leader shelves overlap any view_box, reserved_box, datum_box, or gdt_frame_box
+    forbidden = (
+        list(sheet.view_boxes.values())
+        + list(sheet.reserved_boxes.values())
+        + list(sheet.datum_boxes)
+        + list(sheet.gdt_frame_boxes)
+    )
+    for sbox in sheet.leader_shelf_boxes:
+        assert sbox.inside(border), f"Leader shelf {sbox} exceeds border {border}"
+        for fbox in forbidden:
+            assert not sbox.overlaps(fbox), f"Leader shelf {sbox} overlaps {fbox}!"
+
+
+def _build_stepped_mounting_block_step(path: Path) -> Path:
+    """Build unseen stepped mounting block: 120x70x50, through Ø24 along Z, blind Ø12, Ø30 boss, 1:5 cone."""
+    # Main block: X=0..120, Y=0..70, Z=0..40 -> front view is X(120) x Y(70) with Z(50 total with boss)
+    blk = BRepPrimAPI_MakeBox(gp_Pnt(0.0, 0.0, 0.0), 120.0, 70.0, 35.0).Shape()
+    # External Ø30 boss on top (Z=35..50) at (35, 35)
+    boss = BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(35.0, 35.0, 35.0), gp_Dir(0.0, 0.0, 1.0)), 15.0, 15.0).Shape()
+    part = BRepAlgoAPI_Fuse(blk, boss).Shape()
+    # External 1:5 tapered stub on right face (X=120..140 -> total X=120 if embedded? Keep total bbox 120x70x50!)
+    # Place 1:5 cone inside the 120x70x50 envelope: X=90..120 (L=30), D=26 -> d=20 => C=(26-20)/30 = 0.2 = 1:5
+    # Trim block to X=0..90, fuse cone X=90..120 so exact bbox is 120 x 70 x 50!
+    blk_main = BRepPrimAPI_MakeBox(gp_Pnt(0.0, 0.0, 0.0), 90.0, 70.0, 35.0).Shape()
+    part = BRepAlgoAPI_Fuse(blk_main, boss).Shape()
+    cone = BRepPrimAPI_MakeCone(gp_Ax2(gp_Pnt(90.0, 35.0, 18.0), gp_Dir(1.0, 0.0, 0.0)), 13.0, 10.0, 30.0).Shape()
+    part = BRepAlgoAPI_Fuse(part, cone).Shape()
+    # Through bore Ø24 along Z (appears as true circle in Front view!) at (35, 35)
+    bore24 = BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(35.0, 35.0, -5.0), gp_Dir(0.0, 0.0, 1.0)), 12.0, 60.0).Shape()
+    part = BRepAlgoAPI_Cut(part, bore24).Shape()
+    # Blind hole Ø12 along Z (depth 20 from top face Z=35 down to Z=15) at (70, 35)
+    blind12 = BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(70.0, 35.0, 15.0), gp_Dir(0.0, 0.0, 1.0)), 6.0, 25.0).Shape()
+    part = BRepAlgoAPI_Cut(part, blind12).Shape()
+    return _write_step(part, path)
+
+
+def _build_coaxial_counterbore_step(path: Path) -> Path:
+    """Build plate (80x80x20) with coaxial Ø20 blind counterbore (depth 10) + Ø12 through bore (depth 20)."""
+    plate = BRepPrimAPI_MakeBox(gp_Pnt(0.0, 0.0, 0.0), 80.0, 80.0, 20.0).Shape()
+    through12 = BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(40.0, 40.0, -5.0), gp_Dir(0.0, 0.0, 1.0)), 6.0, 30.0).Shape()
+    cbore20 = BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(40.0, 40.0, 10.0), gp_Dir(0.0, 0.0, 1.0)), 10.0, 15.0).Shape()
+    part = BRepAlgoAPI_Cut(plate, through12).Shape()
+    part = BRepAlgoAPI_Cut(part, cbore20).Shape()
+    return _write_step(part, path)
+
+
+def test_qa_regression_coaxial_counterbore_through_detection(tmp_path: Path) -> None:
+    step_path = _build_coaxial_counterbore_step(tmp_path / "counterbore.step")
+    res = inspect_step_model(str(step_path), material="C45")
+    holes_by_d = {round(h["diameter_mm"], 1): h for h in res["holes"]}
+    assert 20.0 in holes_by_d and 12.0 in holes_by_d
+    assert holes_by_d[20.0]["is_through_approx"] is False, "Blind counterbore Ø20 must report is_through_approx=False"
+    assert holes_by_d[12.0]["is_through_approx"] is True, "Coaxial through bore Ø12 must report is_through_approx=True"
+
+
+@pytest.mark.parametrize(
+    ("sheet_size", "system"),
+    [
+        ("A3", "ISO"),
+        ("A4", "ASME"),
+    ],
+)
+def test_qa_regression_stepped_block_3_gdt_frames_strict_audit(
+    tmp_path: Path, sheet_size: str, system: str
+) -> None:
+    """Verify unseen 120x70x50 stepped mounting block + 3 stacked GD&T frames passes strict entity-level audit."""
+    step_path = _build_stepped_mounting_block_step(tmp_path / f"stepped_block_{sheet_size}_{system}.step")
+    shape = load_cad_shape(str(step_path))
+    insp = inspect_shape(shape, source_path=str(step_path), material="C45")
+
+    bbox = insp["bounding_box"]
+    assert bbox["length_mm"] == pytest.approx(120.0, abs=0.05)
+    assert bbox["width_mm"] == pytest.approx(70.0, abs=0.05)
+    assert bbox["height_mm"] == pytest.approx(50.0, abs=0.05)
+    assert any(c["taper_ratio_1_to_k"] == "1:5" for c in insp["cones"])
+
+    holes_by_d = {round(h["diameter_mm"], 1): h for h in insp["holes"]}
+    assert holes_by_d[24.0]["is_through_approx"] is True
+    assert holes_by_d[12.0]["is_through_approx"] is False
+
+    gdt_3_frames = [
+        {"characteristic": "flatness", "tolerance_mm": 0.05, "applied_to": "surface"},
+        {
+            "characteristic": "perpendicularity",
+            "tolerance_mm": 0.03,
+            "datums": ["A"],
+            "diameter_zone": True,
+            "material_modifier": "M",
+        },
+        {
+            "characteristic": "position",
+            "tolerance_mm": 0.08,
+            "datums": ["A", "B"],
+            "diameter_zone": True,
+            "material_modifier": "M",
+        },
+    ]
+
+    views = project_four_views(shape, insp, system=system)
+    sheet = build_drawing_sheet(
+        views=views,
+        inspection=insp,
+        title="STEPPED MOUNTING BLOCK",
+        drawing_no=f"QA-BLK-{sheet_size}-{system}",
+        material="C45",
+        sheet_size=sheet_size,
+        scale="auto",
+        system=system,
+        feature_tolerances=[{"diameter_mm": 24.0, "zone": "H7"}],
+        gdt_callouts=gdt_3_frames,
+    )
+
+    assert len(sheet.gdt_frame_boxes) == 3
+    assert len(sheet.datum_boxes) == 2
+    assert len(sheet.leader_shelf_boxes) >= 3
+    _assert_strict_entity_geometry(sheet)
+
+    # Also verify full end-to-end export passes DXF audit + SVG + PDF cleanly
+    exp_res = export_step_drawing(
+        step_path=str(step_path),
+        output_dir=str(tmp_path / f"out_{sheet_size}_{system}"),
+        title="STEPPED MOUNTING BLOCK",
+        drawing_no=f"QA-BLK-{sheet_size}-{system}",
+        material="C45",
+        sheet_size=sheet_size,
+        scale="auto",
+        system=system,
+        feature_tolerances=[{"diameter_mm": 24.0, "zone": "H7"}],
+        gdt_callouts=gdt_3_frames,
+        formats=["dxf", "svg", "pdf"],
+    )
+    _assert_zero_overlap_layout(exp_res)
+    doc = ezdxf.readfile(exp_res["files"]["dxf"]["path"])
+    assert len(doc.audit().errors) == 0
+
+
+def test_qa_regression_all_original_fixtures_strict_audit(cad_fixtures: dict[str, Path]) -> None:
+    """Confirm all 3 original STEP fixtures also pass the strict entity-level geometric audit."""
+    configs = [
+        ("l_bracket", "A3", "ISO", [{"diameter_mm": 20.0, "zone": "H7"}]),
+        ("stepped_shaft", "A3", "ISO", [{"diameter_mm": 30.0, "zone": "k6"}]),
+        ("flanged_plate", "A4", "ASME", [{"diameter_mm": 40.0, "zone": "H7"}]),
+    ]
+    for key, sheet_size, system, tols in configs:
+        shape = load_cad_shape(str(cad_fixtures[key]))
+        insp = inspect_shape(shape, source_path=str(cad_fixtures[key]), material="C45")
+        views = project_four_views(shape, insp, system=system)
+        sheet = build_drawing_sheet(
+            views=views,
+            inspection=insp,
+            title=key.upper(),
+            drawing_no=f"AUD-{key}",
+            sheet_size=sheet_size,
+            scale="auto",
+            system=system,
+            feature_tolerances=tols,
+            gdt_callouts=[
+                {"characteristic": "flatness", "tolerance_mm": 0.05, "applied_to": "surface"},
+                {
+                    "characteristic": "perpendicularity",
+                    "tolerance_mm": 0.04,
+                    "datums": ["A"],
+                    "diameter_zone": True,
+                    "material_modifier": "M",
+                },
+                {
+                    "characteristic": "position",
+                    "tolerance_mm": 0.08,
+                    "datums": ["A", "B"],
+                    "diameter_zone": True,
+                    "material_modifier": "M",
+                },
+                {"characteristic": "circularity", "tolerance_mm": 0.02, "applied_to": "surface"},
+            ],
+        )
+        _assert_strict_entity_geometry(sheet)

@@ -5,7 +5,7 @@
 [![Python 3.13+](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![MCP 2.x](https://img.shields.io/badge/MCP-2.x-111827)](https://modelcontextprotocol.io/)
 [![Standards: TCVN · ISO GPS · ASME Y14.5-2018](https://img.shields.io/badge/Standards-TCVN%20%C2%B7%20ISO%20GPS%20%C2%B7%20ASME%20Y14.5--2018-0B5394)](#supported-standards--high-risk-code-traps)
-[![Tests: 158/158 Passing](https://img.shields.io/badge/Tests-158%2F158%20Passing-16A34A)](#verification--golden-benchmark)
+[![Tests: 162/162 Passing](https://img.shields.io/badge/Tests-162%2F162%20Passing-16A34A)](#verification--golden-benchmark)
 [![Lint: Ruff Clean](https://img.shields.io/badge/Lint-Ruff%20Clean-16A34A)](#verification--golden-benchmark)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4B5563)](pyproject.toml)
 
@@ -381,10 +381,10 @@ Copy or symlink `skill/mechanical-drawing-standards/` into your agent's skills d
 
 ## Verification & Golden Benchmark
 
-Every release is verified against a **158-test deterministic benchmark and integration suite** and `ruff` static analysis:
+Every release is verified against a **162-test deterministic benchmark and integration suite** and `ruff` static analysis:
 
 ```bash
-pytest -v          # 158 passed
+pytest -v          # 162 passed
 ruff check .       # All checks passed!
 ```
 
@@ -397,8 +397,8 @@ ruff check .       # All checks passed!
 | **Bonus Tolerance, Taper & Surface Texture** | 3 | `ISO 2692` MMR/LMR & `ASME` MMC/LMC bonus + virtual condition, `ISO 3040` cone solver, `TCVN 5707` / `ISO 21920` cut-off lengths & legacy class mapping |
 | **Hybrid FTS5 BM25 Search & QA Regressions** | 7 | Exact-code boost, system filtering, 5-column `bm25()` weighting, Vietnamese `đ/Đ` folding parity, size-independent `ISO 2768-2` circular run-out (`> 0 mm`) |
 | **CLI Smoke & Live MCP Stdio Integration** | 3 | Subprocess CLI verification, live JSON-RPC stdio MCP handshake (`11 tools`, `2 resources`, `1 prompt`), informative `ToolError` propagation |
-| **3D STEP-to-2D CAD Pipeline (`[cad]`)** | 9 | 3 OpenCASCADE STEP fixtures (L-bracket, 1:10 taper stepped shaft, flanged plate), HLR projections, TCVN/ISO & ASME A3/A4 zero-overlap layouts, 0-error DXF audit, SVG/PDF verification, invalid GD&T rejection, CLI & live MCP stdio CAD E2E |
-| **Total** | **158** | **158/158 Passing · 0 Ruff Issues** |
+| **3D STEP-to-2D CAD Pipeline (`[cad]`)** | 13 | OpenCASCADE STEP fixtures (L-bracket, 1:10 taper stepped shaft, flanged plate, stepped mounting block, coaxial counterbore), HLR projections, TCVN/ISO & ASME A3/A4 entity-level zero-collision audits (up to 4 stacked GD&T frames), 0-error DXF audit, SVG/PDF verification, invalid GD&T rejection, CLI & live MCP stdio CAD E2E |
+| **Total** | **162** | **162/162 Passing · 0 Ruff Issues** |
 
 ---
 
@@ -439,7 +439,7 @@ mech-standards/
 ├── tests/
 │   ├── test_golden_benchmark.py               # 146 deterministic engineering & QA regression tests
 │   ├── test_cli_and_mcp.py                    # 3 CLI smoke & live MCP stdio integration tests
-│   └── test_cad_step_pipeline.py              # 9 3D STEP-to-2D CAD pipeline & E2E tests
+│   └── test_cad_step_pipeline.py              # 13 3D STEP-to-2D CAD pipeline, QA geometric audit & E2E tests
 ├── pyproject.toml
 └── README.md
 ```

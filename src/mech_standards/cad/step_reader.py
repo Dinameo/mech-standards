@@ -222,29 +222,51 @@ def _is_through_hole_approx(
     shape: TopoDS_Shape,
     origin_perp: tuple[float, float, float],
     axis_dir: tuple[float, float, float],
+    radius: float,
     t_min: float,
     t_max: float,
     bbox: dict[str, float],
 ) -> bool:
-    """Determine if a hole is approximately through by classifying points just outside both ends."""
+    """Determine if a hole is approximately through by sampling 4 radial points (0.85*R) outside both ends."""
     eps = 0.5
-    p1 = gp_Pnt(
-        origin_perp[0] + (t_min - eps) * axis_dir[0],
-        origin_perp[1] + (t_min - eps) * axis_dir[1],
-        origin_perp[2] + (t_min - eps) * axis_dir[2],
+    # Build deterministic orthonormal basis (bx, by) perpendicular to axis_dir
+    ref = (1.0, 0.0, 0.0) if abs(axis_dir[0]) < 0.9 else (0.0, 1.0, 0.0)
+    bx_raw = (
+        ref[1] * axis_dir[2] - ref[2] * axis_dir[1],
+        ref[2] * axis_dir[0] - ref[0] * axis_dir[2],
+        ref[0] * axis_dir[1] - ref[1] * axis_dir[0],
     )
-    p2 = gp_Pnt(
-        origin_perp[0] + (t_max + eps) * axis_dir[0],
-        origin_perp[1] + (t_max + eps) * axis_dir[1],
-        origin_perp[2] + (t_max + eps) * axis_dir[2],
+    bx_mag = math.sqrt(_dot(bx_raw, bx_raw))
+    bx = (bx_raw[0] / bx_mag, bx_raw[1] / bx_mag, bx_raw[2] / bx_mag)
+    by = (
+        axis_dir[1] * bx[2] - axis_dir[2] * bx[1],
+        axis_dir[2] * bx[0] - axis_dir[0] * bx[2],
+        axis_dir[0] * bx[1] - axis_dir[1] * bx[0],
     )
+
+    r_off = 0.85 * radius
+    radial_offsets = (
+        (r_off * bx[0], r_off * bx[1], r_off * bx[2]),
+        (-r_off * bx[0], -r_off * bx[1], -r_off * bx[2]),
+        (r_off * by[0], r_off * by[1], r_off * by[2]),
+        (-r_off * by[0], -r_off * by[1], -r_off * by[2]),
+    )
+
+    def _end_open(t_val: float, clf: BRepClass3d_SolidClassifier) -> bool:
+        cx = origin_perp[0] + t_val * axis_dir[0]
+        cy = origin_perp[1] + t_val * axis_dir[1]
+        cz = origin_perp[2] + t_val * axis_dir[2]
+        out_count = 0
+        for dx, dy, dz in radial_offsets:
+            clf.Perform(gp_Pnt(cx + dx, cy + dy, cz + dz), 1e-4)
+            if clf.State() == TopAbs_OUT:
+                out_count += 1
+        # Require all 4 radial points at 0.85*R to be outside solid so coaxial counterbores report False
+        return out_count == 4
+
     try:
         clf = BRepClass3d_SolidClassifier(shape)
-        clf.Perform(p1, 1e-4)
-        out1 = clf.State() == TopAbs_OUT
-        clf.Perform(p2, 1e-4)
-        out2 = clf.State() == TopAbs_OUT
-        return bool(out1 and out2)
+        return _end_open(t_min - eps, clf) and _end_open(t_max + eps, clf)
     except (RuntimeError, ValueError):  # pragma: no cover - fallback to bbox boundary check
         diag = math.sqrt(
             bbox["length_mm"] ** 2 + bbox["width_mm"] ** 2 + bbox["height_mm"] ** 2
@@ -549,7 +571,7 @@ def inspect_shape(
             }
             if grp["is_internal"]:
                 feat["is_through_approx"] = _is_through_hole_approx(
-                    shape, origin_p, axis, grp["t_min"], grp["t_max"], bbox
+                    shape, origin_p, axis, grp["radius"], grp["t_min"], grp["t_max"], bbox
                 )
                 holes.append(feat)
             else:
