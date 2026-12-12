@@ -240,6 +240,39 @@ def test_shaft_iterative_sizing_all_criteria_converge(criterion: str) -> None:
     assert check["fatigue_shigley"]["safety_factors"][sf_key] == pytest.approx(1.8, abs=1e-3)
 
 
+@pytest.mark.parametrize("ma_nm", [640.0, 670.0, 682.0, 684.0, 686.0, 700.0, 730.0])
+def test_shaft_kb_discontinuity_at_51mm_regression(ma_nm: float) -> None:
+    """QA regression (m2): iterative d_min across d=50..52 mm never oscillates and always satisfies n >= target."""
+    res = calc_shaft_design(
+        ma_nm=ma_nm,
+        tm_nm=800.0,
+        sut_mpa=700.0,
+        sy_mpa=500.0,
+        surface_finish="machined",
+        reliability_pct=99.0,
+        kf=1.5,
+        kfs=1.3,
+        target_safety_factor=2.0,
+        criterion="goodman",
+    )
+    d_min = res["fatigue_shigley"]["minimum_diameter_mm"]["de_goodman"]
+    assert 49.5 <= d_min <= 53.0
+    check = calc_shaft_design(
+        ma_nm=ma_nm,
+        tm_nm=800.0,
+        sut_mpa=700.0,
+        sy_mpa=500.0,
+        surface_finish="machined",
+        reliability_pct=99.0,
+        kf=1.5,
+        kfs=1.3,
+        diameter_mm=d_min,
+        target_safety_factor=2.0,
+        criterion="goodman",
+    )
+    assert check["fatigue_shigley"]["safety_factors"]["de_goodman"] >= 2.0
+
+
 def test_shaft_design_validation_and_warnings() -> None:
     # Failing diameter triggers fatigue & yield warnings
     fail_res = calc_shaft_design(
@@ -355,6 +388,21 @@ def test_bolted_joint_separation_and_proof_failure_warnings() -> None:
 
 
 def test_bolted_joint_input_validation() -> None:
+    # QA regression (M3): explicit coarse pitch M12x1.75 matches M12 identically
+    coarse_plain = calc_bolted_joint("M12", "8.8", "reusable")
+    coarse_explicit = calc_bolted_joint("M12x1.75", "8.8", "reusable")
+    assert coarse_explicit == coarse_plain
+
+    # Fine pitch & malformed designations must raise ValueError (never silently substitute coarse At)
+    with pytest.raises(ValueError, match="Non-coarse / fine pitch"):
+        calc_bolted_joint("M12x1.25", "8.8")
+    with pytest.raises(ValueError, match="Non-coarse / fine pitch"):
+        calc_bolted_joint("M16X1.5", "10.9")
+    with pytest.raises(ValueError, match="Invalid thread_size"):
+        calc_bolted_joint("M12foo", "8.8")
+    with pytest.raises(ValueError, match="Invalid thread_size"):
+        calc_bolted_joint("M12x", "8.8")
+
     with pytest.raises(ValueError, match="outside the ISO 898-1 coarse range"):
         calc_bolted_joint("M4")
     with pytest.raises(ValueError, match="Unsupported ISO 898-1 property class"):
@@ -472,6 +520,59 @@ def test_bearing_inverse_required_capacity_golden(
     assert res["required_capacity"]["required_dynamic_rating_c_kn"] == pytest.approx(exp_c_req, abs=0.05)
 
 
+@pytest.mark.parametrize(
+    ("rel_pct", "exp_a1"),
+    [
+        (90.0,  1.00),
+        (95.0,  0.64),
+        (96.0,  0.55),
+        (97.0,  0.47),
+        (98.0,  0.37),
+        (99.0,  0.25),
+        (99.2,  0.22),
+        (99.4,  0.19),
+        (99.6,  0.16),
+        (99.8,  0.12),
+        (99.9,  0.093),
+        (99.92, 0.087),
+        (99.94, 0.080),
+        (99.95, 0.077),
+    ],
+)
+def test_bearing_iso281_table1_exact_a1_regression(rel_pct: float, exp_a1: float) -> None:
+    """QA regression (M1): exact ISO 281:2007 Table 1 a1 values across 90..99.95%."""
+    res = calc_bearing_life(
+        bearing_type="ball",
+        radial_load_kn=5.0,
+        speed_rpm=1000.0,
+        reliability_pct=rel_pct,
+        dynamic_rating_c_kn=50.0,
+    )
+    assert res["reliability"]["iso281_factor_a1"] == pytest.approx(exp_a1, abs=1e-4)
+    assert res["warnings"] == []
+
+
+@pytest.mark.parametrize("rel_pct", [99.8, 99.9])
+def test_bearing_high_reliability_inverse_roundtrip_regression(rel_pct: float) -> None:
+    """QA regression (M1): inverse C_req -> forward Lnah round-trip at 99.8% and 99.9%."""
+    inv = calc_bearing_life(
+        bearing_type="ball",
+        radial_load_kn=6.0,
+        speed_rpm=960.0,
+        reliability_pct=rel_pct,
+        target_life_hours=15000.0,
+    )
+    c_req = inv["required_capacity"]["required_dynamic_rating_c_kn"]
+    fwd = calc_bearing_life(
+        bearing_type="ball",
+        radial_load_kn=6.0,
+        speed_rpm=960.0,
+        reliability_pct=rel_pct,
+        dynamic_rating_c_kn=c_req,
+    )
+    assert fwd["rating_life"]["Lnah_hours"] == pytest.approx(15000.0, rel=1e-3)
+
+
 def test_bearing_life_dual_pass_fail_and_validation() -> None:
     # Passes target life
     ok = calc_bearing_life(
@@ -497,7 +598,7 @@ def test_bearing_life_dual_pass_fail_and_validation() -> None:
     assert bad["verification"]["passes_target_life"] is False
     assert any("BEARING UNDER-RATED" in w for w in bad["warnings"])
 
-    # Low speed warning (< 10 rpm) + interpolated reliability (92.5%)
+    # Low speed warning (< 10 rpm) + continuous ISO 281 formula at intermediate reliability (92.5% & 99.5%)
     low = calc_bearing_life(
         bearing_type="roller",
         radial_load_kn=15.0,
@@ -506,8 +607,17 @@ def test_bearing_life_dual_pass_fail_and_validation() -> None:
         dynamic_rating_c_kn=90.0,
     )
     assert any("Low speed" in w for w in low["warnings"])
-    assert any("interpolated" in w for w in low["warnings"])
-    assert low["reliability"]["iso281_factor_a1"] == pytest.approx(0.82, abs=1e-4)
+    assert any("ISO 281:2007 continuous formula" in w for w in low["warnings"])
+    assert low["reliability"]["iso281_factor_a1"] == pytest.approx(0.8272, abs=0.001)
+
+    r995 = calc_bearing_life(
+        bearing_type="ball",
+        radial_load_kn=5.0,
+        speed_rpm=1000.0,
+        reliability_pct=99.5,
+        dynamic_rating_c_kn=50.0,
+    )
+    assert r995["reliability"]["iso281_factor_a1"] == pytest.approx(0.1746, abs=0.001)
 
     with pytest.raises(ValueError, match="Invalid bearing_type"):
         calc_bearing_life(bearing_type="magnetic", radial_load_kn=5.0, dynamic_rating_c_kn=30.0)
@@ -606,6 +716,31 @@ def test_gear_profile_shift_trinh_chat_worked_example_and_warnings() -> None:
     assert shifted["geometry_mm"]["working_center_distance_aw"] == pytest.approx(141.11, abs=0.03)
     assert shifted["profile_shift"]["tip_shortening_delta_y"] == pytest.approx(0.056, abs=0.005)
 
+    # QA regression (m1): shifted helical pair uses operating dw1 & working helix angle beta_w for mesh forces
+    sh_hel = calc_gear_geometry_forces(
+        module_n_mm=3.0,
+        z1=20,
+        z2=60,
+        helix_angle_deg=15.0,
+        x1=0.3,
+        x2=0.2,
+        torque1_nm=200.0,
+    )
+    g = sh_hel["geometry_mm"]
+    a_ref = g["reference_center_distance_a"]
+    aw = g["working_center_distance_aw"]
+    assert aw > a_ref
+    assert g["dw1"] == pytest.approx(g["d1"] * (aw / a_ref), abs=1e-3)
+    exp_beta_w_rad = math.atan((aw / a_ref) * math.tan(math.radians(15.0)))
+    assert sh_hel["angles_deg"]["working_helix_beta_w"] == pytest.approx(math.degrees(exp_beta_w_rad), abs=1e-3)
+    assert sh_hel["angles_deg"]["working_helix_beta_w"] > 15.0
+    exp_ft = 2.0 * 200.0 * 1000.0 / g["dw1"]
+    exp_fr = exp_ft * math.tan(math.radians(sh_hel["angles_deg"]["working_pressure_alpha_tw"]))
+    exp_fa = exp_ft * math.tan(exp_beta_w_rad)
+    assert sh_hel["mesh_forces"]["tangential_ft_n"] == pytest.approx(exp_ft, abs=0.1)
+    assert sh_hel["mesh_forces"]["radial_fr_n"] == pytest.approx(exp_fr, abs=0.1)
+    assert sh_hel["mesh_forces"]["axial_fa_n"] == pytest.approx(exp_fa, abs=0.1)
+
     # Undercut warning for unshifted z1=14 spur gear
     undercut = calc_gear_geometry_forces(module_n_mm=2.0, z1=14, z2=42)
     assert any("undercut" in w for w in undercut["warnings"])
@@ -677,6 +812,15 @@ def test_vbelt_drive_all_classical_profiles_golden(
 
 
 def test_vbelt_drive_warnings_and_validation() -> None:
+    # QA regression (M2): downward length snapping must never produce pulley collision (a_exact <= 0.5*(d1+d2))
+    no_collide = calc_vbelt_drive("A", d1_mm=125.0, d2_mm=400.0, speed1_rpm=1450.0, target_center_distance_mm=263.0)
+    assert no_collide["kinematics_and_geometry"]["standard_pitch_length_mm"] == pytest.approx(1500.0)
+    assert no_collide["kinematics_and_geometry"]["exact_center_distance_mm"] > 0.5 * (125.0 + 400.0)
+
+    # Exact pulley-touching target_center_distance_mm == 0.5*(d1+d2) must raise ValueError
+    with pytest.raises(ValueError, match="prevent pulley collision"):
+        calc_vbelt_drive("A", d1_mm=125.0, d2_mm=400.0, target_center_distance_mm=262.5)
+
     # d1 below d1_min (A profile requires d1_min=90 mm)
     small_d1 = calc_vbelt_drive("A", d1_mm=71.0, ratio=2.5, speed1_rpm=1450.0)
     assert small_d1["checks"]["d1_meets_minimum"] is False
@@ -849,6 +993,10 @@ def test_p2_mcp_stdio_all_27_tools_end_to_end() -> None:
                 "calc_vbelt_drive",
                 {"profile": "INVALID", "d1_mm": 125.0, "ratio": 2.0},
             )
+            c_fine_err = await session.call_tool(
+                "calc_bolted_joint",
+                {"thread_size": "M12x1.25", "property_class": "8.8"},
+            )
 
             return {
                 "tool_count": len(tools_res.tools),
@@ -859,6 +1007,7 @@ def test_p2_mcp_stdio_all_27_tools_end_to_end() -> None:
                 "gr": json.loads(c_gr.content[0].text),
                 "vb": json.loads(c_vb.content[0].text),
                 "err": (bool(c_err.is_error), c_err.content[0].text),
+                "fine_err": (bool(c_fine_err.is_error), c_fine_err.content[0].text),
             }
 
     out = asyncio.run(_exercise_p2_mcp())
@@ -881,3 +1030,5 @@ def test_p2_mcp_stdio_all_27_tools_end_to_end() -> None:
     assert out["vb"]["checks"]["wrap_angle_meets_120_deg"] is True
     assert out["err"][0] is True
     assert "Unknown V-belt profile" in out["err"][1]
+    assert out["fine_err"][0] is True
+    assert "Non-coarse / fine pitch" in out["fine_err"][1]

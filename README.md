@@ -5,7 +5,7 @@
 [![Python 3.13+](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![MCP 2.x](https://img.shields.io/badge/MCP-2.x-111827)](https://modelcontextprotocol.io/)
 [![Standards: TCVN · ISO GPS · ASME Y14.5-2018](https://img.shields.io/badge/Standards-TCVN%20%C2%B7%20ISO%20GPS%20%C2%B7%20ASME%20Y14.5--2018-0B5394)](#supported-standards--high-risk-code-traps)
-[![Tests: 427/427 Passing](https://img.shields.io/badge/Tests-427%2F427%20Passing-16A34A)](#verification--golden-benchmark)
+[![Tests: 450/450 Passing](https://img.shields.io/badge/Tests-450%2F450%20Passing-16A34A)](#verification--golden-benchmark)
 [![Lint: Ruff Clean](https://img.shields.io/badge/Lint-Ruff%20Clean-16A34A)](#verification--golden-benchmark)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4B5563)](pyproject.toml)
 
@@ -157,7 +157,7 @@ uv pip install -e ".[dev]"
 uv pip install -e ".[dev,cad]"
 ```
 
-The `[cad]` extra (`cadquery-ocp>=7.8`, `ezdxf>=1.4.0`, `matplotlib>=3.9.0`) is lazily imported — all 25 core & P0/P1/P2 mechanical design tools, CLI commands, and 414 non-CAD tests remain 100% functional without CAD packages installed.
+The `[cad]` extra (`cadquery-ocp>=7.8`, `ezdxf>=1.4.0`, `matplotlib>=3.9.0`) is lazily imported — all 25 core & P0/P1/P2 mechanical design tools, CLI commands, and 437 non-CAD tests remain 100% functional without CAD packages installed.
 
 Run tests and linter:
 
@@ -434,10 +434,10 @@ Copy or symlink `skill/mechanical-drawing-standards/` into your agent's skills d
 
 ## Verification & Golden Benchmark
 
-Every release is verified against a **427-test deterministic benchmark and integration suite** and `ruff` static analysis:
+Every release is verified against a **450-test deterministic benchmark and integration suite** and `ruff` static analysis:
 
 ```bash
-pytest -v          # 427 passed
+pytest -v          # 450 passed
 ruff check .       # All checks passed!
 ```
 
@@ -453,8 +453,8 @@ ruff check .       # All checks passed!
 | **3D STEP-to-2D CAD Pipeline (`[cad]`)** | 13 | OpenCASCADE STEP fixtures (L-bracket, 1:10 taper stepped shaft, flanged plate, stepped mounting block, coaxial counterbore), HLR projections, TCVN/ISO & ASME A3/A4 entity-level zero-collision audits (up to 4 stacked GD&T frames), 0-error DXF audit, SVG/PDF verification, invalid GD&T rejection, CLI & live MCP stdio CAD E2E |
 | **Stage 1 (P0) Mechanical Design Solvers** | 90 | Dimension chains (forward worst-case + RSS, inverse equal-IT & equal-tolerance), ISO metric coarse & fine threads (`ISO 965-1`, tap drills, `ISO 273`, `DIN 912`), `DIN 6885-A` parallel keys + live `ISO 286`, `ISO 492` bearing fits, standard tapers, materials, HCMUTE checklist, expanded bilingual FTS5 clauses, CLI & live MCP stdio E2E |
 | **Stage 2 (P1) Vietnamese Handbook Solvers** | 86 | Gearbox/machine joint fits (`H7/k6`, `H7/m6`, `H7/e8`, `H7/s6` + live `ISO 286`), `TCVN 2324` / `ISO 14` straight-sided splines (Light/Medium/Heavy), `TCVN 1067:1984` / `ISO 1328-1` cylindrical gear accuracy & tolerances (`F_p`, `F_r`, `f_pt`, `f_f`, `F_beta`, `j_nmin`, `±f_a`), Trịnh Chất T2 Table 18-1..18-7 cast housing sizing, 42-rule checklist, 57 bilingual FTS5 clauses, CLI & live MCP stdio E2E |
-| **Stage 3 (P2) Core Mechanical Design Solvers** | 89 | Shaft preliminary sizing & Shigley Marin/DE-Goodman/DE-ASME-Elliptic/Langer fatigue (incl. Shigley Ex. 6-3, 6-4, 7-1), ISO 898-1 bolted joints (`M5`–`M36`, `4.6`–`12.9`, preload/torque/separation), ISO 281 bearing life & `C_req` (incl. Shigley Ex. 11-1), cylindrical gear geometry/forces (`ISO 54`, Shigley Ex. 13-9, Trịnh Chất T1 profile shift), classical V-belt drives (`ISO 4184`, `Z/O..E`), 72 bilingual FTS5 clauses, CLI & live 27-tool MCP stdio E2E |
-| **Total** | **427** | **427/427 Passing · 0 Ruff Issues** |
+| **Stage 3 (P2) Core Mechanical Design Solvers** | 112 | Shaft preliminary sizing & Shigley Marin/DE-Goodman/DE-ASME-Elliptic/Langer fatigue (incl. Shigley Ex. 6-3, 6-4, 7-1 & `d=51 mm` `kb` boundary), ISO 898-1 bolted joints (`M5`–`M36`, `4.6`–`12.9`, coarse pitch validation, preload/torque/separation), ISO 281:2007 bearing life & `C_req` (`90–99.95%` Table 1 & Shigley Ex. 11-1), cylindrical gear geometry/forces (`ISO 54`, Shigley Ex. 13-9, shifted helical `beta_w`), classical V-belt drives (`ISO 4184`, `Z/O..E`, pulley clearance guard), 72 bilingual FTS5 clauses, CLI & live 27-tool MCP stdio E2E |
+| **Total** | **450** | **450/450 Passing · 0 Ruff Issues** |
 
 ---
 
@@ -510,7 +510,7 @@ mech-standards/
 │   ├── test_cad_step_pipeline.py              # 13 3D STEP-to-2D CAD pipeline, QA geometric audit & E2E tests
 │   ├── test_tkck_p0.py                        # 90 Stage 1 (P0) mechanical design solver, CLI & MCP E2E tests
 │   ├── test_tkck_p1.py                        # 86 Stage 2 (P1) handbook solver, checklist, FTS5, CLI & MCP tests
-│   └── test_tkck_p2.py                        # 89 Stage 3 (P2) shaft, bolt, bearing, gear, V-belt, FTS5, CLI & 27-tool MCP tests
+│   └── test_tkck_p2.py                        # 112 Stage 3 (P2) shaft, bolt, bearing, gear, V-belt, FTS5, CLI & 27-tool MCP tests
 ├── pyproject.toml
 └── README.md
 ```

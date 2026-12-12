@@ -474,7 +474,7 @@ def create_server() -> Any:
         dynamic_rating_c_kn: float | None = None,
         target_life_hours: float | None = None,
     ) -> dict[str, Any]:
-        """Deterministically compute rolling bearing equivalent dynamic load Q=(X*V*Fr+Y*Fa)*kt*kd, ISO 281 reliability factor a1 (90-99.9%), rating life L10/L10h/Lna/Lnah, and/or inverse required basic dynamic capacity C_req (ball p=3, roller p=10/3)."""
+        """Deterministically compute rolling bearing equivalent dynamic load Q=(X*V*Fr+Y*Fa)*kt*kd, ISO 281 reliability factor a1 (90-99.95%), rating life L10/L10h/Lna/Lnah, and/or inverse required basic dynamic capacity C_req (ball p=3, roller p=10/3)."""
         return _invoke_tool(
             _calc_bearing_life,
             bearing_type=bearing_type,

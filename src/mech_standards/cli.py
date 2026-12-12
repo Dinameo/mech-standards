@@ -231,7 +231,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_blife.add_argument("--V", dest="V", type=float, default=1.0, help="Rotation factor V (1.0 inner rotating, 1.2 outer rotating).")
     p_blife.add_argument("--kt", dest="kt", type=float, default=1.0, help="Temperature factor kt (default: 1.0).")
     p_blife.add_argument("--kd", dest="kd", type=float, default=1.0, help="Shock/load factor kd (default: 1.0).")
-    p_blife.add_argument("--reliability", dest="reliability_pct", type=float, default=90.0, help="Reliability in percent (90..99.9, default: 90).")
+    p_blife.add_argument("--reliability", dest="reliability_pct", type=float, default=90.0, help="Reliability in percent (90..99.95, default: 90).")
     p_blife.add_argument("--C", dest="dynamic_rating_c_kn", type=float, default=None, help="Bearing basic dynamic load rating C in kN.")
     p_blife.add_argument("--target-hours", dest="target_life_hours", type=float, default=None, help="Target rating life in hours (to solve C_req).")
 

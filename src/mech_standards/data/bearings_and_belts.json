@@ -27,10 +27,12 @@
       { "reliability_pct": 99.0,  "a1": 0.25 },
       { "reliability_pct": 99.2,  "a1": 0.22 },
       { "reliability_pct": 99.4,  "a1": 0.19 },
-      { "reliability_pct": 99.5,  "a1": 0.16 },
-      { "reliability_pct": 99.6,  "a1": 0.15 },
-      { "reliability_pct": 99.8,  "a1": 0.10 },
-      { "reliability_pct": 99.9,  "a1": 0.077 }
+      { "reliability_pct": 99.6,  "a1": 0.16 },
+      { "reliability_pct": 99.8,  "a1": 0.12 },
+      { "reliability_pct": 99.9,  "a1": 0.093 },
+      { "reliability_pct": 99.92, "a1": 0.087 },
+      { "reliability_pct": 99.94, "a1": 0.080 },
+      { "reliability_pct": 99.95, "a1": 0.077 }
     ],
     "shigley_weibull_params_manufacturer2": {
       "x0": 0.02,

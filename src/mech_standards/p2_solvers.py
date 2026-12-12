@@ -215,29 +215,47 @@ def _solve_min_diameter_for_criterion(
     sy_mpa: float,
     se_no_kb: float,
 ) -> float:
-    """Solve exact minimum diameter d_min (mm) satisfying n(d) >= target_n with live kb(d) via bisection."""
-    lo = 1.0
+    """Solve exact minimum diameter d_min (mm) satisfying n(d) >= target_n with live kb(d).
+
+    Handles the small Marin kb(d) step discontinuity at d = 51.0 mm by bisecting strictly
+    within the appropriate smooth branch ([1, 51] vs (51, hi]) and verifying that the
+    4-decimal rounded output satisfies n(d_out) >= target_n without oscillation.
+    """
+
+    def _n_at(d: float) -> float:
+        return _eval_shaft_fatigue_at_d(
+            d, ma_nmm, mm_nmm, ta_nmm, tm_nmm, kf, kfs, sut_mpa, sy_mpa, se_no_kb
+        )[criterion_key]
+
+    def _bisect(lo: float, hi: float) -> float:
+        for _ in range(64):
+            mid = 0.5 * (lo + hi)
+            if _n_at(mid) >= target_n:
+                hi = mid
+            else:
+                lo = mid
+        return hi
+
     hi = 500.0
-    while True:
-        ev_hi = _eval_shaft_fatigue_at_d(
-            hi, ma_nmm, mm_nmm, ta_nmm, tm_nmm, kf, kfs, sut_mpa, sy_mpa, se_no_kb
-        )
-        if ev_hi[criterion_key] >= target_n:
-            break
+    while _n_at(hi) < target_n:
         hi *= 2.0
         if hi > 1e5:
             raise ValueError("Unable to converge shaft diameter within 100 m; check load units (N*m).")
 
-    for _ in range(60):
-        mid = 0.5 * (lo + hi)
-        ev_mid = _eval_shaft_fatigue_at_d(
-            mid, ma_nmm, mm_nmm, ta_nmm, tm_nmm, kf, kfs, sut_mpa, sy_mpa, se_no_kb
-        )
-        if ev_mid[criterion_key] >= target_n:
-            hi = mid
-        else:
-            lo = mid
-    return hi
+    if _n_at(51.0) >= target_n:
+        d_raw = _bisect(1.0, 51.0)
+        d_out = math.ceil(d_raw * 1e4) / 1e4
+        # Guard against rounding across 51.0 onto the lower-kb branch
+        if d_out > 51.0 and _n_at(d_out) < target_n:
+            d_raw = _bisect(51.0 + 1e-9, hi)
+            d_out = math.ceil(d_raw * 1e4) / 1e4
+    else:
+        d_raw = _bisect(51.0 + 1e-9, hi)
+        d_out = math.ceil(d_raw * 1e4) / 1e4
+
+    while _n_at(d_out) < target_n:
+        d_out = round(d_out + 1e-4, 4)
+    return d_out
 
 
 def calc_shaft_design(
@@ -535,19 +553,36 @@ _JOINT_TYPE_MAP: dict[str, tuple[str, float]] = {
 }
 
 
-def _normalize_metric_bolt_size(thread_size: str) -> str:
-    s = thread_size.strip().upper().replace(" ", "")
-    if re.fullmatch(r"\d+(?:\.\d+)?", s):
-        s = f"M{s}"
-    m = re.fullmatch(r"M(\d+(?:\.\d+)?)(?:X\d+(?:\.\d+)?)?", s)
+_METRIC_BOLT_RE = re.compile(r"^M(\d+(?:\.\d+)?)(?:[xX](\d+(?:\.\d+)?))?$")
+
+
+def _parse_metric_coarse_bolt_size(thread_size: str, area_tbl: dict[str, Any]) -> str:
+    """Strictly parse ISO metric coarse thread size (e.g. 'M12' or 'M12x1.75') and reject fine-pitch mismatches."""
+    raw = thread_size.strip()
+    m = _METRIC_BOLT_RE.fullmatch(raw.upper())
     if not m:
         raise ValueError(
-            f"Invalid thread_size '{thread_size}'. Expected metric coarse size like 'M8', 'M10', 'M12', ..., 'M36'."
+            f"Invalid thread_size '{thread_size}'. Expected metric coarse designation like 'M8', 'M12', or 'M12x1.75'."
         )
-    # Strip trailing .0 if any (e.g. M12.0 -> M12)
     val = float(m.group(1))
     num_str = str(int(val)) if val.is_integer() else str(val)
-    return f"M{num_str}"
+    size_key = f"M{num_str}"
+    if size_key not in area_tbl:
+        raise ValueError(
+            f"Thread size '{size_key}' is outside the ISO 898-1 coarse range M5-M36. "
+            f"Supported sizes: {list(area_tbl.keys())}"
+        )
+    pitch_str = m.group(2)
+    if pitch_str is not None:
+        p_given = float(pitch_str)
+        p_coarse = float(area_tbl[size_key]["pitch_mm"])
+        if not math.isclose(p_given, p_coarse, rel_tol=0.0, abs_tol=1e-6):
+            raise ValueError(
+                f"Non-coarse / fine pitch '{raw}' is not supported by calc_bolted_joint: "
+                f"ISO 898-1 coarse-pitch series for {size_key} requires pitch {p_coarse:g} mm "
+                f"(At={area_tbl[size_key]['At_mm2']} mm^2); coarse tensile stress area is not substituted for fine pitch."
+            )
+    return size_key
 
 
 def calc_bolted_joint(
@@ -564,13 +599,8 @@ def calc_bolted_joint(
     data = _load_p2_json("fatigue_and_fasteners.json")
     warnings: list[str] = []
 
-    size_key = _normalize_metric_bolt_size(thread_size)
     area_tbl = data["metric_coarse_tensile_stress_area"]
-    if size_key not in area_tbl:
-        raise ValueError(
-            f"Thread size '{size_key}' is outside the ISO 898-1 coarse range M5-M36. "
-            f"Supported sizes: {list(area_tbl.keys())}"
-        )
+    size_key = _parse_metric_coarse_bolt_size(thread_size, area_tbl)
     thread_rec = area_tbl[size_key]
     d_mm = float(thread_rec["d_mm"])
     pitch_mm = float(thread_rec["pitch_mm"])
@@ -737,17 +767,17 @@ _BEARING_TYPE_MAP: dict[str, str] = {
 
 
 def _resolve_iso281_a1(reliability_pct: float, table: list[dict[str, float]]) -> tuple[float, bool]:
-    """Resolve ISO 281:2007 Table 1 reliability life factor a1 (exact match or piecewise interpolation)."""
-    if reliability_pct < 90.0 or reliability_pct > 99.9:
+    """Resolve ISO 281:2007 Table 1 reliability life factor a1 (exact table match or ISO 281:2007 continuous formula)."""
+    if reliability_pct < 90.0 or reliability_pct > 99.95:
         raise ValueError(
-            f"reliability_pct must be in [90.0, 99.9]% per ISO 281:2007 Table 1, got {reliability_pct}."
+            f"reliability_pct must be in [90.0, 99.95]% per ISO 281:2007 Table 1, got {reliability_pct}."
         )
     for row in table:
         if math.isclose(row["reliability_pct"], reliability_pct, rel_tol=0.0, abs_tol=1e-6):
             return float(row["a1"]), True
-    xs = [row["reliability_pct"] for row in table]
-    ys = [row["a1"] for row in table]
-    return _interp_linear(reliability_pct, xs, ys), False
+    # Exact ISO 281:2007 formula: a1 = 0.95 * (ln(100/R) / ln(100/90))^(2/3) + 0.05
+    a1_val = 0.95 * ((math.log(100.0 / reliability_pct) / math.log(100.0 / 90.0)) ** (2.0 / 3.0)) + 0.05
+    return a1_val, False
 
 
 def calc_bearing_life(
@@ -809,7 +839,7 @@ def calc_bearing_life(
     a1, a1_exact = _resolve_iso281_a1(float(reliability_pct), data["iso281_reliability_a1"])
     if not a1_exact:
         warnings.append(
-            f"Reliability {reliability_pct}% interpolated linearly from ISO 281:2007 Table 1 (a1={a1:.4f})."
+            f"Reliability {reliability_pct}% computed via ISO 281:2007 continuous formula (a1={a1:.4f})."
         )
     if n_rpm < 10.0:
         warnings.append(
@@ -1066,11 +1096,14 @@ def calc_gear_geometry_forces(
     if speed1_rpm is not None and float(speed1_rpm) <= 0.0:
         raise ValueError(f"speed1_rpm must be > 0, got {speed1_rpm}.")
 
+    # Working helix angle beta_w on operating pitch cylinder: tan(beta_w) = (aw/a)*tan(beta)
+    beta_w = math.atan((aw / a_std) * math.tan(beta))
+
     forces_res: dict[str, Any] | None = None
     if resolved_t1_nm is not None:
         ft_n = (2.0 * resolved_t1_nm * 1000.0) / dw1
         fr_n = ft_n * math.tan(alpha_tw)
-        fa_n = ft_n * math.tan(beta)
+        fa_n = ft_n * math.tan(beta_w)
         fn_n = math.sqrt(ft_n ** 2 + fr_n ** 2 + fa_n ** 2)
         forces_res = {
             "torque1_nm": round(resolved_t1_nm, 4),
@@ -1078,7 +1111,7 @@ def calc_gear_geometry_forces(
             "radial_fr_n": round(fr_n, 2),
             "axial_fa_n": round(fa_n, 2),
             "normal_fn_n": round(fn_n, 2),
-            "formula_note": "Ft = 2*T1_Nmm/dw1, Fr = Ft*tan(alpha_tw) [= Ft*tan(alpha_n)/cos(beta) unshifted], Fa = Ft*tan(beta)",
+            "formula_note": "Ft = 2*T1_Nmm/dw1, Fr = Ft*tan(alpha_tw), Fa = Ft*tan(beta_w) [tan(beta_w) = (aw/a)*tan(beta)]",
         }
 
     vel_ms: float | None = None
@@ -1098,6 +1131,7 @@ def calc_gear_geometry_forces(
         "actual_ratio_u": round(z2 / z1, 6),
         "angles_deg": {
             "helix_beta": beta_deg,
+            "working_helix_beta_w": round(math.degrees(beta_w), 4),
             "normal_pressure_alpha_n": alpha_n_deg,
             "transverse_pressure_alpha_t": round(alpha_t_deg, 4),
             "working_pressure_alpha_tw": round(math.degrees(alpha_tw), 4),
@@ -1252,17 +1286,22 @@ def calc_vbelt_drive(
     delta = 0.5 * abs(d2 - d1)
     l_theo = 2.0 * a_sb + 0.5 * math.pi * (d1 + d2) + ((d2 - d1) ** 2) / (4.0 * a_sb)
 
-    # Snap to nearest feasible standard pitch length in ISO 4184 series
+    # Snap to nearest physically feasible standard pitch length in ISO 4184 series:
+    # must have real discriminant (lambda^2 > 8*delta^2) AND no pulley collision (a_exact > 0.5*(d1+d2))
     std_lengths: list[float] = [float(x) for x in data["standard_pitch_lengths_mm"]]
-    # Feasible length must satisfy lambda^2 - 8*delta^2 >= 0 AND resulting a > 0.5*(d1+d2)
-    min_feasible_lam = max(math.sqrt(8.0) * delta + 1e-6, 0.0)
-    feasible_lengths = [
-        L for L in std_lengths
-        if (L - 0.5 * math.pi * (d1 + d2)) > min_feasible_lam
-    ]
+    min_clearance_a = 0.5 * (d1 + d2)
+    feasible_lengths: list[float] = []
+    for cand_l in std_lengths:
+        cand_lam = cand_l - 0.5 * math.pi * (d1 + d2)
+        cand_disc = (cand_lam ** 2) - 8.0 * (delta ** 2)
+        if cand_lam > 0.0 and cand_disc > 0.0:
+            cand_a = 0.25 * (cand_lam + math.sqrt(cand_disc))
+            if cand_a > min_clearance_a:
+                feasible_lengths.append(cand_l)
     if not feasible_lengths:
         raise ValueError(
-            f"Required belt length {l_theo:.1f} mm exceeds maximum tabulated ISO 4184 pitch length ({std_lengths[-1]:g} mm)."
+            f"No standard ISO 4184 pitch length (<= {std_lengths[-1]:g} mm) provides physical pulley clearance "
+            f"a > 0.5*(d1+d2) = {min_clearance_a:.2f} mm for d1={d1:g} mm, d2={d2:g} mm."
         )
     l_std = min(feasible_lengths, key=lambda L: abs(L - l_theo))
 
