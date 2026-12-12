@@ -574,7 +574,7 @@ def test_p0_mcp_stdio_all_18_tools_end_to_end() -> None:
             }
 
     out = asyncio.run(_exercise_p0_mcp())
-    assert out["tool_count"] == 27
+    assert out["tool_count"] == 30
     assert out["chain"]["closing_nominal_mm"] == pytest.approx(30.0)
     assert out["chain"]["worst_case"]["tolerance_mm"] == pytest.approx(0.16)
     assert out["thread"]["basic_pitch_d2_mm"] == pytest.approx(9.026)

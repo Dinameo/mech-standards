@@ -1,4 +1,4 @@
-"""MCP stdio server (`mech-standards-mcp`) exposing all 27 deterministic mechanical standards, design & CAD tools."""
+"""MCP stdio server (`mech-standards-mcp`) exposing all 30 deterministic mechanical standards, design, mechanism & CAD tools."""
 
 from __future__ import annotations
 
@@ -32,10 +32,16 @@ from mech_standards.engine import (
     calc_bonus_tolerance as _calc_bonus_tolerance,
 )
 from mech_standards.engine import (
+    calc_four_bar_linkage as _calc_four_bar_linkage,
+)
+from mech_standards.engine import (
     calc_gear_geometry_forces as _calc_gear_geometry_forces,
 )
 from mech_standards.engine import (
     calc_gearbox_housing_dims as _calc_gearbox_housing_dims,
+)
+from mech_standards.engine import (
+    calc_mechanism_kinematics as _calc_mechanism_kinematics,
 )
 from mech_standards.engine import (
     calc_shaft_design as _calc_shaft_design,
@@ -69,6 +75,9 @@ from mech_standards.engine import (
 )
 from mech_standards.engine import (
     lookup_material as _lookup_material,
+)
+from mech_standards.engine import (
+    lookup_mechanism as _lookup_mechanism,
 )
 from mech_standards.engine import (
     lookup_metric_thread as _lookup_metric_thread,
@@ -107,7 +116,7 @@ SERVER_INSTRUCTIONS = (
 
 
 def create_server() -> Any:
-    """Create and configure the mech-standards MCP server with all 27 tools, resources, and prompts."""
+    """Create and configure the mech-standards MCP server with all 30 tools, resources, and prompts."""
     server = _BaseMCPServer(
         name="mech-standards",
         version=__version__,
@@ -543,6 +552,86 @@ def create_server() -> Any:
             power_kw=power_kw,
             slip_factor=slip_factor,
             target_center_distance_mm=target_center_distance_mm,
+        )
+
+    @server.tool()
+    def lookup_mechanism(
+        mechanism_id: str | None = None,
+        query: str | None = None,
+        category: str | None = None,
+        input_motion: str | None = None,
+        output_motion: str | None = None,
+        motion_conversion: str | None = None,
+        limit: int = 10,
+    ) -> dict[str, Any]:
+        """Look up curated mechanical mechanisms from Neil Sclater's Sourcebook (39 mechanisms across 7 families: linkages, intermittent_motion, cams_and_followers, gears_and_drives, couplings_clutches_brakes, screws_and_linear, springs_and_flexures) by exact mechanism_id, strict motion/category filters, or bilingual EN/VI keyword query."""
+        return _invoke_tool(
+            _lookup_mechanism,
+            mechanism_id=mechanism_id,
+            query=query,
+            category=category,
+            input_motion=input_motion,
+            output_motion=output_motion,
+            motion_conversion=motion_conversion,
+            limit=limit,
+        )
+
+    @server.tool()
+    def calc_four_bar_linkage(
+        ground_mm: float,
+        input_link_mm: float,
+        coupler_mm: float,
+        output_link_mm: float,
+        crank_angle_deg: float | None = None,
+        assembly_mode: str = "open",
+    ) -> dict[str, Any]:
+        """Deterministically classify a planar four-bar linkage by Grashof's law (crank_rocker, double_crank_drag_link, double_rocker_grashof, rocker_crank, change_point, non_grashof_triple_rocker), compute extreme transmission angles (flagging mu_min < 40 deg or mu_max > 140 deg), and optionally solve exact open/crossed loop-closure kinematics."""
+        return _invoke_tool(
+            _calc_four_bar_linkage,
+            ground_mm=ground_mm,
+            input_link_mm=input_link_mm,
+            coupler_mm=coupler_mm,
+            output_link_mm=output_link_mm,
+            crank_angle_deg=crank_angle_deg,
+            assembly_mode=assembly_mode,
+        )
+
+    @server.tool()
+    def calc_mechanism_kinematics(
+        mechanism_type: str,
+        n_slots: int | None = None,
+        crank_radius_mm: float | None = None,
+        crank_rpm: float | None = None,
+        rod_length_mm: float | None = None,
+        crank_angle_deg: float = 0.0,
+        offset_mm: float = 0.0,
+        pitch_diameter_mm: float | None = None,
+        pitch_mm: float | None = None,
+        axial_load_n: float | None = None,
+        friction_coeff: float | None = None,
+        starts: int = 1,
+        thread_angle_deg: float = 30.0,
+        collar_friction_coeff: float = 0.0,
+        collar_diameter_mm: float | None = None,
+    ) -> dict[str, Any]:
+        """Deterministically solve kinematics and forces for classic mechanisms: 'geneva_external' (center distance, dwell/indexing ratios, exact peak angular velocity & acceleration), 'slider_crank' (inline/offset stroke, time ratio Q, exact displacement/velocity/acceleration), or 'power_screw' (trapezoidal/Acme/square raising & lowering torques, self-locking check, and efficiency)."""
+        return _invoke_tool(
+            _calc_mechanism_kinematics,
+            mechanism_type=mechanism_type,
+            n_slots=n_slots,
+            crank_radius_mm=crank_radius_mm,
+            crank_rpm=crank_rpm,
+            rod_length_mm=rod_length_mm,
+            crank_angle_deg=crank_angle_deg,
+            offset_mm=offset_mm,
+            pitch_diameter_mm=pitch_diameter_mm,
+            pitch_mm=pitch_mm,
+            axial_load_n=axial_load_n,
+            friction_coeff=friction_coeff,
+            starts=starts,
+            thread_angle_deg=thread_angle_deg,
+            collar_friction_coeff=collar_friction_coeff,
+            collar_diameter_mm=collar_diameter_mm,
         )
 
     @server.tool()

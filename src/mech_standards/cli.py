@@ -13,8 +13,10 @@ from mech_standards.engine import (
     calc_bearing_life,
     calc_bolted_joint,
     calc_bonus_tolerance,
+    calc_four_bar_linkage,
     calc_gear_geometry_forces,
     calc_gearbox_housing_dims,
+    calc_mechanism_kinematics,
     calc_shaft_design,
     calc_taper,
     calc_vbelt_drive,
@@ -26,6 +28,7 @@ from mech_standards.engine import (
     lookup_key_keyway,
     lookup_machine_joint_fit,
     lookup_material,
+    lookup_mechanism,
     lookup_metric_thread,
     lookup_spline_fit,
     lookup_standard_taper,
@@ -257,6 +260,40 @@ def build_parser() -> argparse.ArgumentParser:
     p_vbelt.add_argument("--power", dest="power_kw", type=float, default=None, help="Transmitted power P in kW.")
     p_vbelt.add_argument("--slip", dest="slip_factor", type=float, default=0.015, help="Elastic slip factor (default: 0.015).")
     p_vbelt.add_argument("--center-dist", dest="target_center_distance_mm", type=float, default=None, help="Optional target center distance a in mm.")
+
+    p_mech = sub.add_parser("mechanism", help="Look up curated Neil Sclater mechanical mechanisms by ID, filters, or EN/VI query.")
+    p_mech.add_argument("--id", dest="mechanism_id", default=None, help="Exact mechanism ID (e.g. external_geneva_wheel, crank_rocker).")
+    p_mech.add_argument("--query", default=None, help="Bilingual EN/VI keyword search query.")
+    p_mech.add_argument("--category", default=None, help="Filter by mechanism family (e.g. linkages, intermittent_motion).")
+    p_mech.add_argument("--input-motion", dest="input_motion", default=None, help="Filter by canonical input motion.")
+    p_mech.add_argument("--output-motion", dest="output_motion", default=None, help="Filter by canonical output motion.")
+    p_mech.add_argument("--conversion", dest="motion_conversion", default=None, help="Filter by motion_conversion tag (e.g. rotary_to_linear).")
+    p_mech.add_argument("--limit", type=int, default=10, help="Maximum mechanisms returned (1..100, default: 10).")
+
+    p_fourbar = sub.add_parser("four-bar", help="Classify planar four-bar linkage (Grashof), extreme transmission angles & loop-closure kinematics.")
+    p_fourbar.add_argument("--ground", dest="ground_mm", type=float, required=True, help="Ground link L1 (mm).")
+    p_fourbar.add_argument("--input", dest="input_link_mm", type=float, required=True, help="Input link L2 (mm).")
+    p_fourbar.add_argument("--coupler", dest="coupler_mm", type=float, required=True, help="Coupler link L3 (mm).")
+    p_fourbar.add_argument("--output", dest="output_link_mm", type=float, required=True, help="Output link L4 (mm).")
+    p_fourbar.add_argument("--angle", dest="crank_angle_deg", type=float, default=None, help="Optional input crank angle theta2 (deg) for loop-closure solve.")
+    p_fourbar.add_argument("--mode", dest="assembly_mode", default="open", choices=("open", "crossed"), help="Assembly mode (open or crossed; default: open).")
+
+    p_mkin = sub.add_parser("mech-kinematics", help="Deterministic kinematic & force solver for external Geneva wheel, slider-crank, or power screw.")
+    p_mkin.add_argument("mechanism_type", help="Mechanism type: geneva_external, slider_crank, or power_screw.")
+    p_mkin.add_argument("--n-slots", dest="n_slots", type=int, default=None, help="Geneva slot count n >= 3.")
+    p_mkin.add_argument("--crank-radius", dest="crank_radius_mm", type=float, default=None, help="Crank radius R (mm) for Geneva or slider-crank.")
+    p_mkin.add_argument("--rpm", dest="crank_rpm", type=float, default=None, help="Crank speed (rpm) for Geneva or slider-crank.")
+    p_mkin.add_argument("--rod-length", dest="rod_length_mm", type=float, default=None, help="Connecting rod length l (mm) for slider-crank.")
+    p_mkin.add_argument("--angle", dest="crank_angle_deg", type=float, default=0.0, help="Crank angle theta (deg) for slider-crank (default: 0).")
+    p_mkin.add_argument("--offset", dest="offset_mm", type=float, default=0.0, help="Slider offset e (mm) for offset slider-crank (default: 0).")
+    p_mkin.add_argument("--pitch-dia", dest="pitch_diameter_mm", type=float, default=None, help="Mean pitch diameter dm (mm) for power screw.")
+    p_mkin.add_argument("--pitch", dest="pitch_mm", type=float, default=None, help="Thread pitch p (mm) for power screw.")
+    p_mkin.add_argument("--load", dest="axial_load_n", type=float, default=None, help="Axial load F (N) for power screw.")
+    p_mkin.add_argument("--mu", dest="friction_coeff", type=float, default=None, help="Thread friction coefficient mu for power screw.")
+    p_mkin.add_argument("--starts", type=int, default=1, help="Number of thread starts (>= 1, default: 1).")
+    p_mkin.add_argument("--thread-angle", dest="thread_angle_deg", type=float, default=30.0, help="Included thread angle (deg: 0 square, 29 Acme, 30 ISO Tr; default: 30).")
+    p_mkin.add_argument("--collar-mu", dest="collar_friction_coeff", type=float, default=0.0, help="Collar friction coefficient (default: 0).")
+    p_mkin.add_argument("--collar-dia", dest="collar_diameter_mm", type=float, default=None, help="Mean collar diameter dc (mm).")
 
     p_step = sub.add_parser(
         "inspect-step",
@@ -500,6 +537,43 @@ def main(argv: list[str] | None = None) -> int:
                 power_kw=args.power_kw,
                 slip_factor=args.slip_factor,
                 target_center_distance_mm=args.target_center_distance_mm,
+            )
+        elif args.command == "mechanism":
+            res = lookup_mechanism(
+                mechanism_id=args.mechanism_id,
+                query=args.query,
+                category=args.category,
+                input_motion=args.input_motion,
+                output_motion=args.output_motion,
+                motion_conversion=args.motion_conversion,
+                limit=args.limit,
+            )
+        elif args.command == "four-bar":
+            res = calc_four_bar_linkage(
+                ground_mm=args.ground_mm,
+                input_link_mm=args.input_link_mm,
+                coupler_mm=args.coupler_mm,
+                output_link_mm=args.output_link_mm,
+                crank_angle_deg=args.crank_angle_deg,
+                assembly_mode=args.assembly_mode,
+            )
+        elif args.command == "mech-kinematics":
+            res = calc_mechanism_kinematics(
+                mechanism_type=args.mechanism_type,
+                n_slots=args.n_slots,
+                crank_radius_mm=args.crank_radius_mm,
+                crank_rpm=args.crank_rpm,
+                rod_length_mm=args.rod_length_mm,
+                crank_angle_deg=args.crank_angle_deg,
+                offset_mm=args.offset_mm,
+                pitch_diameter_mm=args.pitch_diameter_mm,
+                pitch_mm=args.pitch_mm,
+                axial_load_n=args.axial_load_n,
+                friction_coeff=args.friction_coeff,
+                starts=args.starts,
+                thread_angle_deg=args.thread_angle_deg,
+                collar_friction_coeff=args.collar_friction_coeff,
+                collar_diameter_mm=args.collar_diameter_mm,
             )
         elif args.command == "inspect-step":
             from mech_standards.cad import inspect_step_model

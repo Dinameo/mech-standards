@@ -1,0 +1,1400 @@
+{
+  "metadata": {
+    "title": "Curated Mechanical Mechanisms and Devices Catalog (EN / VI)",
+    "source": "Neil Sclater, Mechanisms and Mechanical Devices Sourcebook, 5th Edition (McGraw-Hill, 2011)",
+    "schema_version": "1.0",
+    "categories": [
+      "linkages",
+      "intermittent_motion",
+      "cams_and_followers",
+      "gears_and_drives",
+      "couplings_clutches_brakes",
+      "screws_and_linear",
+      "springs_and_flexures"
+    ],
+    "notes": "Synthesized engineering taxonomy, governing kinematic relations, design cautions, and bilingual summaries across 7 mechanism families."
+  },
+  "mechanisms": [
+    {
+      "id": "crank_rocker",
+      "name_en": "Crank-Rocker Four-Bar Linkage",
+      "name_vi": "Cơ cấu bốn khâu bản lề tay quay - cần lắc",
+      "category": "linkages",
+      "input_motion": "continuous_rotary",
+      "output_motion": "oscillating_rotary",
+      "motion_conversion": [
+        "rotary_to_oscillating",
+        "quick_return"
+      ],
+      "summary_en": "Grashof four-bar linkage where the shortest link is the input crank capable of full 360-degree rotation while the opposite link oscillates through a bounded swing angle.",
+      "summary_vi": "Cơ cấu bốn khâu bản lề thỏa điều kiện Grashof với khâu ngắn nhất làm tay quay chủ động quay trọn 360 độ, dẫn động cần lắc bị động dao động qua lại trong một góc lắc giới hạn.",
+      "governing_relations": [
+        "Grashof criterion: s + l < p + q with shortest link s = input crank L2",
+        "Extreme transmission angles at inline crank positions: cos(mu) = (L3^2 + L4^2 - (L1 +/- L2)^2) / (2 * L3 * L4)",
+        "Recommended transmission angle bounds: 40 deg <= mu <= 140 deg"
+      ],
+      "pros": [
+        "Simple revolute-joint construction with high load capacity and low manufacturing cost",
+        "Continuous unidirectional motor input produces smooth sinusoidal-like rocking output",
+        "Can be synthesized for unequal advance/return time ratios (quick-return action)"
+      ],
+      "cons": [
+        "Output velocity profile is non-uniform and sensitive to link-length tolerances",
+        "Poor force transmission and binding risk if minimum transmission angle drops below 40 deg"
+      ],
+      "design_cautions": [
+        "Keep minimum transmission angle mu_min >= 40 deg (and mu_max <= 140 deg) for smooth high-speed operation",
+        "Verify pivot clearances and link-plane offsets so coupler and crank do not collide during full rotation"
+      ],
+      "typical_applications": [
+        "Windshield wiper drives",
+        "Reciprocating pumps and agitators",
+        "Conveyor indexing rockers and sewing-machine needle drives"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Linkages, p. 7) & Ch. 5 (Four-Bar Linkages & Crank-and-Rocker Optimum Force Transmission, pp. 90, 121-123)"
+    },
+    {
+      "id": "double_crank_drag_link",
+      "name_en": "Double-Crank (Drag-Link) Four-Bar Linkage",
+      "name_vi": "Cơ cấu bốn khâu hai tay quay (Drag-Link)",
+      "category": "linkages",
+      "input_motion": "continuous_rotary",
+      "output_motion": "continuous_rotary",
+      "motion_conversion": [
+        "rotary_to_rotary",
+        "quick_return"
+      ],
+      "summary_en": "Grashof four-bar linkage with the shortest link fixed as the ground frame so both input and output links rotate continuously through 360 degrees at periodically varying angular velocity ratio.",
+      "summary_vi": "Cơ cấu bốn khâu Grashof cố định khâu ngắn nhất làm giá, giúp cả hai tay quay chủ động và bị động cùng quay trọn 360 độ với tỷ số vận tốc góc biến thiên theo chu kỳ.",
+      "governing_relations": [
+        "Grashof criterion: s + l < p + q with shortest link s = ground link L1",
+        "Extreme transmission angles: cos(mu) = (L3^2 + L4^2 - (L1 +/- L2)^2) / (2 * L3 * L4)"
+      ],
+      "pros": [
+        "Converts constant-speed rotary input into non-uniform continuous rotation without noncircular gears",
+        "Frequently paired in series with a slider-crank to create compact quick-return presses"
+      ],
+      "cons": [
+        "Short ground spacing requires careful bearing and crank-plane layout to avoid physical interference",
+        "High cyclic torque fluctuation at extreme velocity ratios"
+      ],
+      "design_cautions": [
+        "Check both extreme transmission angles (mu_min >= 40 deg) and shaft inertia torque spikes",
+        "Use stepped crank planes or overhung pins so both rotating cranks clear the fixed bearings"
+      ],
+      "typical_applications": [
+        "Drag-link quick-return drives for shapers and packaging machines",
+        "Non-uniform rotary feeders and printing-press register drives"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Simple Planar Linkages, p. 6) & Ch. 5 (Four-Bar Linkages, pp. 90-91)"
+    },
+    {
+      "id": "double_rocker",
+      "name_en": "Double-Rocker Four-Bar Linkage",
+      "name_vi": "Cơ cấu bốn khâu hai cần lắc",
+      "category": "linkages",
+      "input_motion": "oscillating_rotary",
+      "output_motion": "oscillating_rotary",
+      "motion_conversion": [
+        "rotary_to_oscillating"
+      ],
+      "summary_en": "Four-bar linkage where neither grounded link can complete a full 360-degree revolution; occurs either as a Grashof coupler-shortest inversion or a non-Grashof triple rocker.",
+      "summary_vi": "Cơ cấu bốn khâu bản lề trong đó cả hai khâu nối giá chỉ lắc qua lại mà không quay trọn vòng; xảy ra khi khâu thanh truyền ngắn nhất (Grashof) hoặc khi cơ cấu không thỏa Grashof.",
+      "governing_relations": [
+        "Grashof double-rocker: s + l < p + q with s = coupler L3 (coupler revolves 360 deg relative to ground)",
+        "Non-Grashof triple-rocker: s + l > p + q (all grounded links rock between limit angles)"
+      ],
+      "pros": [
+        "Provides precise angular motion coordination and Ackerman-type steering geometry",
+        "Compact envelope when only limited angular travel is needed"
+      ],
+      "cons": [
+        "Cannot be driven directly by a continuously rotating motor without an oscillating actuator",
+        "Limit positions create dead-center singularities that must be stopped mechanically"
+      ],
+      "design_cautions": [
+        "Install positive end stops well inside geometric dead-center limits to prevent branch inversion",
+        "Verify coupler reachability |L3 - L4| <= BD <= L3 + L4 across the entire operating stroke"
+      ],
+      "typical_applications": [
+        "Automotive Ackermann steering trapezoids",
+        "Vehicle suspension linkages and prosthetic knee joints",
+        "Oscillating valve and damper linkages"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 5 (Four-Bar Linkages for Angular Motion, pp. 90, 124)"
+    },
+    {
+      "id": "slider_crank",
+      "name_en": "Inline Slider-Crank Mechanism",
+      "name_vi": "Cơ cấu tay quay - con trượt chính tâm",
+      "category": "linkages",
+      "input_motion": "continuous_rotary",
+      "output_motion": "linear_reciprocating",
+      "motion_conversion": [
+        "rotary_to_linear",
+        "linear_to_rotary"
+      ],
+      "summary_en": "Fundamental planar linkage whose slider axis passes through the crank center, converting continuous rotation into symmetric reciprocating translation (or vice versa) with stroke S = 2r.",
+      "summary_vi": "Cơ cấu phẳng cơ bản có đường tâm trượt đi qua tâm quay trục khuỷu, biến chuyển động quay liên tục thành tịnh tiến khứ hồi đối xứng (hoặc ngược lại) với hành trình S = 2r.",
+      "governing_relations": [
+        "Rotatability condition: rod length l > crank radius r",
+        "Stroke S = 2 * r; time ratio Q = 1.0 (symmetric forward and return strokes)",
+        "Displacement x(theta) = r*cos(theta) + sqrt(l^2 - r^2*sin^2(theta))",
+        "Peak acceleration at TDC: a_max = -r * omega^2 * (1 + r/l)"
+      ],
+      "pros": [
+        "Bidirectional operation (rotary-to-linear in pumps/presses and linear-to-rotary in engines)",
+        "High thrust load capacity and rugged pin-and-guide construction"
+      ],
+      "cons": [
+        "Secondary harmonic inertia forces increase sharply when rod ratio lambda = r/l is large",
+        "Lateral side thrust on the slider guideway causes friction and wear"
+      ],
+      "design_cautions": [
+        "Keep connecting-rod ratio lambda = r/l <= 0.30 (l/r >= 3.3) to limit side thrust and secondary shaking forces",
+        "Provide adequate slider length-to-width ratio and lubrication to prevent guideway binding"
+      ],
+      "typical_applications": [
+        "Internal combustion engines and reciprocating compressors",
+        "Mechanical stamping presses and piston pumps"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Rotary/Linear Linkages, p. 8) & Ch. 5 (Design of Slider-Crank Mechanisms, p. 129)"
+    },
+    {
+      "id": "offset_slider_crank",
+      "name_en": "Offset Slider-Crank Mechanism",
+      "name_vi": "Cơ cấu tay quay - con trượt lệch tâm",
+      "category": "linkages",
+      "input_motion": "continuous_rotary",
+      "output_motion": "linear_reciprocating",
+      "motion_conversion": [
+        "rotary_to_linear",
+        "quick_return"
+      ],
+      "summary_en": "Slider-crank whose linear slide axis is offset by eccentricity e from the crank center, producing stroke S > 2r, unequal forward/return times (Q > 1), and reduced side thrust during the working stroke.",
+      "summary_vi": "Cơ cấu tay quay - con trượt có đường tâm trượt lệch một đoạn e so với tâm quay, tạo hành trình S > 2r, thời gian đi/về khác nhau (Q > 1) và giảm áp lực ngang ở hành trình làm việc.",
+      "governing_relations": [
+        "Rotatability condition: l > r + |e|",
+        "Stroke S = sqrt((l + r)^2 - e^2) - sqrt((l - r)^2 - e^2) > 2*r",
+        "Time ratio Q = (180 + |gamma2 - gamma1|) / (180 - |gamma2 - gamma1|), gamma1 = asin(e/(l+r)), gamma2 = asin(e/(l-r))"
+      ],
+      "pros": [
+        "Reduces connecting-rod obliquity and piston side friction during the power/working stroke",
+        "Achieves built-in quick-return action without additional links"
+      ],
+      "cons": [
+        "Increases rod obliquity and lateral thrust on the unloaded return stroke",
+        "More complex kinematic balancing than an inline slider-crank"
+      ],
+      "design_cautions": [
+        "Choose offset direction to align the smaller rod angle with the high-load working stroke",
+        "Maintain generous safety margin on l > r + |e| so transmission angle stays acceptable near retracted dead center"
+      ],
+      "typical_applications": [
+        "Low-friction offset-crankshaft engines",
+        "Power hacksaws, compact shapers, and reciprocating feeders"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 5 (Design of Slider-Crank Mechanisms, p. 129) & Ch. 13 (Rotary-to-Reciprocating Mechanisms, pp. 328-333)"
+    },
+    {
+      "id": "scotch_yoke",
+      "name_en": "Scotch Yoke Mechanism",
+      "name_vi": "Cơ cấu sin (Scotch Yoke)",
+      "category": "linkages",
+      "input_motion": "continuous_rotary",
+      "output_motion": "linear_reciprocating",
+      "motion_conversion": [
+        "rotary_to_linear",
+        "linear_to_rotary"
+      ],
+      "summary_en": "Slotted crosshead driven by a rotating crank pin that generates exact simple harmonic linear motion free of higher-order acceleration harmonics.",
+      "summary_vi": "Cơ cấu rãnh trượt ngang dẫn động bởi chốt tay quay tạo chuyển động tịnh tiến điều hòa thuần túy dạng sin/cos không chứa hài bậc cao.",
+      "governing_relations": [
+        "Exact harmonic displacement: x(theta) = r * cos(theta), stroke S = 2 * r",
+        "Exact velocity: v(theta) = -r * omega * sin(theta)",
+        "Exact acceleration: a(theta) = -r * omega^2 * cos(theta)"
+      ],
+      "pros": [
+        "Pure sinusoidal motion with zero secondary harmonic vibration",
+        "Shorter axial length than a slider-crank because no connecting rod is required",
+        "High torque output near valve closed/open end positions in pneumatic actuators"
+      ],
+      "cons": [
+        "High contact pressure and sliding wear between crank pin/block and yoke slot",
+        "Requires dual linear guide bushings to resist overturning moment on the yoke"
+      ],
+      "design_cautions": [
+        "Use hardened roller followers or bronze slide blocks in the yoke slot to minimize scuffing",
+        "Ensure linear guide bearings are spaced widely enough to prevent stick-slip jamming under offset loads"
+      ],
+      "typical_applications": [
+        "Quarter-turn pneumatic/hydraulic control-valve actuators",
+        "Reciprocating saws, sine-wave test shakers, and compact piston pumps"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Rotary/Linear Linkages, p. 8) & Ch. 13 (Rotary-to-Reciprocating Mechanisms, p. 328)"
+    },
+    {
+      "id": "whitworth_quick_return",
+      "name_en": "Whitworth Quick-Return Mechanism",
+      "name_vi": "Cơ cấu cu-lít hồi tốc Whitworth",
+      "category": "linkages",
+      "input_motion": "continuous_rotary",
+      "output_motion": "linear_reciprocating",
+      "motion_conversion": [
+        "rotary_to_linear",
+        "quick_return"
+      ],
+      "summary_en": "Inversion of the slider-crank using a rotating slotted bar pivoted eccentric to the drive crank so the cutting stroke runs slowly and steadily while the idle return stroke executes rapidly.",
+      "summary_vi": "Cơ cấu đảo ngược của tay quay - con trượt dùng thanh cu-lít có rãnh quay quanh tâm lệch, giúp hành trình cắt diễn ra chậm đều và hành trình chạy không hồi tốc.",
+      "governing_relations": [
+        "Time ratio Q = alpha_advance / alpha_return = (180 + 2*beta) / (180 - 2*beta) > 1",
+        "cos(alpha_return / 2) = fixed_center_distance / crank_radius (for crank-shaper inversion)"
+      ],
+      "pros": [
+        "Significantly reduces non-productive return time on reciprocating machine tools",
+        "Provides nearly uniform cutting speed over the middle portion of the working stroke"
+      ],
+      "cons": [
+        "High inertial shock during fast return reversal limits maximum operating rpm",
+        "Sliding block inside slotted arm suffers wear and requires continuous lubrication"
+      ],
+      "design_cautions": [
+        "Balance rotating slotted bar and keep time ratio Q typically in 1.4-2.2 to avoid excessive return inertia forces",
+        "Provide hardened replaceable wear strips inside the slotted link"
+      ],
+      "typical_applications": [
+        "Horizontal metalworking shapers and vertical slotters",
+        "Reciprocating power saws and specialized packaging pushers"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Specialized Mechanisms, p. 9) & Ch. 5 (Linkages for Accelerating and Decelerating Linear Motions, pp. 99-100)"
+    },
+    {
+      "id": "watt_straight_line",
+      "name_en": "Watt Approximate Straight-Line Linkage",
+      "name_vi": "Cơ cấu vẽ đường thẳng gần đúng Watt",
+      "category": "linkages",
+      "input_motion": "oscillating_rotary",
+      "output_motion": "straight_line",
+      "motion_conversion": [
+        "rotary_to_straight_line"
+      ],
+      "summary_en": "Compact four-bar linkage where the coupler midpoint traces a figure-eight lemniscate whose central crossing segment is closely linear over moderate travel.",
+      "summary_vi": "Cơ cấu bốn khâu nhỏ gọn có trung điểm thanh truyền vạch đường cong số tám với đoạn trung tâm xấp xỉ rất sát đường thẳng trong phạm vi hành trình vừa phải.",
+      "governing_relations": [
+        "Equal-arm symmetry: L2 = L4, coupler tracer at midpoint (or proportional split a/b = L4/L2 for unequal rockers)",
+        "Zero lateral error at center position; small cubic deviation over central stroke"
+      ],
+      "pros": [
+        "Eliminates sliding linear guides using only four frictionless revolute pivots",
+        "Extremely compact and robust for guiding heavy axles or steam-engine pistons"
+      ],
+      "cons": [
+        "Straight-line accuracy holds only over a limited central portion of the rocker swing",
+        "Diverges sharply into curved arcs near stroke extremes"
+      ],
+      "design_cautions": [
+        "Restrict angular swing of rockers so lateral straightness deviation remains within functional clearance",
+        "Check pivot stiffness under transverse loads in suspension applications"
+      ],
+      "typical_applications": [
+        "Automotive rear-axle lateral location (Watt's linkage)",
+        "Guided actuator rods and vibration-isolated stages"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Straight-Line Generators, p. 7) & Ch. 5 (Five Linkages for Straight-Line Motion, p. 95)"
+    },
+    {
+      "id": "chebyshev_straight_line",
+      "name_en": "Chebyshev Approximate Straight-Line Linkage",
+      "name_vi": "Cơ cấu vẽ đường thẳng gần đúng Chebyshev",
+      "category": "linkages",
+      "input_motion": "oscillating_rotary",
+      "output_motion": "straight_line",
+      "motion_conversion": [
+        "rotary_to_straight_line"
+      ],
+      "summary_en": "Crossed symmetric four-bar linkage proportioned as L1 : L2 : L3 : L4 = 2.0 : 2.5 : 1.0 : 2.5 whose coupler midpoint moves along a remarkably flat horizontal line parallel to the ground frame.",
+      "summary_vi": "Cơ cấu bốn khâu đối xứng chéo với tỷ lệ chuẩn L1 : L2 : L3 : L4 = 2.0 : 2.5 : 1.0 : 2.5, trong đó trung điểm thanh truyền dịch chuyển gần như thẳng ngang song song với giá.",
+      "governing_relations": [
+        "Canonical Chebyshev proportions: ground L1 = 2*a, rockers L2 = L4 = 2.5*a, coupler L3 = a",
+        "Midpoint tracer height y approx 2*a across horizontal span ~ 2*a"
+      ],
+      "pros": [
+        "High straightness accuracy over a wider span than Watt's linkage with only 4 links",
+        "Easily converted to a continuously driven walking or feeding path via cognate linkages (Chebyshev lambda)"
+      ],
+      "cons": [
+        "Crossed rockers must be offset in parallel planes to avoid physical collision",
+        "Still an approximate straight line rather than mathematically exact"
+      ],
+      "design_cautions": [
+        "Offset the two equal rockers onto adjacent axial planes with adequate clearance",
+        "Check coupler velocity uniformity when using the linkage for continuous web or part transport"
+      ],
+      "typical_applications": [
+        "Robotic walking legs (Chebyshev lambda mechanism)",
+        "Material transport arms and frictionless straight-line guides"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Straight-Line Generators, p. 8) & Ch. 5 (Five Linkages for Straight-Line Motion, pp. 95-96)"
+    },
+    {
+      "id": "peaucellier_lipkin_straight_line",
+      "name_en": "Peaucellier-Lipkin Exact Straight-Line Linkage",
+      "name_vi": "Cơ cấu vẽ đường thẳng chính xác Peaucellier-Lipkin",
+      "category": "linkages",
+      "input_motion": "oscillating_rotary",
+      "output_motion": "straight_line",
+      "motion_conversion": [
+        "rotary_to_straight_line"
+      ],
+      "summary_en": "Eight-bar planar inversor linkage that geometrically transforms circular motion into a mathematically exact straight line using only revolute pin joints.",
+      "summary_vi": "Cơ cấu tám khâu thực hiện phép nghịch đảo hình học biến chuyển động tròn thành đường thẳng chính xác tuyệt đối về mặt toán học mà chỉ dùng khớp bản lề.",
+      "governing_relations": [
+        "Inversion identity: OA * OB = L_long^2 - L_rhombus^2 = constant",
+        "Exact straight line requires fixed pivot spacing L_ground = input crank length L_crank"
+      ],
+      "pros": [
+        "Mathematically exact straight-line output over its entire kinematic range with zero sliding friction",
+        "Can also generate exact circular arcs of any desired large radius by slightly changing ground spacing"
+      ],
+      "cons": [
+        "Requires 7 moving links and 6 pin joints, increasing joint backlash and structural compliance",
+        "Bulky footprint relative to total straight-line stroke"
+      ],
+      "design_cautions": [
+        "Minimize pin clearance with preloaded instrument bearings or flexure pivots to preserve theoretical straightness",
+        "Maintain strict link-length symmetry across the four-bar rhombus and two long driver bars"
+      ],
+      "typical_applications": [
+        "Precision optical/metrology stages where sliding ways are unacceptable",
+        "Cleanroom and vacuum-compatible exact linear guidance"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Straight-Line Generators, pp. 7-8) & Ch. 5 (Five Linkages for Straight-Line Motion, p. 95)"
+    },
+    {
+      "id": "pantograph",
+      "name_en": "Pantograph Scaling & Parallel-Motion Linkage",
+      "name_vi": "Cơ cấu hình bình hành phóng đại Pantograph",
+      "category": "linkages",
+      "input_motion": "rotary_or_linear",
+      "output_motion": "scaled_planar_path",
+      "motion_conversion": [
+        "path_scaling",
+        "rotary_to_straight_line"
+      ],
+      "summary_en": "Parallelogram linkage with collinear fixed pivot, input tracer, and output point that reproduces any planar path at an exact constant scale factor.",
+      "summary_vi": "Cơ cấu hình bình hành có tâm cố định, điểm dẫn và điểm chép nằm thẳng hàng, sao chép chính xác mọi quỹ đạo phẳng theo tỷ lệ phóng đại hoặc thu nhỏ không đổi.",
+      "governing_relations": [
+        "Collinearity condition: fixed pivot O, tracer P, and output Q remain collinear at all positions",
+        "Exact scaling ratio: OQ / OP = k = constant"
+      ],
+      "pros": [
+        "Exact geometric scaling of arbitrary 2D curves with constant magnification ratio",
+        "Maintains constant orientation of carried platforms in parallel-motion variants"
+      ],
+      "cons": [
+        "Joint play is magnified by the scale ratio k when amplifying motion",
+        "Structural stiffness drops rapidly at full extension"
+      ],
+      "design_cautions": [
+        "Enforce tight hole-center tolerances on opposite parallelogram bars to prevent kinematic binding",
+        "Use stiff box-section links and preloaded pivots for engraving or micro-positioning applications"
+      ],
+      "typical_applications": [
+        "Engraving and profile-milling copy machines",
+        "Electric locomotive overhead current collectors",
+        "Scissor lifts and precision micro-manipulators"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Parallel-Motion Linkage, p. 6) & Ch. 5 (Six Expanding and Contracting Linkages & Four Parallel-Link Mechanisms, pp. 97, 103)"
+    },
+    {
+      "id": "toggle_clamp_linkage",
+      "name_en": "Toggle Clamp & Force-Amplifying Linkage",
+      "name_vi": "Cơ cấu kẹp khớp khuỷu khuếch đại lực (Toggle)",
+      "category": "linkages",
+      "input_motion": "oscillating_rotary",
+      "output_motion": "high_clamping_force",
+      "motion_conversion": [
+        "force_amplification",
+        "rotary_to_linear"
+      ],
+      "summary_en": "Two-link elbow mechanism approaching collinearity (alpha -> 0) to generate extremely high mechanical advantage and optional over-center self-locking clamping.",
+      "summary_vi": "Cơ cấu khớp khuỷu gồm hai thanh tiến gần vị trí duỗi thẳng (góc alpha -> 0) tạo hệ số khuếch đại lực rất lớn và khả năng tự khóa khi vượt điểm chết.",
+      "governing_relations": [
+        "Ideal force amplification: F_out / F_in = 1 / (2 * tan(alpha)) -> infinity as alpha -> 0",
+        "Over-center locking occurs when knee joint passes slightly beyond collinear dead center against a positive stop"
+      ],
+      "pros": [
+        "Delivers enormous clamping or crushing force from modest manual or pneumatic effort",
+        "Positive over-center mechanical lock holds full load even if power or air supply fails"
+      ],
+      "cons": [
+        "Clamping force is acutely sensitive to workpiece thickness variations near dead center",
+        "Severe pin bearing stresses and structural buckling risk if over-tightened"
+      ],
+      "design_cautions": [
+        "Incorporate an adjustable elastomeric/screw spindle or calibrated compliance to limit peak clamping force",
+        "Verify pin shear, bearing pressure, and column buckling of the straightened toggle links"
+      ],
+      "typical_applications": [
+        "Workholding toggle clamps and welding fixtures",
+        "Injection-molding platens, rock crushers, and coining presses"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 5 (Thirteen Different Toggle Linkage Applications, pp. 116-117) & Ch. 9 (Toggle and Trigger Devices, pp. 238-245)"
+    },
+    {
+      "id": "external_geneva_wheel",
+      "name_en": "External Geneva Wheel Indexing Drive",
+      "name_vi": "Cơ cấu Man ngoài (Đĩa Geneva ngoài)",
+      "category": "intermittent_motion",
+      "input_motion": "continuous_rotary",
+      "output_motion": "intermittent_rotary",
+      "motion_conversion": [
+        "rotary_to_intermittent_rotary"
+      ],
+      "summary_en": "Intermittent indexing mechanism in which a continuously rotating crank pin enters radial slots on an external slotted wheel, producing discrete 360/n-degree steps separated by locked dwells exceeding 180 degrees.",
+      "summary_vi": "Cơ cấu chuyển động gián đoạn dùng chốt tay quay liên tục ăn khớp vào rãnh hướng tâm của đĩa Man ngoài, tạo góc quay định vị 360/n độ xen kẽ thời gian dừng khóa lớn hơn 180 độ.",
+      "governing_relations": [
+        "Half-angle beta0 = pi / n (n >= 3); center distance C = R / sin(beta0); wheel radius R_w = R * cot(beta0)",
+        "Indexing ratio = 1/2 - 1/n; dwell ratio = 1/2 + 1/n (dwell always > 50% of cycle)",
+        "Peak wheel velocity: omega_2max = omega_1 * sin(beta0) / (1 - sin(beta0)); entry acceleration alpha_entry = omega_1^2 * tan(beta0)"
+      ],
+      "pros": [
+        "Simple, rugged, positive locking during dwell via concentric crescent locking disc",
+        "Zero entry/exit velocity shock because pin enters and leaves slots tangentially"
+      ],
+      "cons": [
+        "Finite entry/exit acceleration step causes jerk and inertial impact at high speeds",
+        "Fixed dwell-to-index ratio determined solely by slot count n; n = 3 has severe shock"
+      ],
+      "design_cautions": [
+        "Avoid n = 3 except at very low speeds because peak acceleration reaches ~31.4 * omega_1^2",
+        "Include a hardened roller on the drive pin and a matching locking crescent to hold the wheel rigidly during dwell"
+      ],
+      "typical_applications": [
+        "Rotary indexing tables and packaging carousels",
+        "Film projectors, tool changers, and mechanical counters"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Specialized Mechanisms, p. 9) & Ch. 7 (Twenty Geneva Drives & Kinematics of External Geneva Wheels, pp. 192-200)"
+    },
+    {
+      "id": "internal_geneva_wheel",
+      "name_en": "Internal Geneva Wheel Indexing Drive",
+      "name_vi": "Cơ cấu Man trong (Đĩa Geneva trong)",
+      "category": "intermittent_motion",
+      "input_motion": "continuous_rotary",
+      "output_motion": "intermittent_rotary",
+      "motion_conversion": [
+        "rotary_to_intermittent_rotary"
+      ],
+      "summary_en": "Geneva mechanism whose driving crank rotates inside the slotted wheel envelope, delivering indexing motion periods longer than 180 degrees (dwell < 50%) and much lower peak acceleration than external Genevas.",
+      "summary_vi": "Cơ cấu Man có tay quay chủ động nằm bên trong vòng đĩa rãnh, cho thời gian chuyển động lớn hơn 180 độ (thời gian dừng < 50%) và gia tốc góc cực đại thấp hơn nhiều so với Man ngoài.",
+      "governing_relations": [
+        "Center distance C = R / sin(pi / n) with crank operating on the far arc",
+        "Indexing ratio = 1/2 + 1/n (> 0.5); dwell ratio = 1/2 - 1/n (< 0.5)",
+        "Peak wheel velocity: omega_2max = omega_1 * sin(beta0) / (1 + sin(beta0)); peak acceleration occurs at entry/exit"
+      ],
+      "pros": [
+        "Dramatically lower peak angular velocity and acceleration than external Geneva for the same slot count",
+        "Same-direction rotation of input crank and output wheel"
+      ],
+      "cons": [
+        "Overhung cantilevered drive shaft required because crank enters from inside the wheel",
+        "Dwell period is always less than 180 degrees, limiting process time at stationary stations"
+      ],
+      "design_cautions": [
+        "Design stiff overhung crank bearings to resist bending moments from cantilevered pin loads",
+        "Use n >= 4 (n = 3 has very short 60 deg dwell and tight internal clearance)"
+      ],
+      "typical_applications": [
+        "High-inertia rotary indexing drums requiring gentle acceleration",
+        "Compact intermittent-feed assemblies where long motion time is preferred"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 7 (Kinematics of Internal Geneva Wheels, pp. 201-204)"
+    },
+    {
+      "id": "ratchet_and_pawl",
+      "name_en": "Ratchet-and-Pawl Mechanism",
+      "name_vi": "Cơ cấu bánh cóc - chốt hãm",
+      "category": "intermittent_motion",
+      "input_motion": "oscillating_rotary",
+      "output_motion": "intermittent_rotary",
+      "motion_conversion": [
+        "rotary_to_intermittent_rotary",
+        "one_way_locking"
+      ],
+      "summary_en": "Asymmetric toothed wheel engaged by a pivoted pawl that permits rotation or step-indexing in one direction while positively locking against reverse motion.",
+      "summary_vi": "Bánh răng bất đối xứng kết hợp chốt hãm bản lề cho phép quay bước hoặc truyền chuyển động theo một chiều duy nhất và khóa cứng chống quay ngược.",
+      "governing_relations": [
+        "Step angle per tooth: delta_theta = 360 deg / z (or multiples k * 360 / z)",
+        "Self-engagement condition: line of action of tooth normal force must pass inside pawl pivot to pull pawl into mesh"
+      ],
+      "pros": [
+        "Simple, inexpensive, compact, and capable of holding large static backstop loads",
+        "Indexing step size can be adjusted easily by varying driver oscillation stroke or shielding teeth"
+      ],
+      "cons": [
+        "Audible clicking noise, impact wear at engagement, and discrete backlash up to one tooth pitch",
+        "Unsuitable for high-speed continuous indexing due to pawl bounce"
+      ],
+      "design_cautions": [
+        "Verify pawl tooth contact angle exceeds friction angle so the pawl seats securely under load instead of kicking out",
+        "Check tooth root bending and Hertzian contact stress on hardened ratchet teeth"
+      ],
+      "typical_applications": [
+        "Socket wrenches, cable winches, and hoist safety backstops",
+        "Shaper table feeds, turnstiles, and mechanical tally counters"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Specialized Mechanisms, p. 10) & Ch. 7 (Ratchet Drives & Analysis of Ratchet Wheels, pp. 208-210)"
+    },
+    {
+      "id": "star_wheel_intermittent_gear",
+      "name_en": "Star-Wheel / Intermittent Gear Drive",
+      "name_vi": "Cơ cấu bánh sao - bánh răng gián đoạn",
+      "category": "intermittent_motion",
+      "input_motion": "continuous_rotary",
+      "output_motion": "intermittent_rotary",
+      "motion_conversion": [
+        "rotary_to_intermittent_rotary"
+      ],
+      "summary_en": "Intermittent rotary drive combining epicycloidal entry/exit pin-slot acceleration phases with partial involute gear sectors for constant-velocity indexing and locked dwell arcs.",
+      "summary_vi": "Cơ cấu quay gián đoạn kết hợp chốt gia tốc/giảm tốc êm theo đường cong epixyclôit với đoạn bánh răng thân khai truyền tốc độ đều và cung tròn khóa đứng khi dừng.",
+      "governing_relations": [
+        "Driven dwell and motion angles can be chosen independently over a wide range",
+        "Partial gear arc transmits constant angular velocity ratio omega_2 / omega_1 = r_1 / r_2 between entry/exit rollers"
+      ],
+      "pros": [
+        "Decouples index angle from dwell ratio, overcoming Geneva geometric restrictions",
+        "Smooth constant-speed middle phase with low peak acceleration compared to standard Genevas"
+      ],
+      "cons": [
+        "Complex epicycloidal slot and partial-gear profile machining increases cost",
+        "Sensitive to center-distance accuracy and backlash between locking drum and partial teeth"
+      ],
+      "design_cautions": [
+        "Use precision CNC profile milling or wire EDM on entry/exit slots to eliminate engagement impact",
+        "Maintain tight center-distance tolerance so the locking arc does not bind during transition"
+      ],
+      "typical_applications": [
+        "High-speed bottling, cartoning, and labeling turrets",
+        "Multi-station assembly dial tables requiring custom dwell ratios"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 7 (Star Wheels Challenge Geneva Drives for Indexing, pp. 205-207)"
+    },
+    {
+      "id": "escapement_mechanism",
+      "name_en": "Anchor / Verge Escapement Mechanism",
+      "name_vi": "Cơ cấu hồi thoát (Bộ chia nhịp Escapement)",
+      "category": "intermittent_motion",
+      "input_motion": "continuous_rotary",
+      "output_motion": "intermittent_rotary",
+      "motion_conversion": [
+        "rotary_to_intermittent_rotary",
+        "rotary_to_oscillating"
+      ],
+      "summary_en": "Self-regulating intermittent release mechanism in which an oscillating anchor or balance pallet alternately arrests and releases a torque-driven escape wheel in timed discrete increments.",
+      "summary_vi": "Cơ cấu nhả bước tự điều tiết trong đó ngựa lắc hoặc con lắc luân phiên hãm và nhả bánh thoát chịu mômen để tạo chuyển động bước đều đặn theo nhịp thời gian.",
+      "governing_relations": [
+        "Step increment per half-cycle: delta_theta = 180 deg / z_escape",
+        "Impulse face geometry transfers energy each beat to sustain oscillator amplitude against damping"
+      ],
+      "pros": [
+        "Precisely meters energy release and regulates angular speed without electronics",
+        "Positive lock between beats prevents uncontrolled runaway under driving torque"
+      ],
+      "cons": [
+        "Limited to low torque and low power transmission",
+        "Sensitive to pallet friction, lubrication aging, and external shock"
+      ],
+      "design_cautions": [
+        "Minimize pallet-to-tooth friction with jewel bearings or hardened polished steels",
+        "Ensure drop clearance and lock depth are tuned so the escape wheel cannot skip teeth under shock"
+      ],
+      "typical_applications": [
+        "Mechanical timepieces, timers, and delayed-release safety fuses",
+        "Gravity-fed parts singulators and typewriter carriage steppers"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Specialized Mechanisms, p. 9) & Ch. 13 (Ten Indexing and Intermittent Mechanisms, p. 327)"
+    },
+    {
+      "id": "disk_cam_roller_follower",
+      "name_en": "Disk (Plate) Cam with Roller Follower",
+      "name_vi": "Cam đĩa với cần con lăn",
+      "category": "cams_and_followers",
+      "input_motion": "continuous_rotary",
+      "output_motion": "linear_reciprocating",
+      "motion_conversion": [
+        "rotary_to_linear",
+        "rotary_to_oscillating"
+      ],
+      "summary_en": "Planar profiled plate cam driving a translating or oscillating follower via a rolling-element follower wheel, allowing arbitrary programmed rise-dwell-return displacement laws with low sliding friction.",
+      "summary_vi": "Cam phẳng biên dạng tùy chỉnh dẫn động cần trượt hoặc cần lắc qua con lăn lăn, cho phép lập trình chính xác quy luật nâng - dừng - hạ với ma sát trượt rất thấp.",
+      "governing_relations": [
+        "Pressure angle tan(phi) = (ds/dtheta - e) / (sqrt(R_p^2 - e^2) + s) (for translating roller follower)",
+        "Recommended pressure angle limit: phi_max <= 30 deg (translating) or <= 45 deg (oscillating)",
+        "No-undercutting condition: minimum convex pitch-curve radius rho_min > roller radius r_r"
+      ],
+      "pros": [
+        "Arbitrary motion laws (cycloidal, modified sine, 3-4-5 polynomial) tailor jerk and vibration",
+        "Rolling contact minimizes friction, wear, and heat compared to flat-face followers"
+      ],
+      "cons": [
+        "Requires return spring or groove closure to prevent follower jump at high speeds",
+        "Undercutting occurs if roller radius is too large relative to local cam curvature"
+      ],
+      "design_cautions": [
+        "Keep pressure angle <= 30 deg for translating followers to prevent guideway jamming",
+        "Verify pitch-curve radius of curvature exceeds roller radius everywhere and check Hertzian contact stress"
+      ],
+      "typical_applications": [
+        "Automatic screw machines and packaging actuators",
+        "Automotive valve trains (roller lifters) and textile looms"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Cam Mechanisms, pp. 14-17) & Ch. 7 (Fifteen Different Cam Mechanisms, pp. 188-191)"
+    },
+    {
+      "id": "disk_cam_flat_face_follower",
+      "name_en": "Disk (Plate) Cam with Flat-Face Follower",
+      "name_vi": "Cam đĩa với cần đáy phẳng",
+      "category": "cams_and_followers",
+      "input_motion": "continuous_rotary",
+      "output_motion": "linear_reciprocating",
+      "motion_conversion": [
+        "rotary_to_linear"
+      ],
+      "summary_en": "Plate cam acting against a wide flat follower face whose normal force stays aligned with the stem axis (zero nominal pressure angle), enabling compact high-speed valve actuation.",
+      "summary_vi": "Cam đĩa tiếp xúc trực tiếp với mặt đáy phẳng rộng của cần đẩy, giữ phương lực pháp tuyến song song trục cần (góc áp lực danh nghĩa bằng 0), rất phù hợp cơ cấu phân phối khí tốc độ cao.",
+      "governing_relations": [
+        "Nominal pressure angle = 0 deg (neglecting friction); contact eccentricity x_c = ds / dtheta",
+        "No-undercutting (convexity) condition: R_base + s(theta) + d^2s/dtheta^2 > 0 everywhere",
+        "Minimum follower face half-width > max(|ds/dtheta|) + edge margin"
+      ],
+      "pros": [
+        "Zero theoretical pressure angle eliminates stem jamming from high rise slopes",
+        "Compact low-mass follower with high natural frequency for high-rpm operation"
+      ],
+      "cons": [
+        "Pure sliding contact at cam-follower interface demands hard materials and rich lubrication",
+        "Cannot follow concave cam segments; convex curvature requires larger base circle for aggressive deceleration"
+      ],
+      "design_cautions": [
+        "Check convexity condition R_b + s + s'' > 0 to avoid undercutting/cusps on the cam profile",
+        "Offset the follower slightly off cam centerline so the flat tappet rotates slowly to distribute wear"
+      ],
+      "typical_applications": [
+        "Internal combustion engine overhead camshaft bucket tappets",
+        "Compact high-speed metering pumps and miniature switches"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Classification of Cam Mechanisms, pp. 15-17) & Ch. 7 (Cam Mechanisms, pp. 188-190)"
+    },
+    {
+      "id": "cylindrical_barrel_cam",
+      "name_en": "Cylindrical (Barrel) Grooved Cam",
+      "name_vi": "Cam trụ rãnh dẫn hướng (Barrel Cam)",
+      "category": "cams_and_followers",
+      "input_motion": "continuous_rotary",
+      "output_motion": "linear_reciprocating",
+      "motion_conversion": [
+        "rotary_to_linear",
+        "rotary_to_intermittent_rotary"
+      ],
+      "summary_en": "Rotating cylinder with a machined circumferential groove that drives a roller follower parallel to the cam axis (or indexes a turret) with positive bidirectional constraint.",
+      "summary_vi": "Khối trụ quay có gia công rãnh định hình trên bề mặt trụ dẫn động cần con lăn tịnh tiến song song trục cam (hoặc phân độ mâm quay) với khép kín hình học hai chiều.",
+      "governing_relations": [
+        "Developed helix pressure angle: tan(phi) = (1 / R_cyl) * (ds / dtheta)",
+        "Positive form closure eliminates return-spring separation at high deceleration"
+      ],
+      "pros": [
+        "Positive bidirectional drive in both advance and return without heavy springs",
+        "Ideal for compact coaxial layouts and high-speed precision cam indexers"
+      ],
+      "cons": [
+        "Groove clearance causes roller crossover impact when acceleration reverses sign",
+        "Conical or tapered roller geometry needed to avoid differential skidding across groove depth"
+      ],
+      "design_cautions": [
+        "Use preloaded dual rollers or tapered rollers in backlash-critical indexers to prevent crossover slap",
+        "Limit helix/pressure angle <= 30-35 deg by selecting sufficient cylinder pitch diameter"
+      ],
+      "typical_applications": [
+        "Precision cam-driven rotary indexing tables (globoidal/barrel indexers)",
+        "Fishing-reel level winders and filament-winding traverse mechanisms"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Classification of Cam Mechanisms, p. 16) & Ch. 7 (Ten Special-Function Cams, pp. 190-191)"
+    },
+    {
+      "id": "conjugate_constant_breadth_cam",
+      "name_en": "Conjugate / Constant-Breadth Positive-Return Cam",
+      "name_vi": "Cam kép / Cam bề rộng không đổi khép kín hình học",
+      "category": "cams_and_followers",
+      "input_motion": "continuous_rotary",
+      "output_motion": "oscillating_rotary",
+      "motion_conversion": [
+        "rotary_to_oscillating",
+        "rotary_to_linear"
+      ],
+      "summary_en": "Dual complementary cams (or single constant-breadth cam inside parallel yoke flats) maintaining positive two-sided contact on the follower without return springs or groove backlash.",
+      "summary_vi": "Cặp cam bổ trợ đồng trục (hoặc cam bề rộng không đổi trong khung song song) giữ tiếp xúc hai phía liên tục trên cần mà không cần lò xo hồi vị hay rãnh có khe hở.",
+      "governing_relations": [
+        "Conjugate cam radii satisfy complementary envelope constraint for all cam angles theta",
+        "Constant-breadth cam: distance between parallel tangents R(theta) + R(theta + pi) = constant"
+      ],
+      "pros": [
+        "Zero follower separation and virtually zero backlash even at very high speeds and inertias",
+        "Preloadable dual rollers avoid the crossover skidding inherent to single grooved cams"
+      ],
+      "cons": [
+        "Requires precision paired cam grinding and careful assembly phase alignment",
+        "Higher cost and axial width than single spring-returned disk cams"
+      ],
+      "design_cautions": [
+        "Machine conjugate cam pair on the same CNC/grinding setup with matched datum keyways to prevent binding",
+        "Note that single constant-breadth cams restrict the return law to the mirror of the rise law (180 deg apart)"
+      ],
+      "typical_applications": [
+        "High-speed textile weaving looms and rapier drives",
+        "Desmodromic valve trains and precision automation pick-and-place units"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Cam Mechanisms, p. 16) & Ch. 7 (Fifteen Different Cam Mechanisms & Special-Function Cams, pp. 188-191)"
+    },
+    {
+      "id": "planetary_epicyclic_gear_train",
+      "name_en": "Planetary (Epicyclic) Gear Train",
+      "name_vi": "Hệ bánh răng hành tinh",
+      "category": "gears_and_drives",
+      "input_motion": "continuous_rotary",
+      "output_motion": "continuous_rotary",
+      "motion_conversion": [
+        "speed_reduction",
+        "rotary_to_rotary"
+      ],
+      "summary_en": "Coaxial gear system comprising sun, planet gears on a rotating carrier, and an internal ring gear that shares torque across multiple meshes for high power density and versatile speed ratios.",
+      "summary_vi": "Hệ truyền động đồng trục gồm bánh răng mặt trời, các bánh răng hành tinh trên cần mang và vành răng trong, phân tải đồng đều qua nhiều cặp ăn khớp cho mật độ công suất rất cao.",
+      "governing_relations": [
+        "Willis equation: (omega_ring - omega_carrier) / (omega_sun - omega_carrier) = -z_sun / z_ring",
+        "Fixed ring gear reduction ratio: i = omega_sun / omega_carrier = 1 + z_ring / z_sun",
+        "Coaxiality & assembly conditions: z_ring = z_sun + 2*z_planet; (z_sun + z_ring) / N_planets = integer"
+      ],
+      "pros": [
+        "Compact coaxial input/output with high torque density due to multi-planet load sharing",
+        "Multiple selectable ratios or differential summing by braking/driving different members"
+      ],
+      "cons": [
+        "Requires tight carrier pin accuracy or floating sun/ring to equalize load among planets",
+        "Higher bearing speeds on planet pins and more demanding lubrication/cooling"
+      ],
+      "design_cautions": [
+        "Verify all three planetary assembly conditions: coaxiality, equal-spacing divisibility (z_s + z_r)/N_p integer, and adjacent planet tip clearance",
+        "Allow radial float on sun or ring gear to improve load sharing across 3+ planets"
+      ],
+      "typical_applications": [
+        "Automatic transmissions, wind-turbine gearboxes, and servo planetary reducers",
+        "Heavy vehicle hub drives and aircraft turboprop reduction gearboxes"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Gears and Gearing, p. 12) & Ch. 6 (Planetary Gear Systems, pp. 146-152)"
+    },
+    {
+      "id": "worm_and_wheel_drive",
+      "name_en": "Worm-and-Wheel Self-Locking Drive",
+      "name_vi": "Bộ truyền trục vít - bánh vít tự hãm",
+      "category": "gears_and_drives",
+      "input_motion": "continuous_rotary",
+      "output_motion": "continuous_rotary",
+      "motion_conversion": [
+        "speed_reduction",
+        "right_angle_drive",
+        "one_way_locking"
+      ],
+      "summary_en": "Non-intersecting 90-degree gear set where a threaded worm meshes with a bronze wheel to provide high single-stage reduction (10:1 to 80:1), quiet meshing, and optional self-locking.",
+      "summary_vi": "Bộ truyền trục chéo nhau 90 độ giữa trục vít thép và bánh vít đồng thanh cho tỷ số truyền một cấp rất lớn (10:1 đến 80:1), chạy êm và có thể tự hãm khi góc nâng nhỏ hơn góc ma sát.",
+      "governing_relations": [
+        "Transmission ratio: i = z_wheel / z_worm (z_worm = number of worm starts, typically 1-4)",
+        "Self-locking condition: worm lead angle gamma < effective friction angle phi' (typically gamma < 3-5 deg)",
+        "Efficiency: eta = tan(gamma) / tan(gamma + phi') (self-locking worm efficiency always < 50%)"
+      ],
+      "pros": [
+        "Very high single-stage reduction in a compact right-angle housing",
+        "Quiet, low-vibration engagement and natural resistance to static backdriving at low lead angles"
+      ],
+      "cons": [
+        "High sliding velocity produces low efficiency (30-85%) and substantial thermal heat generation",
+        "Vibration can defeat marginal self-locking; never rely solely on worm friction for life-safety hoists"
+      ],
+      "design_cautions": [
+        "Pair hardened ground steel worm with phosphor/tin bronze wheel and synthetic EP oil to prevent scuffing",
+        "Perform thermal heat-dissipation balance and add a dedicated mechanical brake for suspended loads"
+      ],
+      "typical_applications": [
+        "Conveyor reducers, valve actuators, and rotary indexing tables",
+        "Winches, gate openers, and steering gearboxes"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Practical Gear Configurations, p. 12) & Ch. 6 (Twinworm & Worm Gear Meshing, pp. 163-165)"
+    },
+    {
+      "id": "rack_and_pinion",
+      "name_en": "Rack-and-Pinion Linear Drive",
+      "name_vi": "Bộ truyền bánh răng - thanh răng",
+      "category": "gears_and_drives",
+      "input_motion": "continuous_rotary",
+      "output_motion": "linear_reciprocating",
+      "motion_conversion": [
+        "rotary_to_linear",
+        "linear_to_rotary"
+      ],
+      "summary_en": "Circular pinion meshing with a straight toothed rack bar (infinite-radius gear) to convert rotation into unlimited-travel linear displacement with constant mechanical efficiency.",
+      "summary_vi": "Bánh răng trụ ăn khớp với thanh răng thẳng (bánh răng bán kính vô cực) biến chuyển động quay thành tịnh tiến hành trình gần như không giới hạn với hiệu suất cao và ổn định.",
+      "governing_relations": [
+        "Linear travel per pinion revolution: S = pi * m_t * z_pinion = pi * d_pitch",
+        "Linear velocity: v = omega * r_pitch; tangential thrust F_t = 2 * T / d_pitch",
+        "Separating force F_r = F_t * tan(alpha_t)"
+      ],
+      "pros": [
+        "Virtually unlimited stroke length by joining precision ground rack segments end-to-end",
+        "Constant stiffness independent of travel length (unlike long whirling leadscrews) and high efficiency (95-98%)"
+      ],
+      "cons": [
+        "Inherently non-self-locking and exhibits gear backlash unless preloaded",
+        "Exposed rack teeth require wipers or bellows in dusty/chip-laden environments"
+      ],
+      "design_cautions": [
+        "Use helical racks with split/dual preloaded pinions for zero-backlash CNC gantry axes",
+        "Verify minimum pinion tooth count (z >= 17 for 20 deg standard spur) or apply positive profile shift to prevent undercut"
+      ],
+      "typical_applications": [
+        "Long-travel CNC router/plasma gantries and machine tool axes",
+        "Automotive rack-and-pinion steering and rack railways"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Practical Gear Configurations, p. 12) & Ch. 6 (Gears Convert Rotary-to-Linear Motion, p. 137)"
+    },
+    {
+      "id": "bevel_miter_gear_drive",
+      "name_en": "Bevel / Miter Right-Angle Gear Drive",
+      "name_vi": "Bộ truyền bánh răng côn trục vuông góc",
+      "category": "gears_and_drives",
+      "input_motion": "continuous_rotary",
+      "output_motion": "continuous_rotary",
+      "motion_conversion": [
+        "right_angle_drive",
+        "speed_reduction",
+        "rotary_to_rotary"
+      ],
+      "summary_en": "Conical pitch-surface gears transmitting power between intersecting shafts (typically at 90 degrees); 1:1 equal-tooth pairs are termed miter gears, while spiral bevels offer high quiet capacity.",
+      "summary_vi": "Bánh răng có mặt chia hình nón truyền công suất giữa hai trục giao nhau (thường vuông góc 90 độ); cặp tỷ số 1:1 gọi là bánh răng côn đều (miter), dạng răng xoắn cho tải cao và chạy êm.",
+      "governing_relations": [
+        "Shaft angle Sigma = delta_1 + delta_2; for 90 deg shaft angle tan(delta_1) = z_1 / z_2",
+        "Speed ratio i = z_2 / z_1 (miter gear pair: i = 1, delta_1 = delta_2 = 45 deg)",
+        "Axial thrust and radial separating forces depend on pitch cone angle delta and spiral angle"
+      ],
+      "pros": [
+        "High efficiency (95-98%) right-angle power transmission with compact envelope",
+        "Spiral bevel teeth achieve high contact ratio and quiet high-speed performance"
+      ],
+      "cons": [
+        "Requires stiff straddle or preloaded tapered-roller bearing support to resist axial thrust and cone misalignment",
+        "Complex mounting shimming to align pitch-cone apexes accurately"
+      ],
+      "design_cautions": [
+        "Provide axial shims on both shafts to establish proper backlash and centered tooth contact pattern",
+        "Use spiral bevels rather than straight bevels when pitch-line velocity exceeds ~5 m/s"
+      ],
+      "typical_applications": [
+        "Automotive axle differentials and bevel-helical industrial reducers",
+        "Right-angle power take-offs, angle grinders, and marine thruster drives"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Practical Gear Configurations, p. 12) & Ch. 6 (Bevel and Hypoid Gear Design, p. 164)"
+    },
+    {
+      "id": "harmonic_strain_wave_drive",
+      "name_en": "Harmonic (Strain-Wave) Gear Drive",
+      "name_vi": "Hộp giảm tốc sóng biến dạng Harmonic",
+      "category": "gears_and_drives",
+      "input_motion": "continuous_rotary",
+      "output_motion": "continuous_rotary",
+      "motion_conversion": [
+        "speed_reduction",
+        "precision_positioning"
+      ],
+      "summary_en": "Ultra-compact zero-backlash coaxial reducer comprising an elliptical wave generator, thin elastic flexspline cup, and rigid circular spline differing by two teeth.",
+      "summary_vi": "Bộ giảm tốc đồng trục siêu gọn không khe hở gồm bộ tạo sóng elip, cốc răng đàn hồi (flexspline) và vành răng cứng (circular spline) chênh nhau 2 răng.",
+      "governing_relations": [
+        "Reduction ratio (circular spline fixed): i = -z_flex / (z_circ - z_flex) (typically z_circ - z_flex = 2, i = 50:1 to 160:1)",
+        "Multi-tooth simultaneous engagement (~30% of teeth) provides high torsional accuracy and zero backlash"
+      ],
+      "pros": [
+        "Virtually zero backlash and arc-minute positioning repeatability in a single compact stage",
+        "Very high single-stage reduction (50:1 to 160:1) with low weight and coaxial alignment"
+      ],
+      "cons": [
+        "Lower torsional stiffness and cyclic kinematic error (twice-per-rev ripple) compared to rigid gears",
+        "Flexspline elastic fatigue limits shock overload and peak ratcheting torque"
+      ],
+      "design_cautions": [
+        "Check flexspline fatigue life and ratcheting torque limit against emergency-stop shock loads",
+        "Maintain tight concentricity between wave generator input, flexspline, and cross-roller output bearing"
+      ],
+      "typical_applications": [
+        "Industrial robot wrist and arm joints",
+        "Aerospace gimbal actuators, precision rotary stages, and medical robots"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 6 (Flexible Face-Gears & High-Ratio Compact Speed Reducers, p. 144)"
+    },
+    {
+      "id": "cycloidal_speed_reducer",
+      "name_en": "Cycloidal Pin-Wheel Speed Reducer",
+      "name_vi": "Hộp giảm tốc bánh răng xyclôit",
+      "category": "gears_and_drives",
+      "input_motion": "continuous_rotary",
+      "output_motion": "continuous_rotary",
+      "motion_conversion": [
+        "speed_reduction",
+        "precision_positioning"
+      ],
+      "summary_en": "Eccentric-cam driven epitrochoidal disc rolling inside stationary ring pins with output holes extracting slow coaxial rotation at high reduction and extreme shock-load resistance.",
+      "summary_vi": "Đĩa biên dạng xyclôit dẫn động bằng trục lệch tâm lăn bên trong vòng chốt cố định, truyền chuyển động quay chậm đồng trục qua các chốt trụ đầu ra với khả năng chịu va đập cực cao.",
+      "governing_relations": [
+        "Single-stage reduction ratio: i = -N_lobes / (N_pins - N_lobes); for N_pins = N_lobes + 1, i = N_lobes",
+        "Dual 180-deg out-of-phase cycloidal discs cancel radial eccentric inertia forces"
+      ],
+      "pros": [
+        "Up to 500% momentary shock-load capacity because compressive contact is shared across half the pins",
+        "Very high single-stage ratios (11:1 to 119:1), low backlash, and long rolling-contact life"
+      ],
+      "cons": [
+        "Eccentric inertia requires dual balanced discs and limits maximum input speed",
+        "Slightly higher friction and manufacturing complexity than simple spur stages"
+      ],
+      "design_cautions": [
+        "Always use dual 180-deg phased cycloidal discs for smooth dynamic balance above low rpm",
+        "Verify eccentric bearing life (B10) as it carries the full radial meshing reaction"
+      ],
+      "typical_applications": [
+        "Heavy robot base axes and automated guided vehicles",
+        "Mixer drives, crane winches, and severe-shock industrial conveyors"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 6 (Eleven Cycloid Gear Mechanisms & Equations for Geared Cycloid Mechanisms, pp. 138-140, 171)"
+    },
+    {
+      "id": "oldham_coupling",
+      "name_en": "Oldham Parallel-Offset Shaft Coupling",
+      "name_vi": "Khớp nối Oldham bù lệch tâm song song",
+      "category": "couplings_clutches_brakes",
+      "input_motion": "continuous_rotary",
+      "output_motion": "continuous_rotary",
+      "motion_conversion": [
+        "shaft_coupling",
+        "rotary_to_rotary"
+      ],
+      "summary_en": "Three-piece shaft coupling with a floating center disc carrying orthogonal tenons/grooves at 90 degrees that transmits exact 1:1 constant angular velocity across parallel radial shaft misalignment.",
+      "summary_vi": "Khớp nối ba chi tiết gồm đĩa trung gian có hai gờ trượt vuông góc 90 độ cho phép truyền vận tốc góc không đổi 1:1 giữa hai trục song song bị lệch tâm hướng kính.",
+      "governing_relations": [
+        "Exact constant velocity ratio: omega_out / omega_in = 1.0 regardless of parallel offset e",
+        "Center disc orbits at radius e/2 with angular velocity 2 * omega_in"
+      ],
+      "pros": [
+        "Accommodates relatively large parallel radial misalignment with low radial bearing reaction forces",
+        "Zero backlash (with precision polymer/acetal center disc) and acts as a sacrificial mechanical fuse"
+      ],
+      "cons": [
+        "Poor tolerance for angular misalignment (typically <= 0.5-1 deg)",
+        "Sliding velocity on center disc limits high-speed continuous power transmission and causes wear"
+      ],
+      "design_cautions": [
+        "Do not use for significant angular shaft misalignment; limit radial offset to manufacturer spec to prevent centrifugal vibration",
+        "Select acetal or PEEK floating discs for backlash-free servo encoders and lubricate metal-on-metal versions"
+      ],
+      "typical_applications": [
+        "Stepper/servo motor-to-leadscrew couplings and rotary encoders",
+        "Compact parallel-shaft pump and instrumentation drives"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 12 (Four Couplings for Parallel Shafts, p. 302)"
+    },
+    {
+      "id": "universal_cardan_joint",
+      "name_en": "Single Universal (Hooke's / Cardan) Joint",
+      "name_vi": "Khớp các-đăng đơn (Khớp vạn năng Hooke)",
+      "category": "couplings_clutches_brakes",
+      "input_motion": "continuous_rotary",
+      "output_motion": "continuous_rotary",
+      "motion_conversion": [
+        "shaft_coupling",
+        "rotary_to_rotary"
+      ],
+      "summary_en": "Cross-trunnion yoke coupling connecting intersecting shafts at angle gamma; transmits high torque simply but introduces a twice-per-revolution cyclic speed fluctuation.",
+      "summary_vi": "Khớp chữ thập nối hai trục giao nhau lệch góc gamma; truyền mômen lớn và đơn giản nhưng gây dao động vận tốc góc tuần hoàn hai lần mỗi vòng quay.",
+      "governing_relations": [
+        "Instantaneous speed ratio: omega_2 / omega_1 = cos(gamma) / (1 - sin^2(gamma) * cos^2(theta_1))",
+        "Output speed bounds: omega_1 * cos(gamma) <= omega_2 <= omega_1 * sec(gamma)",
+        "Peak cyclic speed variation grows rapidly with shaft angle gamma (use gamma <= 15 deg at high speed)"
+      ],
+      "pros": [
+        "High torque capacity across large shaft articulation angles (up to ~35-45 deg at low speed)",
+        "Simple, rugged, standardized industrial driveline component"
+      ],
+      "cons": [
+        "Non-constant velocity generates torsional vibration and secondary bending couples at speed",
+        "Cannot accommodate parallel shaft offset without a second joint and intermediate shaft"
+      ],
+      "design_cautions": [
+        "Keep operating angle small (<= 10-15 deg) for high-speed single joints or pair into a properly phased Double Cardan driveline",
+        "Include a splined slip yoke if axial length changes during shaft articulation"
+      ],
+      "typical_applications": [
+        "Manual steering columns, agricultural PTO shafts, and valve extension rods",
+        "Low-speed rolling-mill spindles and articulated machine drives"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 12 (Ten Universal Shaft Couplings — Hooke's Joints, pp. 308-310)"
+    },
+    {
+      "id": "double_cardan_cv_joint",
+      "name_en": "Double Cardan Constant-Velocity Joint",
+      "name_vi": "Khớp các-đăng kép đồng tốc",
+      "category": "couplings_clutches_brakes",
+      "input_motion": "continuous_rotary",
+      "output_motion": "continuous_rotary",
+      "motion_conversion": [
+        "shaft_coupling",
+        "rotary_to_rotary"
+      ],
+      "summary_en": "Two Cardan joints connected by an intermediate shaft in W- or Z-configuration with equal joint angles and coplanar inner yokes so cyclic velocity fluctuations cancel identically.",
+      "summary_vi": "Hai khớp các-đăng nối qua trục trung gian theo cấu hình chữ Z hoặc chữ W với góc lệch bằng nhau và hai nạng trong đồng phẳng để triệt tiêu hoàn toàn dao động tốc độ.",
+      "governing_relations": [
+        "Constant-velocity phasing rules: (1) gamma_1 = gamma_2, (2) intermediate-shaft yokes lie in the same plane, (3) all three shaft axes are coplanar",
+        "Overall velocity ratio: omega_out / omega_in = 1.0 identically (intermediate shaft still fluctuates)"
+      ],
+      "pros": [
+        "Delivers exact 1:1 constant angular velocity across parallel offsets or large total angles",
+        "Uses standard high-torque Cardan crosses with replaceable needle bearings"
+      ],
+      "cons": [
+        "Intermediate shaft still experiences cyclic angular acceleration, generating inertial torque at high rpm",
+        "Requires strict geometric phasing during assembly; 90-deg misphasing doubles speed error"
+      ],
+      "design_cautions": [
+        "Mark slip-spline assembly arrows so the two intermediate yokes are never installed 90 degrees out of phase",
+        "Limit intermediate shaft inertia and check critical whirling speed at high rpm"
+      ],
+      "typical_applications": [
+        "Automotive rear-wheel-drive and 4WD propeller shafts",
+        "Industrial paper-mill, steel-mill, and heavy test-rig drivelines"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 12 (Four Couplings for Parallel Shafts & Constant-Velocity Couplings, pp. 302, 308-309)"
+    },
+    {
+      "id": "overrunning_sprag_clutch",
+      "name_en": "Overrunning / Sprag Freewheel Clutch",
+      "name_vi": "Ly hợp một chiều (Khớp chêm bi / Sprag)",
+      "category": "couplings_clutches_brakes",
+      "input_motion": "continuous_rotary",
+      "output_motion": "one_way_rotary",
+      "motion_conversion": [
+        "one_way_locking",
+        "shaft_coupling"
+      ],
+      "summary_en": "Self-actuating one-way clutch using asymmetric wedging sprags or spring-loaded rollers between concentric races to lock instantaneously in one drive direction and freewheel smoothly in reverse.",
+      "summary_vi": "Ly hợp một chiều tự động dùng các chêm sprag bất đối xứng hoặc con lăn ép lò xo giữa hai vòng đồng tâm để khóa tức thời theo chiều truyền lực và chạy trơn khi vượt tốc hoặc đảo chiều.",
+      "governing_relations": [
+        "Self-wedging condition: strut angle alpha < arctan(mu_contact) (typically 3-6 deg)",
+        "Three operating modes: overrunning (freewheeling), backstopping (anti-reverse), and precision indexing"
+      ],
+      "pros": [
+        "Virtually zero-backlash instantaneous engagement compared to toothed ratchets",
+        "Compact high-torque capacity and quiet continuous overrunning"
+      ],
+      "cons": [
+        "Requires hardened, ground precision races (HRC 60-62) and tight concentricity",
+        "Vulnerable to skidding, fretting, or pop-out under severe torsional vibration or improper EP oil additives"
+      ],
+      "design_cautions": [
+        "Check maximum overrunning differential speed and select approved low-friction-modifier lubricant",
+        "Use external radial support bearings so radial shaft loads do not pass through the sprag elements"
+      ],
+      "typical_applications": [
+        "Conveyor inclined backstops and dual-motor creep/main drives",
+        "Automatic transmission stators, helicopter autorotation, and precision oscillating indexers"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Internally Controlled Clutches, p. 18) & Ch. 8 (Seven Overrunning Clutches & Eight Sprag Clutch Applications, pp. 221-228)"
+    },
+    {
+      "id": "band_disc_friction_brake",
+      "name_en": "Band / Disc Friction Brake",
+      "name_vi": "Phanh đai và phanh đĩa ma sát",
+      "category": "couplings_clutches_brakes",
+      "input_motion": "axial_force_or_torque",
+      "output_motion": "braking_torque",
+      "motion_conversion": [
+        "braking_and_holding"
+      ],
+      "summary_en": "Friction retarding device converting kinetic energy to heat via either a flexible friction band wrapped around a drum (exponential self-energizing capstan effect) or caliper pads clamping a rotating disc.",
+      "summary_vi": "Cơ cấu phanh ma sát biến đổi động năng thành nhiệt năng thông qua đai ma sát ôm tang trống (tự cường hóa theo hàm mũ Euler) hoặc má kẹp ép hai mặt đĩa quay.",
+      "governing_relations": [
+        "Band brake capstan ratio: F_1 / F_2 = exp(mu * theta_wrap); braking torque T = (F_1 - F_2) * r_drum",
+        "Disc brake (uniform wear): T = N_faces * mu * F_a * (r_o + r_i) / 2"
+      ],
+      "pros": [
+        "Band brakes achieve very high torque multiplication from low actuation force in one rotation direction",
+        "Disc brakes deliver linear, fade-resistant, bidirectional torque with superior heat dissipation"
+      ],
+      "cons": [
+        "Self-energizing band brakes can grab/lock uncontrollably if friction coefficient spikes and lose gain in reverse",
+        "Friction linings wear over time and generate high thermal loads under repeated stops"
+      ],
+      "design_cautions": [
+        "Verify thermal energy per stop and continuous power dissipation (PV limit) against lining fade temperature",
+        "Size fail-safe spring-applied electromagnetic or hydraulic release brakes for vertical hoists"
+      ],
+      "typical_applications": [
+        "Hoist/winch safety holding drums and industrial crane brakes",
+        "Vehicle disc brakes, web-tension control calipers, and servo holding brakes"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 5 (Eight Linkages for Band Clutches and Brakes, p. 119), Ch. 8 (Clutches and Brakes, pp. 212, 234) & Ch. 15 (Caliper Brakes, p. 423)"
+    },
+    {
+      "id": "trapezoidal_acme_power_screw",
+      "name_en": "Trapezoidal / Acme Power Screw",
+      "name_vi": "Trục vít me thang truyền lực (Tr / Acme)",
+      "category": "screws_and_linear",
+      "input_motion": "continuous_rotary",
+      "output_motion": "precision_linear",
+      "motion_conversion": [
+        "rotary_to_linear",
+        "force_amplification",
+        "one_way_locking"
+      ],
+      "summary_en": "Sliding-contact helical leadscrew with 30-degree ISO trapezoidal (or 29-degree Acme) thread profile that converts modest torque into high axial thrust and naturally self-locks at small lead angles.",
+      "summary_vi": "Trục vít me ren hình thang góc 30 độ (ISO Tr) hoặc 29 độ (Acme) tiếp xúc trượt, chuyển đổi mômen nhỏ thành lực đẩy dọc trục rất lớn và có khả năng tự hãm khi góc nâng nhỏ hơn góc ma sát tương đương.",
+      "governing_relations": [
+        "Lead L = starts * p; lead angle lambda = atan(L / (pi * d_m)); effective friction angle phi' = atan(mu / cos(alpha))",
+        "Raising torque: T_R = (F * d_m / 2) * tan(lambda + phi') + F * mu_c * d_c / 2",
+        "Self-locking condition: lambda < phi' (equivalently pi * mu * d_m > L * cos(alpha)); thread efficiency eta = tan(lambda) / tan(lambda + phi')"
+      ],
+      "pros": [
+        "High mechanical advantage and inherent static self-locking without an external brake (single-start)",
+        "Simple, rugged, economical, and tolerant of contamination compared to ball screws"
+      ],
+      "cons": [
+        "Low sliding efficiency (20-45% typical) causes heat generation and nut wear at high duty cycles",
+        "Stick-slip friction and thread backlash reduce dynamic positioning accuracy"
+      ],
+      "design_cautions": [
+        "Verify nut thread bearing pressure, PV limit, and column buckling of slender compressed screws",
+        "Use anti-backlash split bronze/polymer nuts for positioning, and check critical whirling speed on long screws"
+      ],
+      "typical_applications": [
+        "Mechanical screw jacks, vises, and manual machine-tool leadscrews",
+        "Vertical lifting tables, press rams, and heavy valve stems"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Screw-Type Jack, p. 4) & Ch. 11 (Twenty Screw Devices & Ten Applications for Screw Mechanisms, pp. 293-297)"
+    },
+    {
+      "id": "recirculating_ball_screw",
+      "name_en": "Recirculating Ball Screw",
+      "name_vi": "Trục vít me bi tuần hoàn",
+      "category": "screws_and_linear",
+      "input_motion": "continuous_rotary",
+      "output_motion": "precision_linear",
+      "motion_conversion": [
+        "rotary_to_linear",
+        "linear_to_rotary",
+        "precision_positioning"
+      ],
+      "summary_en": "Low-friction linear actuator replacing sliding thread contact with hardened steel balls recirculating between gothic-arch helical grooves in the shaft and nut, achieving 90%+ mechanical efficiency.",
+      "summary_vi": "Cơ cấu truyền động tuyến tính ma sát lăn dùng các viên bi thép tuần hoàn trong rãnh xoắn cung gothic giữa trục vít và đai ốc, đạt hiệu suất cơ khí trên 90% và độ chính xác định vị cao.",
+      "governing_relations": [
+        "Mechanical efficiency: eta approx 90-95% (rolling friction coeff mu_eq approx 0.003-0.005)",
+        "Driving torque: T = F * L / (2 * pi * eta) + T_preload; L10 fatigue life L_10 = (C_a / F_eq)^3 * 10^6 rev"
+      ],
+      "pros": [
+        "Very high efficiency (>90%), minimal heat generation, and near-zero stick-slip",
+        "Preloaded double-nut or oversized-ball assemblies eliminate axial backlash for micron-level CNC positioning"
+      ],
+      "cons": [
+        "Not self-locking — vertical axes will backdrive immediately unless fitted with a fail-safe brake",
+        "Sensitive to dust/chips, higher cost, and limited by critical speed and nut DN speed rating"
+      ],
+      "design_cautions": [
+        "Always install a power-off holding brake on vertical or inclined ball-screw axes",
+        "Verify critical whirling speed (end-fixity dependent), Euler buckling load, and L10 bearing life"
+      ],
+      "typical_applications": [
+        "CNC machining-center feed axes and coordinate measuring machines",
+        "Electromechanical flight actuators, robotics, and semiconductor wafer stages"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 2 (Actuators for Motion Control, p. 37) & Ch. 13 (Ball-Bearing Screws Convert Rotary to Linear Motion, p. 338)"
+    },
+    {
+      "id": "differential_screw",
+      "name_en": "Differential Precision Screw Mechanism",
+      "name_vi": "Cơ cấu vít vi sai tinh chỉnh",
+      "category": "screws_and_linear",
+      "input_motion": "continuous_rotary",
+      "output_motion": "precision_linear",
+      "motion_conversion": [
+        "precision_positioning",
+        "rotary_to_linear",
+        "force_amplification"
+      ],
+      "summary_en": "Compound screw with two same-hand threads of slightly different pitches (p1, p2) producing ultra-fine net linear advance (p1 - p2) per revolution while retaining coarse, strong thread teeth.",
+      "summary_vi": "Cơ cấu vít kép có hai đoạn ren cùng chiều nhưng bước khác nhau đôi chút (p1, p2), tạo lượng tiến tịnh tiến thực cực mịn (p1 - p2) mỗi vòng quay trong khi vẫn giữ biên dạng ren thô chịu lực tốt.",
+      "governing_relations": [
+        "Net linear advance per turn: L_net = |p_1 - p_2| (same-hand threads); L_net = p_1 + p_2 (opposite-hand rapid-centering threads)",
+        "Ideal mechanical advantage increases by p_1 / |p_1 - p_2|, but real efficiency drops markedly due to friction on both threads"
+      ],
+      "pros": [
+        "Achieves micrometer-scale resolution using rugged standard-pitch threads that are easy to machine",
+        "Naturally self-locking with extremely high static holding stiffness"
+      ],
+      "cons": [
+        "Very low mechanical efficiency (often < 10%) because friction torque acts on both threaded interfaces",
+        "Total linear travel is usually short"
+      ],
+      "design_cautions": [
+        "Do not use for continuous high-power lifting due to severe frictional heat and wear",
+        "Preload anti-backlash nuts or bias springs when used in optical/metrology fine adjusters"
+      ],
+      "typical_applications": [
+        "Optical mirror mounts, micrometer stages, and precision leveling jacks",
+        "High-force manual pullers and precision caliper/gage adjusters"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 11 (Twenty Screw Devices — Double Threading & Differential Screws, pp. 295-299)"
+    },
+    {
+      "id": "wedge_cam_clamp",
+      "name_en": "Wedge / Eccentric Cam Fixture Clamp",
+      "name_vi": "Cơ cấu kẹp chêm và cam lệch tâm",
+      "category": "screws_and_linear",
+      "input_motion": "rotary_or_linear",
+      "output_motion": "high_clamping_force",
+      "motion_conversion": [
+        "force_amplification",
+        "one_way_locking"
+      ],
+      "summary_en": "Quick-acting clamping mechanism using a low-angle inclined wedge or spiral/eccentric cam lobe to multiply input effort into high normal holding force with friction self-locking.",
+      "summary_vi": "Cơ cấu kẹp đóng mở tức thời dùng mặt chêm góc nhỏ hoặc vấu cam lệch tâm để khuếch đại lực điều khiển thành lực kẹp pháp tuyến lớn và tự khóa bằng ma sát.",
+      "governing_relations": [
+        "Wedge self-locking condition: wedge angle alpha < 2 * arctan(mu) (typically alpha <= 6-8 deg for steel-on-steel)",
+        "Eccentric cam self-locking condition: eccentricity ratio e / R_cam < mu (typically e/R <= 0.08-0.10)"
+      ],
+      "pros": [
+        "Fast quarter-turn or short-stroke clamping and release for high-throughput fixtures",
+        "Compact low-profile envelope with positive friction self-locking"
+      ],
+      "cons": [
+        "Small clamping stroke; vulnerable to loosening under severe vibration if lubrication drops friction coefficient",
+        "Eccentric circular cams have non-uniform rise rate compared to logarithmic spiral cams"
+      ],
+      "design_cautions": [
+        "Keep cam rise angle / wedge taper well below minimum lubricated friction angle to prevent vibration kickback",
+        "Harden mating wear surfaces and avoid oil contamination on self-locking friction wedges"
+      ],
+      "typical_applications": [
+        "CNC milling/drilling quick-acting workholding fixtures",
+        "Bicycle quick-release skewers, collet chucks, and die clamps"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 1 (Inclined Plane, p. 3) & Ch. 9 (Quick-Acting Clamps & Nine Friction Clamping Devices, pp. 251-254)"
+    },
+    {
+      "id": "parallel_guiding_flexure",
+      "name_en": "Parallel-Guiding Flexure Stage",
+      "name_vi": "Bàn dẫn hướng đàn hồi song song (Flexure)",
+      "category": "springs_and_flexures",
+      "input_motion": "axial_force_or_torque",
+      "output_motion": "straight_line",
+      "motion_conversion": [
+        "precision_positioning",
+        "energy_storage_and_guiding"
+      ],
+      "summary_en": "Monolithic compliant mechanism using parallel thin leaf springs or notch hinges to guide a rigid stage along an ultra-precise, zero-backlash, zero-friction translation without lubricants.",
+      "summary_vi": "Cơ cấu đàn hồi liền khối dùng các thanh lá mỏng song song hoặc bản lề khía dẫn hướng bàn trượt chuyển động thẳng chính xác cao, hoàn toàn không ma sát, không khe hở và không cần bôi trơn.",
+      "governing_relations": [
+        "Twin-cantilever parallel leaf stiffness: k_x = 2 * E * b * t^3 / L^3",
+        "Parasitic lateral arc foreshortening (single stage): delta_y approx 3 * delta_x^2 / (5 * L) (canceled in compound double-parallel flexures)"
+      ],
+      "pros": [
+        "Zero backlash, zero stiction/wear, sub-nanometer repeatability, and vacuum/cleanroom compatibility",
+        "Monolithic wire-EDM fabrication eliminates assembly tolerances and fasteners"
+      ],
+      "cons": [
+        "Limited elastic stroke (typically a few millimeters) bounded by fatigue yield stress",
+        "Simple single parallel stage exhibits small parasitic transverse arc motion"
+      ],
+      "design_cautions": [
+        "Use compound folded double-parallel flexures to cancel parasitic transverse error",
+        "Check maximum bending stress sigma_max = 3 * E * t * delta_x / L^2 against material endurance limit"
+      ],
+      "typical_applications": [
+        "Semiconductor lithography nanopositioners and optical focus stages",
+        "Precision load cells, MEMS actuators, and metrology probes"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 11 (Flat Springs in Mechanisms & Long-Stroke High-Resolution Linear Actuator, pp. 280-281, 299)"
+    },
+    {
+      "id": "belleville_disc_spring_stack",
+      "name_en": "Belleville Conical Disc Spring Stack",
+      "name_vi": "Lò xo đĩa côn Belleville xếp chồng",
+      "category": "springs_and_flexures",
+      "input_motion": "axial_force_or_torque",
+      "output_motion": "elastic_displacement_or_force",
+      "motion_conversion": [
+        "energy_storage_and_guiding",
+        "force_amplification"
+      ],
+      "summary_en": "Conical spring washers stacked in series, parallel, or combinations to achieve high axial loads in minimal axial height and customizable linear, progressive, or zero-rate force-deflection curves.",
+      "summary_vi": "Các vòng đệm lò xo hình côn xếp nối tiếp, song song hoặc kết hợp giúp chịu tải dọc trục rất lớn trong chiều cao lắp nhỏ gọn và tùy biến đặc tuyến lực - chuyển vị tuyến tính hoặc không đổi.",
+      "governing_relations": [
+        "Parallel stack of m discs: F_total = m * F_1, delta_total = delta_1; Series stack of n discs: F_total = F_1, delta_total = n * delta_1",
+        "Force-deflection shape governed by cone height-to-thickness ratio h/t: ~0.4 linear, ~1.41 flat zero-rate plateau, >2.83 bistable snap-through"
+      ],
+      "pros": [
+        "Highest force-to-space density of any metallic spring geometry",
+        "Modular stacking adjusts stiffness and stroke without redesigning spring tooling"
+      ],
+      "cons": [
+        "Parallel stacks suffer inter-disc sliding hysteresis and friction damping",
+        "Short stroke per single washer requires guided rod/sleeve stacking for larger deflections"
+      ],
+      "design_cautions": [
+        "Guide stacks on a hardened central pin or bore with diametral clearance ~1-2% of diameter to prevent buckling",
+        "Limit dynamic cycling deflection to 15-75% of flat height h to avoid fatigue cracking at outer/inner edges"
+      ],
+      "typical_applications": [
+        "High-load bolted joint preload retention and thermal expansion compensation",
+        "CNC drawbar tool-clamping stacks, bearing preloading, and safety relief valves"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 11 (Applications for Belleville Springs, p. 291)"
+    },
+    {
+      "id": "helical_compression_torsion_spring",
+      "name_en": "Helical Compression & Torsion Spring",
+      "name_vi": "Lò xo trụ xoắn nén và xoắn",
+      "category": "springs_and_flexures",
+      "input_motion": "axial_force_or_torque",
+      "output_motion": "elastic_displacement_or_force",
+      "motion_conversion": [
+        "energy_storage_and_guiding"
+      ],
+      "summary_en": "Coiled elastic wire elements storing mechanical energy via torsional shear (compression/extension coils) or bending (torsion coils) to provide predictable restoring force, return closure, or shock isolation.",
+      "summary_vi": "Phần tử dây thép quấn xoắn tích trữ năng lượng đàn hồi nhờ ứng suất xoắn (lò xo nén/kéo) hoặc uốn (lò xo xoắn) để tạo lực hồi vị ổn định, khép kín cơ cấu hoặc giảm chấn.",
+      "governing_relations": [
+        "Helical compression stiffness: k = G * d^4 / (8 * D^3 * N_a); spring index C = D / d (recommended 4 <= C <= 12)",
+        "Wahl shear stress: tau = K_W * 8 * F * D / (pi * d^3), K_W = (4C - 1)/(4C - 4) + 0.615/C",
+        "Helical torsion stiffness: k_theta = E * d^4 / (64 * D * N_a) (N*mm/rad)"
+      ],
+      "pros": [
+        "Linear, predictable force-deflection law over long strokes with economical wire-forming manufacturing",
+        "Wide standard catalog availability across music wire, oil-tempered, and stainless alloys"
+      ],
+      "cons": [
+        "Slender compression springs buckle laterally when free length L_0 > ~4 * D without a guide rod",
+        "Dynamic surge resonance can occur if operating frequency approaches fundamental coil natural frequency"
+      ],
+      "design_cautions": [
+        "Maintain spring index C = D/d in 4..12, verify solid-height clash allowance (>= 15% of max deflection), and check buckling",
+        "Load helical torsion springs in the wind-up (closing) direction so residual bending stresses remain favorable"
+      ],
+      "typical_applications": [
+        "Cam follower return springs, automotive suspensions, and valve springs",
+        "Clutch pressure packs, counterbalance hinges, and overload torque limiters"
+      ],
+      "source_ref": "Neil Sclater, 5th Ed., Ch. 11 (Twelve Ways to Use Metal Springs & Spring Motors, pp. 282-286)"
+    }
+  ]
+}

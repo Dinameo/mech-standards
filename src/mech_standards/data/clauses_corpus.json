@@ -723,6 +723,146 @@
       "domain": "shaft_design",
       "title": "Shaft combined fatigue safety factor s = (s_sigma * s_tau) / sqrt(s_sigma^2 + s_tau^2) >= [s] (Kiểm nghiệm trục về độ bền mỏi — Trịnh Chất Tập 1 mục 10.3)",
       "content": "Per Trinh Chat T1 Sec. 10.3 Eq. (10.19) (p.195): after sizing shaft steps, verify fatigue safety factor at critical shoulder/keyway sections using s_j = s_sigma * s_tau / sqrt(s_sigma^2 + s_tau^2) >= [s], where allowable safety factor [s] = 1.5-2.5 (or 2.5-3.0 when extra stiffness is needed so deflection checks can be omitted)."
+    },
+    {
+      "clause_id": "SCLATER-CH1-MECHANICAL-ADVANTAGE-EFFICIENCY",
+      "standard_code": "SCLATER-CH1",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 1 (Physical Principles, pp. 2-4)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Mechanical advantage, velocity ratio, and machine efficiency eta = MA / VR (Lợi thế cơ học, tỷ số vận tốc và hiệu suất cơ cấu — Neil Sclater Ch. 1)",
+      "content": "Per Neil Sclater (5th Ed., Ch. 1, pp. 2-4): theoretical mechanical advantage is TA = W / F (neglecting friction), velocity ratio is VR = (effort displacement)/(load displacement), actual mechanical advantage is MA = load/effort, and machine efficiency is eta = work_out / work_in = MA / VR. High friction in inclined planes, wedges, and sliding power screws yields static self-locking only when eta < 50%."
+    },
+    {
+      "clause_id": "SCLATER-CH5-GRASHOF-FOUR-BAR",
+      "standard_code": "SCLATER-CH5",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 1 (p. 7) & Ch. 5 (Four-Bar Linkages, pp. 90-91)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Grashof's law and planar four-bar linkage classification (Định luật Grashof và phân loại cơ cấu bốn khâu bản lề — Neil Sclater Ch. 5)",
+      "content": "For a closed planar four-bar linkage with sorted link lengths s <= p <= q <= l (satisfying closure max < sum of other three): Grashof's law states that at least one link can rotate 360 deg if s + l <= p + q. Under strict Grashof (s + l < p + q): shortest link as input L2 gives crank-rocker (tay quay - cần lắc); shortest link as ground L1 gives double-crank / drag-link (hai tay quay); shortest link as coupler L3 gives Grashof double-rocker; shortest link as output L4 gives rocker-crank. If s + l = p + q, the linkage is a change-point mechanism; if s + l > p + q, it is a non-Grashof triple rocker."
+    },
+    {
+      "clause_id": "SCLATER-CH5-TRANSMISSION-ANGLE",
+      "standard_code": "SCLATER-CH5",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 5 (Design of Crank-and-Rocker Links for Optimum Force Transmission, pp. 121-123)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Four-bar linkage transmission angle limits 40 deg <= mu <= 140 deg (Góc truyền lực tối thiểu mu >= 40 độ trong cơ cấu bốn khâu bản lề — Neil Sclater Ch. 5)",
+      "content": "Per Neil Sclater Ch. 5 (pp. 121-123): the transmission angle mu between coupler L3 and output rocker L4 governs effective torque transmission and binding resistance. For full-rotation crank mechanisms, extreme transmission angles occur when crank L2 is collinear with ground L1 (diagonal d = |L1 - L2| and d = L1 + L2): cos(mu) = (L3^2 + L4^2 - d^2) / (2*L3*L4). Good mechanical design maintains mu_min >= 40 deg and mu_max <= 140 deg (closer to 90 deg for high-speed or heavy-load drives) to prevent pivot jamming."
+    },
+    {
+      "clause_id": "SCLATER-CH5-STRAIGHT-LINE-LINKAGES",
+      "standard_code": "SCLATER-CH5",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 1 (pp. 7-8) & Ch. 5 (Five Linkages for Straight-Line Motion, pp. 95-96)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Approximate (Watt, Chebyshev) vs exact (Peaucellier-Lipkin) straight-line linkages (Cơ cấu vẽ đường thẳng gần đúng Watt, Chebyshev và chính xác Peaucellier-Lipkin)",
+      "content": "Per Neil Sclater Ch. 1 & Ch. 5: straight-line linkages eliminate sliding guide friction using pure revolute joints. Watt's four-bar traces a lemniscate whose central crossing segment is approximately linear; Chebyshev's crossed symmetric four-bar (L1:L2:L3:L4 = 2.0:2.5:1.0:2.5) generates a flatter horizontal segment at the coupler midpoint. The 8-bar Peaucellier-Lipkin inversor (OA*OB = L_long^2 - L_rhombus^2 with ground spacing equal to input crank) generates a mathematically exact straight line."
+    },
+    {
+      "clause_id": "SCLATER-CH5-TOGGLE-FORCE-AMPLIFICATION",
+      "standard_code": "SCLATER-CH5",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 5 (Toggle Linkages, pp. 116-117) & Ch. 9 (Clamps, pp. 238-245)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Toggle linkage mechanical advantage and over-center self-locking (Khuếch đại lực cơ cấu khớp khuỷu toggle và tự khóa vượt điểm chết)",
+      "content": "Per Neil Sclater Ch. 5 & Ch. 9: a toggle mechanism amplifies input effort as two hinged links approach collinearity: ideally F_out / F_in = 1 / (2*tan(alpha)), approaching infinity as elbow angle alpha -> 0. Pushing the knee slightly past dead center against a positive stop produces over-center mechanical self-locking that holds clamping load without continuous actuator force. Because peak load rises sharply with tiny thickness tolerances, include elastic compliance or adjustable stop screws and check link buckling."
+    },
+    {
+      "clause_id": "SCLATER-CH5-SLIDER-CRANK-SCOTCH-YOKE",
+      "standard_code": "SCLATER-CH5",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 1 (p. 8), Ch. 5 (Design of Slider-Crank Mechanisms, p. 129) & Ch. 13 (p. 328)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Slider-crank kinematics (inline and offset) vs Scotch yoke pure harmonic motion (Động học cơ cấu tay quay - con trượt chính tâm, lệch tâm và cơ cấu sin Scotch Yoke)",
+      "content": "Per Neil Sclater Ch. 5 (p. 129): a slider-crank with crank radius r, rod length l, and offset e requires l > r + |e| for full crank rotation. Exact rod angle is beta = asin((r*sin(theta) - e)/l) and slider displacement is x = r*cos(theta) + l*cos(beta). For inline slider-cranks (e = 0), stroke S = 2*r, time ratio Q = 1.0, and peak TDC acceleration is a_max = -r*omega^2*(1 + r/l) (keep r/l <= 0.30 to control secondary harmonics and side thrust). By contrast, a Scotch yoke produces pure harmonic displacement x = r*cos(theta) with zero higher harmonics at the cost of higher slot-pin sliding wear."
+    },
+    {
+      "clause_id": "SCLATER-CH5-QUICK-RETURN-TIME-RATIO",
+      "standard_code": "SCLATER-CH5",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 1 (p. 9) & Ch. 5 (Accelerating/Decelerating Linear Motions, pp. 99-100)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Quick-return mechanisms (Whitworth, offset slider-crank) and time ratio Q (Cơ cấu hồi tốc Whitworth, con trượt lệch tâm và hệ số thời gian Q)",
+      "content": "Per Neil Sclater Ch. 1 & Ch. 5: quick-return mechanisms (Whitworth slotted-bar shaper drives, crank-shaper inversions, and offset slider-cranks) execute the loaded working stroke over crank angle alpha_work > 180 deg and return rapidly over alpha_ret < 180 deg, yielding time ratio Q = alpha_work / alpha_ret > 1. For an offset slider-crank, dead-center angles gamma1 = asin(e/(l+r)) and gamma2 = asin(e/(l-r)) give Q = (180 + |gamma2 - gamma1|) / (180 - |gamma2 - gamma1|) and extended stroke S = sqrt((l+r)^2 - e^2) - sqrt((l-r)^2 - e^2) > 2*r."
+    },
+    {
+      "clause_id": "SCLATER-CH6-PLANETARY-WILLIS-EQUATION",
+      "standard_code": "SCLATER-CH6",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 6 (Planetary Gear Systems, pp. 146-152)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Planetary (epicyclic) gear train Willis equation and assembly conditions (Phương trình Willis và điều kiện lắp ráp hệ bánh răng hành tinh — Neil Sclater Ch. 6)",
+      "content": "Per Neil Sclater Ch. 6 (pp. 146-152): epicyclic/planetary gear ratios follow the Willis relative-velocity equation (omega_ring - omega_carrier) / (omega_sun - omega_carrier) = -z_sun / z_ring. With a stationary ring gear (omega_ring = 0), reduction ratio from sun input to carrier output is i = 1 + z_ring / z_sun. Standard symmetric planetary sets must satisfy coaxiality (z_ring = z_sun + 2*z_planet), equal-spacing assembly ((z_sun + z_ring) divisible by planet count N_p), and adjacent planet tip-circle clearance."
+    },
+    {
+      "clause_id": "SCLATER-CH6-HIGH-RATIO-HARMONIC-CYCLOIDAL",
+      "standard_code": "SCLATER-CH6",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 6 (Cycloid & Flexible High-Ratio Speed Reducers, pp. 138-144, 171)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "High-ratio compact speed reducers: worm, harmonic strain-wave, and cycloidal drives (Hộp giảm tốc tỷ số truyền lớn nhỏ gọn: trục vít, sóng biến dạng Harmonic và xyclôit)",
+      "content": "Per Neil Sclater Ch. 6: when compact single-stage reductions exceeding 15:1 are required, choose among worm drives (10:1-80:1, right-angle, optional self-locking when gamma < phi', lower efficiency 30-85%), harmonic strain-wave drives (50:1-160:1, i = -z_flex/(z_circ - z_flex), zero backlash for robot joints, flexspline fatigue-limited), and cycloidal pin-wheel reducers (11:1-119:1, i = N_lobes when N_pins = N_lobes + 1, dual 180-deg balanced discs, up to 500% shock capacity)."
+    },
+    {
+      "clause_id": "SCLATER-CH7-GENEVA-EXTERNAL-INTERNAL",
+      "standard_code": "SCLATER-CH7",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 7 (Kinematics of External and Internal Geneva Wheels, pp. 198-204)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "External vs internal Geneva wheel indexing, dwell ratio, and peak acceleration (Động học cơ cấu Man ngoài và Man trong: tỷ số dừng/quay và gia tốc cực đại — Neil Sclater Ch. 7)",
+      "content": "Per Neil Sclater Ch. 7 (pp. 198-204): an external Geneva wheel with n >= 3 slots and crank radius R has half-angle beta0 = pi/n, center distance C = R/sin(beta0), wheel radius R_w = R*cot(beta0), indexing ratio 1/2 - 1/n, and dwell ratio 1/2 + 1/n (always > 50% dwell). Peak wheel speed at theta=0 is omega_2max = omega_1*sin(beta0)/(1 - sin(beta0)), entry/exit acceleration is alpha_entry = omega_1^2*tan(beta0), and peak acceleration occurs at cos(theta_peak) = sqrt(((1+m^2)/(4*m))^2 + 2) - (1+m^2)/(4*m) with m = 1/sin(beta0). Avoid n = 3 at speed due to severe impact shock (~31.4*omega_1^2). Internal Genevas give dwell < 50% and much lower acceleration."
+    },
+    {
+      "clause_id": "SCLATER-CH7-CAM-PRESSURE-ANGLE-CYCLOIDAL",
+      "standard_code": "SCLATER-CH7",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 1 (pp. 14-17) & Ch. 7 (Cam Mechanisms, pp. 188-191)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Cam follower pressure angle limits (<= 30 deg), undercutting, and cycloidal motion law (Góc áp lực cam <= 30 độ, cắt chân biên dạng và quy luật chuyển động xyclôit)",
+      "content": "Per Neil Sclater Ch. 1 & Ch. 7: cam profile synthesis must limit maximum pressure angle phi <= 30 deg for translating roller followers (<= 45 deg for oscillating followers) to prevent stem binding; prevent undercutting by ensuring minimum pitch-curve radius rho_min > roller radius r_r (or R_base + s + s'' > 0 for flat-face followers). For high-speed dwell-rise-dwell cams, cycloidal displacement s(theta) = h*(theta/beta - sin(2*pi*theta/beta)/(2*pi)) gives zero acceleration at dwell boundaries, eliminating infinite jerk shock."
+    },
+    {
+      "clause_id": "SCLATER-CH8-OVERRUNNING-CLUTCH-BRAKE",
+      "standard_code": "SCLATER-CH8",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 8 (Overrunning & Sprag Clutches and Friction Brakes, pp. 212, 221-228)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Overrunning / sprag freewheel clutches and friction brake selection (Ly hợp một chiều chêm sprag và lựa chọn phanh đai / phanh đĩa ma sát — Neil Sclater Ch. 8)",
+      "content": "Per Neil Sclater Ch. 8: overrunning sprag and roller clutches wedge automatically when strut angle alpha < atan(mu), serving overrunning (freewheeling), anti-reverse backstopping, and backlash-free indexing on hardened races (HRC 60-62) with separate radial support bearings. For friction brakes, wrapped band brakes follow Euler's capstan law F1/F2 = exp(mu*theta) (high self-energizing gain in one direction), whereas caliper disc brakes provide linear bidirectional torque and superior thermal dissipation."
+    },
+    {
+      "clause_id": "SCLATER-CH11-POWER-SCREW-SELF-LOCKING",
+      "standard_code": "SCLATER-CH11",
+      "iso_code": "ISO 2901:2016",
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 1 (p. 4), Ch. 11 (Screw Devices, pp. 293-299) & Ch. 13 (Ball Screws, p. 338)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Trapezoidal/Acme power screw torque, self-locking (lambda < phi'), and efficiency vs ball screw (Mômen nâng hạ, điều kiện tự hãm và hiệu suất trục vít me thang so với vít me bi)",
+      "content": "Per Neil Sclater Ch. 1, Ch. 11 & Shigley Ch. 8: a trapezoidal (30 deg ISO Tr / 29 deg Acme) or square (0 deg) power screw of pitch diameter d_m and lead L = starts*p has lead angle lambda = atan(L/(pi*d_m)) and modified friction angle phi' = atan(mu/cos(alpha)) with alpha = thread_angle/2. Raising thread torque is T_R = (F*d_m/2)*(pi*mu*d_m + L*cos(alpha))/(pi*d_m*cos(alpha) - mu*L) plus collar torque F*mu_c*d_c/2; lowering thread torque is T_L = (F*d_m/2)*(pi*mu*d_m - L*cos(alpha))/(pi*d_m*cos(alpha) + mu*L). The screw self-locks iff lambda < phi' (T_L_thread > 0), which inherently limits thread efficiency eta = tan(lambda)/tan(lambda+phi') < 50%. Recirculating ball screws achieve >90% efficiency but require a holding brake on vertical loads."
+    },
+    {
+      "clause_id": "SCLATER-CH12-CARDAN-UNIVERSAL-PHASING",
+      "standard_code": "SCLATER-CH12",
+      "iso_code": null,
+      "clause_ref": "Neil Sclater 5th Ed. Ch. 12 (Parallel Couplings & Universal Shaft Couplings, pp. 302, 308-310)",
+      "system": "TCVN/ISO",
+      "domain": "mechanisms",
+      "title": "Single Cardan/Universal joint speed fluctuation and Double Cardan CV phasing (Dao động tốc độ khớp các-đăng đơn và điều kiện phối pha đồng tốc khớp các-đăng kép — Neil Sclater Ch. 12)",
+      "content": "Per Neil Sclater Ch. 12 (pp. 302, 308-310): a single Hooke/Cardan universal joint operating at shaft angle gamma produces twice-per-revolution driven speed fluctuation between omega_1*cos(gamma) and omega_1*sec(gamma). To achieve exact constant velocity (1:1) with a Double Cardan shaft, three phasing conditions must hold: equal joint angles (gamma_1 = gamma_2), both intermediate-shaft yokes lie in the same plane, and all three shaft axes are coplanar. For purely parallel radial shaft offset without angular error, an Oldham coupling transmits exact 1:1 constant velocity."
     }
   ]
 }

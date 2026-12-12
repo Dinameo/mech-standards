@@ -35,6 +35,11 @@ from mech_standards.p2_solvers import (
     calc_shaft_design,
     calc_vbelt_drive,
 )
+from mech_standards.p3_solvers import (
+    calc_four_bar_linkage,
+    calc_mechanism_kinematics,
+    lookup_mechanism,
+)
 
 
 @lru_cache(maxsize=4)
@@ -683,8 +688,10 @@ __all__ = [
     "calc_bearing_life",
     "calc_bolted_joint",
     "calc_bonus_tolerance",
+    "calc_four_bar_linkage",
     "calc_gear_geometry_forces",
     "calc_gearbox_housing_dims",
+    "calc_mechanism_kinematics",
     "calc_shaft_design",
     "calc_taper",
     "calc_vbelt_drive",
@@ -696,6 +703,7 @@ __all__ = [
     "lookup_key_keyway",
     "lookup_machine_joint_fit",
     "lookup_material",
+    "lookup_mechanism",
     "lookup_metric_thread",
     "lookup_spline_fit",
     "lookup_standard_taper",

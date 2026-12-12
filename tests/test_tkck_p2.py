@@ -1011,7 +1011,7 @@ def test_p2_mcp_stdio_all_27_tools_end_to_end() -> None:
             }
 
     out = asyncio.run(_exercise_p2_mcp())
-    assert out["tool_count"] == 27
+    assert out["tool_count"] == 30
     assert {
         "calc_shaft_design",
         "calc_bolted_joint",

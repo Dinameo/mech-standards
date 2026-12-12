@@ -52,6 +52,9 @@ LLMs must **NEVER** recall tolerance table values, fit limits, general tolerance
 | ISO 281 / Shigley Ch. 11 / Trinh Chat T1 rolling bearing life & required `C` | `calc_bearing_life` | `mech-standards bearing-life --type ball --fr <Fr> --rpm <n> --C <C>` |
 | Cylindrical spur/helical gear geometry (`ISO 54`), contact ratios & mesh forces | `calc_gear_geometry_forces` | `mech-standards gear-design --module <mn> --z1 <z1> --z2 <z2> --helix <beta>` |
 | Classical V-belt drive geometry (`ISO 4184`, `Z/O..E`), exact center distance & wrap angle | `calc_vbelt_drive` | `mech-standards vbelt-drive <A\|B\|C> <d1_mm> --ratio <u> --rpm1 <n1>` |
+| Curated mechanism catalog (Neil Sclater 5th Ed.: 39 mechanisms across 7 families, EN/VI) | `lookup_mechanism` | `mech-standards mechanism --query "<q>" --category <cat> --conversion <tag>` |
+| Four-bar linkage Grashof classification, extreme transmission angles & loop-closure kinematics | `calc_four_bar_linkage` | `mech-standards four-bar --ground <L1> --input <L2> --coupler <L3> --output <L4> --angle <deg>` |
+| Classic mechanism kinematics & forces (external Geneva wheel, slider-crank, power screw) | `calc_mechanism_kinematics` | `mech-standards mech-kinematics <geneva_external\|slider_crank\|power_screw> ...` |
 | Inspect 3D STEP/IGES CAD model features & mass (`[cad]` extra) | `inspect_step_model` | `mech-standards inspect-step <part.step> --material C45` |
 | Export 3D STEP/IGES to 2D TCVN/ISO/ASME DXF/SVG/PDF (`[cad]` extra) | `export_step_drawing` | `mech-standards export-drawing <part.step> --out <dir> --sheet A3 --system ISO` |
 
