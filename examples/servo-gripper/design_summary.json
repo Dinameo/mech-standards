@@ -1,0 +1,80 @@
+{
+  "parts": {
+    "Base_Plate": {
+      "bbox_mm": [
+        81.4,
+        67.65,
+        16.3
+      ],
+      "volume_cm3": 21.31
+    },
+    "Top_Retainer_Plate": {
+      "bbox_mm": [
+        79.4,
+        44.0,
+        4.4
+      ],
+      "volume_cm3": 9.97
+    },
+    "Drive_Gear": {
+      "bbox_mm": [
+        29.99,
+        62.35,
+        6.0
+      ],
+      "volume_cm3": 3.96
+    },
+    "Driven_Gear": {
+      "bbox_mm": [
+        29.69,
+        62.49,
+        6.0
+      ],
+      "volume_cm3": 4.8
+    },
+    "Parallel_Link": {
+      "bbox_mm": [
+        11.0,
+        53.0,
+        6.0
+      ],
+      "volume_cm3": 2.32
+    },
+    "Gripper_Jaw_R": {
+      "bbox_mm": [
+        44.5,
+        59.0,
+        16.8
+      ],
+      "volume_cm3": 8.07
+    },
+    "Gripper_Jaw_L": {
+      "bbox_mm": [
+        44.5,
+        59.0,
+        16.8
+      ],
+      "volume_cm3": 8.07
+    }
+  },
+  "assembly": {
+    "neutral_bbox_mm": [
+      125.58,
+      125.4,
+      50.3
+    ],
+    "closed_bbox_mm": [
+      89.09,
+      132.59,
+      50.3
+    ],
+    "open_bbox_mm": [
+      153.53,
+      108.75,
+      50.3
+    ],
+    "jaw_opening_min_mm": 0.09,
+    "jaw_opening_neutral_mm": 36.58,
+    "jaw_opening_max_mm": 64.53
+  }
+}

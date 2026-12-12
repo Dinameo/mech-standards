@@ -18,6 +18,7 @@
 - [Tổng quan và kiến trúc Neuro-Symbolic](#tổng-quan-và-kiến-trúc-neuro-symbolic)
 - [Danh mục 30 công cụ MCP và 30 lệnh CLI](#danh-mục-30-công-cụ-mcp-và-30-lệnh-cli)
 - [Minh họa bản vẽ 2D và ví dụ kiểm chứng thực tế](#minh-họa-bản-vẽ-2d-và-ví-dụ-kiểm-chứng-thực-tế)
+- [Ví dụ ứng dụng thực tế: Kẹp gắp song song 2 hàm dùng servo MG996R (in 3D)](#ví-dụ-ứng-dụng-thực-tế-kẹp-gắp-song-song-2-hàm-dùng-servo-mg996r-in-3d)
 - [Hướng dẫn cài đặt và tích hợp MCP](#hướng-dẫn-cài-đặt-và-tích-hợp-mcp)
 - [Ma trận tiêu chuẩn, bẫy mã và 8 tài liệu nguồn](#ma-trận-tiêu-chuẩn-bẫy-mã-và-8-tài-liệu-nguồn)
 - [Kiểm thử và bộ chuẩn đối chiếu](#kiểm-thử-và-bộ-chuẩn-đối-chiếu)
@@ -257,6 +258,72 @@ mech-standards export-drawing part.step --out ./drawings \
 
 ---
 
+## Ví dụ ứng dụng thực tế: Kẹp gắp song song 2 hàm dùng servo MG996R (in 3D)
+
+Bên cạnh kiểm chứng đơn lẻ từng chi tiết, kho mã nguồn cung cấp trọn bộ ví dụ thực tế cụm **kẹp gắp song song 2 hàm dùng servo MG996R tối ưu cho in 3D FDM** tại [`examples/servo-gripper/`](examples/servo-gripper/README.md). Toàn bộ mô hình 3D tham số được dựng bằng `build123d` (không lưu tệp nhị phân `.step`/`.stl`/`.glb` nặng trong Git; người dùng có thể tái sinh cục bộ bằng script sạch đường dẫn), kèm 7 bản vẽ kỹ thuật PDF khổ `A3` chuẩn `ISO 2768-mK` và đối chiếu trực tiếp với các công cụ `mech-standards`.
+
+### Kết xuất 3D đa góc nhìn và kiểm chứng động học 3 trạng thái
+
+![Kết xuất 3D đa góc nhìn cụm kẹp gắp song song MG996R](docs/assets/examples/servo-gripper/preview_sheet.png)
+
+![Kiểm chứng động học 3 trạng thái đóng, trung gian và mở của cụm kẹp gắp MG996R](docs/assets/examples/servo-gripper/kinematics_poses.png)
+
+### Thông số thiết kế và kết quả kiểm chứng cụm lắp
+
+Số liệu tổng hợp trực tiếp từ hồ sơ [`examples/servo-gripper/design_summary.json`](examples/servo-gripper/design_summary.json) và mã nguồn tham số [`build_gripper.py`](examples/servo-gripper/scripts/build_gripper.py):
+
+| Hạng mục thiết kế | Giá trị kiểm chứng | Tiêu chuẩn và công cụ `mech-standards` liên quan |
+| --- | --- | --- |
+| **Hành trình kẹp 2 hàm song song** | Đóng: `0.09 mm` ($\theta = 8^\circ$); Trung gian: `36.58 mm` ($\theta = 35^\circ$); Mở: `64.53 mm` ($\theta = 65^\circ$) | Cơ cấu 4 khâu song song (`calc_four_bar_linkage`, `lookup_mechanism`) |
+| **Kích thước bao cụm lắp (`mm`)** | Đóng: `89.09 x 132.59 x 50.3`; Trung gian: `125.58 x 125.4 x 50.3`; Mở: `153.53 x 108.75 x 50.3` | Kiểm tra **0 va chạm** ở cả 3 trạng thái đóng / trung gian / mở |
+| **Bộ truyền bánh răng thân khai (`1:1`)** | $m = 1.5\thinspace\mathrm{mm}$, $Z = 18$, $\alpha = 20^\circ$, $d = 27.0\thinspace\mathrm{mm}$, $a = 27.4\thinspace\mathrm{mm}$ (bù khe hở FDM `+0.4 mm`) | `calc_gear_geometry_forces` (`ISO 54`), `lookup_gear_accuracy` (`TCVN 1067`) |
+| **Dung sai chung và soát xét bản vẽ** | `ISO 2768-mK` (`TCVN 2263-1/2`); 1 bản vẽ lắp kèm BOM + 6 bản vẽ chế tạo cho 7 chi tiết in 3D (không vẽ riêng servo COTS) | `lookup_general_tolerance`, `get_drawing_review_checklist` (42 quy tắc) |
+
+| Chi tiết chế tạo (in 3D) | Kích thước bao `bbox_mm` (`X x Y x Z`) | Thể tích (`cm³`) | Số lượng | Bản vẽ kỹ thuật PDF |
+| --- | --- | :---: | :---: | --- |
+| `Base_Plate` (Thân đế gắn servo) | `81.4 x 67.65 x 16.3` | `21.31` | `1` | [`BV-02_Base_Plate.pdf`](examples/servo-gripper/drawings/BV-02_Base_Plate.pdf) |
+| `Top_Retainer_Plate` (Tấm nắp giữ trục trên) | `79.4 x 44.0 x 4.4` | `9.97` | `1` | [`BV-03_Top_Retainer_Plate.pdf`](examples/servo-gripper/drawings/BV-03_Top_Retainer_Plate.pdf) |
+| `Drive_Gear` (Bánh răng chủ động và tay quay) | `29.99 x 62.35 x 6.0` | `3.96` | `1` | [`BV-04_Drive_Gear.pdf`](examples/servo-gripper/drawings/BV-04_Drive_Gear.pdf) |
+| `Driven_Gear` (Bánh răng bị động và tay quay) | `29.69 x 62.49 x 6.0` | `4.8` | `1` | [`BV-05_Driven_Gear.pdf`](examples/servo-gripper/drawings/BV-05_Driven_Gear.pdf) |
+| `Parallel_Link` (Thanh truyền song song) | `11.0 x 53.0 x 6.0` | `2.32` | `2` | [`BV-06_Parallel_Link.pdf`](examples/servo-gripper/drawings/BV-06_Parallel_Link.pdf) |
+| `Gripper_Jaw_R` (Má kẹp phải) | `44.5 x 59.0 x 16.8` | `8.07` | `1` | [`BV-07_Gripper_Jaw.pdf`](examples/servo-gripper/drawings/BV-07_Gripper_Jaw.pdf) |
+| `Gripper_Jaw_L` (Má kẹp trái đối xứng) | `44.5 x 59.0 x 16.8` | `8.07` | `1` | [`BV-07_Gripper_Jaw.pdf`](examples/servo-gripper/drawings/BV-07_Gripper_Jaw.pdf) |
+
+### Bản vẽ lắp chuẩn `ISO 2768-mK` (`BV-01_Assembly`) và bộ 7 bản vẽ PDF
+
+![Bản vẽ lắp cụm kẹp gắp song song servo MG996R chuẩn ISO 2768-mK kèm BOM](docs/assets/examples/servo-gripper/BV-01_Assembly.png)
+
+| Mã bản vẽ | Nội dung bản vẽ (khổ A3, chuẩn `ISO 2768-mK`) | Tỷ lệ | Tệp PDF |
+| :---: | --- | :---: | --- |
+| `BV-01` | Cụm kẹp gắp song song dùng servo MG996R (kèm bảng kê BOM) | `1:1` | [`BV-01_Assembly.pdf`](examples/servo-gripper/drawings/BV-01_Assembly.pdf) |
+| `BV-02` | Thân đế gắn servo MG996R (`Base_Plate`) | `1.5:1` | [`BV-02_Base_Plate.pdf`](examples/servo-gripper/drawings/BV-02_Base_Plate.pdf) |
+| `BV-03` | Tấm nắp giữ trục trên (`Top_Retainer_Plate`) | `1.8:1` | [`BV-03_Top_Retainer_Plate.pdf`](examples/servo-gripper/drawings/BV-03_Top_Retainer_Plate.pdf) |
+| `BV-04` | Bánh răng chủ động và tay quay (`Drive_Gear`) | `2:1` | [`BV-04_Drive_Gear.pdf`](examples/servo-gripper/drawings/BV-04_Drive_Gear.pdf) |
+| `BV-05` | Bánh răng bị động và tay quay (`Driven_Gear`) | `2:1` | [`BV-05_Driven_Gear.pdf`](examples/servo-gripper/drawings/BV-05_Driven_Gear.pdf) |
+| `BV-06` | Thanh truyền song song (`Parallel_Link`) | `2.5:1` | [`BV-06_Parallel_Link.pdf`](examples/servo-gripper/drawings/BV-06_Parallel_Link.pdf) |
+| `BV-07` | Má kẹp song song trái/phải đối xứng gương (`Gripper_Jaw_R` / `Gripper_Jaw_L`) | `2:1` | [`BV-07_Gripper_Jaw.pdf`](examples/servo-gripper/drawings/BV-07_Gripper_Jaw.pdf) |
+
+<details>
+<summary>Xem trước 6 bản vẽ chi tiết chế tạo (BV-02 đến BV-07)</summary>
+
+| `BV-02`: Thân đế gắn servo (`Base_Plate`) | `BV-03`: Tấm nắp giữ trục (`Top_Retainer_Plate`) |
+| --- | --- |
+| ![BV-02 Thân đế gắn servo](docs/assets/examples/servo-gripper/BV-02_Base_Plate.png) | ![BV-03 Tấm nắp giữ trục trên](docs/assets/examples/servo-gripper/BV-03_Top_Retainer_Plate.png) |
+
+| `BV-04`: Bánh răng chủ động (`Drive_Gear`) | `BV-05`: Bánh răng bị động (`Driven_Gear`) |
+| --- | --- |
+| ![BV-04 Bánh răng chủ động](docs/assets/examples/servo-gripper/BV-04_Drive_Gear.png) | ![BV-05 Bánh răng bị động](docs/assets/examples/servo-gripper/BV-05_Driven_Gear.png) |
+
+| `BV-06`: Thanh truyền song song (`Parallel_Link`) | `BV-07`: Má kẹp song song (`Gripper_Jaw`) |
+| --- | --- |
+| ![BV-06 Thanh truyền song song](docs/assets/examples/servo-gripper/BV-06_Parallel_Link.png) | ![BV-07 Má kẹp song song](docs/assets/examples/servo-gripper/BV-07_Gripper_Jaw.png) |
+
+</details>
+
+Để tái sinh toàn bộ tệp 3D `.STEP`/`.STL`/`.GLB`, bản vẽ PDF và ảnh render trên máy cục bộ, xem hướng dẫn tại [`examples/servo-gripper/README.md`](examples/servo-gripper/README.md) và mã nguồn tại [`examples/servo-gripper/scripts/`](examples/servo-gripper/scripts/build_gripper.py).
+
+---
+
 ## Hướng dẫn cài đặt và tích hợp MCP
 
 Hệ thống yêu cầu `Python >= 3.11` (khuyến nghị và kiểm thử đầy đủ trên **Python 3.13**). Gói phụ thuộc CAD (`[cad]`) được nạp trễ (lazy import), cho phép phân tách rõ giữa bản cài đặt lõi nhẹ và bản đầy đủ có xử lý `.STEP`.
@@ -465,7 +532,15 @@ Mỗi thay đổi được kiểm định bằng **546 bài kiểm thử tự đ
 mech-standards/
 ├── docs/
 │   └── assets/
-│       └── l-bracket-tcvn-iso.svg             # Bản vẽ minh họa SVG A3 chuẩn TCVN / ISO GPS
+│       ├── l-bracket-tcvn-iso.svg             # Bản vẽ minh họa SVG A3 chuẩn TCVN / ISO GPS
+│       └── examples/
+│           └── servo-gripper/                 # 2 ảnh render 3D + 7 ảnh xem trước bản vẽ kẹp gắp MG996R
+├── examples/
+│   └── servo-gripper/
+│       ├── README.md                          # Hướng dẫn tái sinh mô hình 3D và bản vẽ cục bộ
+│       ├── design_summary.json                # Hồ sơ kích thước bao, thể tích 7 chi tiết và hành trình kẹp
+│       ├── drawings/                          # 7 bản vẽ kỹ thuật PDF khổ A3 chuẩn ISO 2768-mK (BV-01..BV-07)
+│       └── scripts/                           # Mã nguồn tham số build123d, xuất PDF HLR và render 3D
 ├── skill/
 │   └── mechanical-drawing-standards/
 │       ├── SKILL.md                           # Quy trình tác tử AI Neuro-Symbolic
