@@ -47,6 +47,11 @@ LLMs must **NEVER** recall tolerance table values, fit limits, general tolerance
 | Straight-sided splines (`TCVN 2324` / `ISO 14`: `z×d×D×b` + live ISO 286 limits) | `lookup_spline_fit` | `mech-standards spline <d_mm> --series <light\|medium\|heavy> --centering <minor_d\|major_D\|flank_b> --fit <sliding\|removable\|fixed>` |
 | Cylindrical gear accuracy (`TCVN 1067:1984` / `ISO 1328-1`: `7-7-7-B`, `F_p`, `f_pt`, `F_beta`, `j_nmin`) | `lookup_gear_accuracy` | `mech-standards gear-accuracy --spec <7-7-7-B> --module <m> --pitch-dia <d> --velocity <v> --type <spur\|helical>` |
 | Cast iron gearbox housing structural sizing (Trinh Chat T2 Table 18-1..18-7) | `calc_gearbox_housing_dims` | `mech-standards housing-dims <aw_mm> --stages <1\|2\|3>` |
+| Shaft preliminary sizing & Shigley Marin / DE-Goodman / DE-ASME-Elliptic fatigue | `calc_shaft_design` | `mech-standards shaft-design --torque <T> --sut <Sut> --sy <Sy> ...` |
+| ISO 898-1 / Shigley Ch. 8 metric bolted tension joint preload, torque & factors | `calc_bolted_joint` | `mech-standards bolted-joint <M12> --class 8.8 --load <P> --stiffness-c <C>` |
+| ISO 281 / Shigley Ch. 11 / Trinh Chat T1 rolling bearing life & required `C` | `calc_bearing_life` | `mech-standards bearing-life --type ball --fr <Fr> --rpm <n> --C <C>` |
+| Cylindrical spur/helical gear geometry (`ISO 54`), contact ratios & mesh forces | `calc_gear_geometry_forces` | `mech-standards gear-design --module <mn> --z1 <z1> --z2 <z2> --helix <beta>` |
+| Classical V-belt drive geometry (`ISO 4184`, `Z/O..E`), exact center distance & wrap angle | `calc_vbelt_drive` | `mech-standards vbelt-drive <A\|B\|C> <d1_mm> --ratio <u> --rpm1 <n1>` |
 | Inspect 3D STEP/IGES CAD model features & mass (`[cad]` extra) | `inspect_step_model` | `mech-standards inspect-step <part.step> --material C45` |
 | Export 3D STEP/IGES to 2D TCVN/ISO/ASME DXF/SVG/PDF (`[cad]` extra) | `export_step_drawing` | `mech-standards export-drawing <part.step> --out <dir> --sheet A3 --system ISO` |
 

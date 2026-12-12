@@ -10,9 +10,14 @@ from typing import Any
 from mech_standards import __version__
 from mech_standards.db import build_database
 from mech_standards.engine import (
+    calc_bearing_life,
+    calc_bolted_joint,
     calc_bonus_tolerance,
+    calc_gear_geometry_forces,
     calc_gearbox_housing_dims,
+    calc_shaft_design,
     calc_taper,
+    calc_vbelt_drive,
     get_drawing_review_checklist,
     lookup_bearing_fit,
     lookup_fit,
@@ -184,6 +189,75 @@ def build_parser() -> argparse.ArgumentParser:
     p_house.add_argument("center_distance_aw_mm", type=float, help="Largest stage center distance aw in mm.")
     p_house.add_argument("--stages", type=int, default=1, choices=(1, 2, 3), help="Number of reducer stages (1, 2, or 3; default: 1).")
 
+    p_shaft = sub.add_parser("shaft-design", help="Preliminary shaft sizing (Trinh Chat T1 Ch. 10) & Shigley Ch. 6-7 Marin/DE-Goodman fatigue analysis.")
+    p_shaft.add_argument("--torque", dest="torque_nm", type=float, default=None, help="Steady torque T in N*m.")
+    p_shaft.add_argument("--power", dest="power_kw", type=float, default=None, help="Transmitted power P in kW (with --rpm).")
+    p_shaft.add_argument("--rpm", dest="speed_rpm", type=float, default=None, help="Rotational speed n in rpm.")
+    p_shaft.add_argument("--moment", dest="bending_moment_nm", type=float, default=None, help="Resultant bending moment M in N*m.")
+    p_shaft.add_argument("--tau", dest="allowable_tau_mpa", type=float, default=20.0, help="Allowable shear stress [tau] in MPa (default: 20).")
+    p_shaft.add_argument("--sigma", dest="allowable_sigma_mpa", type=float, default=None, help="Optional allowable bending stress [sigma] in MPa.")
+    p_shaft.add_argument("--sut", dest="sut_mpa", type=float, default=None, help="Ultimate tensile strength Sut in MPa (enables Shigley fatigue).")
+    p_shaft.add_argument("--sy", dest="sy_mpa", type=float, default=None, help="Yield strength Sy in MPa (enables Shigley fatigue).")
+    p_shaft.add_argument("--ma", dest="ma_nm", type=float, default=None, help="Alternating bending moment Ma in N*m.")
+    p_shaft.add_argument("--mm", dest="mm_nm", type=float, default=0.0, help="Midrange bending moment Mm in N*m.")
+    p_shaft.add_argument("--ta", dest="ta_nm", type=float, default=0.0, help="Alternating torque Ta in N*m.")
+    p_shaft.add_argument("--tm", dest="tm_nm", type=float, default=None, help="Midrange torque Tm in N*m.")
+    p_shaft.add_argument("--finish", dest="surface_finish", default="machined", choices=("ground", "machined", "cold_drawn", "hot_rolled", "as_forged"))
+    p_shaft.add_argument("--reliability", dest="reliability_pct", type=float, default=99.0, help="Reliability in percent (default: 99.0).")
+    p_shaft.add_argument("--temp", dest="temperature_c", type=float, default=20.0, help="Operating temperature in C (default: 20).")
+    p_shaft.add_argument("--kf", type=float, default=1.0, help="Bending fatigue stress concentration factor Kf.")
+    p_shaft.add_argument("--kfs", type=float, default=1.0, help="Torsion fatigue stress concentration factor Kfs.")
+    p_shaft.add_argument("--diameter", dest="diameter_mm", type=float, default=None, help="Optional shaft diameter d in mm to check.")
+    p_shaft.add_argument("--sf", dest="target_safety_factor", type=float, default=2.0, help="Target safety factor n (default: 2.0).")
+    p_shaft.add_argument("--criterion", default="goodman", choices=("goodman", "asme_elliptic", "soderberg", "gerber"))
+
+    p_bolt = sub.add_parser("bolted-joint", help="ISO 898-1 / Shigley Ch. 8 metric bolted tension joint preload, torque & safety factors.")
+    p_bolt.add_argument("thread_size", help="Metric coarse thread size (M5..M36, e.g., M12).")
+    p_bolt.add_argument("--class", dest="property_class", default="8.8", help="ISO 898-1 property class (4.6, 4.8, 5.8, 8.8, 9.8, 10.9, 12.9).")
+    p_bolt.add_argument("--joint-type", dest="joint_type", default="reusable", choices=("reusable", "permanent"))
+    p_bolt.add_argument("--k", dest="torque_coeff_k", type=float, default=0.20, help="Torque coefficient K (default: 0.20).")
+    p_bolt.add_argument("--load", dest="external_load_kn", type=float, default=None, help="External tensile load P per bolt in kN.")
+    p_bolt.add_argument("--stiffness-c", dest="stiffness_c", type=float, default=None, help="Joint stiffness constant C = kb/(kb+km) in (0, 1).")
+    p_bolt.add_argument("--kb", dest="kb_kn_mm", type=float, default=None, help="Bolt stiffness kb in kN/mm.")
+    p_bolt.add_argument("--km", dest="km_kn_mm", type=float, default=None, help="Member stiffness km in kN/mm.")
+
+    p_blife = sub.add_parser("bearing-life", help="ISO 281 / Shigley Ch. 11 / Trinh Chat T1 Ch. 11 rolling bearing life & required dynamic rating C.")
+    p_blife.add_argument("--type", dest="bearing_type", default="ball", choices=("ball", "roller"), help="Bearing type (ball p=3, roller p=10/3).")
+    p_blife.add_argument("--fr", dest="radial_load_kn", type=float, default=0.0, help="Radial load Fr in kN.")
+    p_blife.add_argument("--fa", dest="axial_load_kn", type=float, default=0.0, help="Axial load Fa in kN.")
+    p_blife.add_argument("--rpm", dest="speed_rpm", type=float, required=True, help="Shaft speed n in rpm.")
+    p_blife.add_argument("--X", dest="X", type=float, default=1.0, help="Radial load factor X (default: 1.0).")
+    p_blife.add_argument("--Y", dest="Y", type=float, default=0.0, help="Axial load factor Y (default: 0.0).")
+    p_blife.add_argument("--V", dest="V", type=float, default=1.0, help="Rotation factor V (1.0 inner rotating, 1.2 outer rotating).")
+    p_blife.add_argument("--kt", dest="kt", type=float, default=1.0, help="Temperature factor kt (default: 1.0).")
+    p_blife.add_argument("--kd", dest="kd", type=float, default=1.0, help="Shock/load factor kd (default: 1.0).")
+    p_blife.add_argument("--reliability", dest="reliability_pct", type=float, default=90.0, help="Reliability in percent (90..99.9, default: 90).")
+    p_blife.add_argument("--C", dest="dynamic_rating_c_kn", type=float, default=None, help="Bearing basic dynamic load rating C in kN.")
+    p_blife.add_argument("--target-hours", dest="target_life_hours", type=float, default=None, help="Target rating life in hours (to solve C_req).")
+
+    p_gdes = sub.add_parser("gear-design", help="Cylindrical spur/helical gear geometry, ISO 54 module check, contact ratios & mesh forces.")
+    p_gdes.add_argument("--module", dest="module_n_mm", type=float, required=True, help="Normal module mn in mm.")
+    p_gdes.add_argument("--z1", type=int, required=True, help="Pinion tooth count z1.")
+    p_gdes.add_argument("--z2", type=int, required=True, help="Gear tooth count z2.")
+    p_gdes.add_argument("--helix", dest="helix_angle_deg", type=float, default=0.0, help="Helix angle beta in deg (0 for spur).")
+    p_gdes.add_argument("--pressure-angle", dest="pressure_angle_deg", type=float, default=20.0, help="Normal pressure angle alpha_n in deg (default: 20).")
+    p_gdes.add_argument("--face-width", dest="face_width_mm", type=float, default=None, help="Face width bw in mm.")
+    p_gdes.add_argument("--torque1", dest="torque1_nm", type=float, default=None, help="Pinion torque T1 in N*m.")
+    p_gdes.add_argument("--power", dest="power_kw", type=float, default=None, help="Transmitted power P in kW.")
+    p_gdes.add_argument("--rpm1", dest="speed1_rpm", type=float, default=None, help="Pinion speed n1 in rpm.")
+    p_gdes.add_argument("--x1", type=float, default=0.0, help="Pinion profile shift x1.")
+    p_gdes.add_argument("--x2", type=float, default=0.0, help="Gear profile shift x2.")
+
+    p_vbelt = sub.add_parser("vbelt-drive", help="Classical V-belt geometry, ISO 4184 standard snapping, exact center distance & wrap angle.")
+    p_vbelt.add_argument("profile", help="Classical V-belt profile (Z/O, A, B, C, D, E).")
+    p_vbelt.add_argument("d1_mm", type=float, help="Small pulley pitch diameter d1 in mm.")
+    p_vbelt.add_argument("--ratio", type=float, default=None, help="Target transmission ratio u.")
+    p_vbelt.add_argument("--d2", dest="d2_mm", type=float, default=None, help="Large pulley pitch diameter d2 in mm.")
+    p_vbelt.add_argument("--rpm1", dest="speed1_rpm", type=float, default=1450.0, help="Small pulley speed n1 in rpm (default: 1450).")
+    p_vbelt.add_argument("--power", dest="power_kw", type=float, default=None, help="Transmitted power P in kW.")
+    p_vbelt.add_argument("--slip", dest="slip_factor", type=float, default=0.015, help="Elastic slip factor (default: 0.015).")
+    p_vbelt.add_argument("--center-dist", dest="target_center_distance_mm", type=float, default=None, help="Optional target center distance a in mm.")
+
     p_step = sub.add_parser(
         "inspect-step",
         help="Inspect a 3D STEP/IGES CAD file (requires optional [cad] extra) and extract mechanical features.",
@@ -352,6 +426,80 @@ def main(argv: list[str] | None = None) -> int:
             res = calc_gearbox_housing_dims(
                 center_distance_aw_mm=args.center_distance_aw_mm,
                 stages=args.stages,
+            )
+        elif args.command == "shaft-design":
+            res = calc_shaft_design(
+                torque_nm=args.torque_nm,
+                power_kw=args.power_kw,
+                speed_rpm=args.speed_rpm,
+                bending_moment_nm=args.bending_moment_nm,
+                allowable_tau_mpa=args.allowable_tau_mpa,
+                allowable_sigma_mpa=args.allowable_sigma_mpa,
+                sut_mpa=args.sut_mpa,
+                sy_mpa=args.sy_mpa,
+                ma_nm=args.ma_nm,
+                mm_nm=args.mm_nm,
+                ta_nm=args.ta_nm,
+                tm_nm=args.tm_nm,
+                surface_finish=args.surface_finish,
+                reliability_pct=args.reliability_pct,
+                temperature_c=args.temperature_c,
+                kf=args.kf,
+                kfs=args.kfs,
+                diameter_mm=args.diameter_mm,
+                target_safety_factor=args.target_safety_factor,
+                criterion=args.criterion,
+            )
+        elif args.command == "bolted-joint":
+            res = calc_bolted_joint(
+                thread_size=args.thread_size,
+                property_class=args.property_class,
+                joint_type=args.joint_type,
+                torque_coeff_k=args.torque_coeff_k,
+                external_load_kn=args.external_load_kn,
+                stiffness_c=args.stiffness_c,
+                kb_kn_mm=args.kb_kn_mm,
+                km_kn_mm=args.km_kn_mm,
+            )
+        elif args.command == "bearing-life":
+            res = calc_bearing_life(
+                bearing_type=args.bearing_type,
+                radial_load_kn=args.radial_load_kn,
+                axial_load_kn=args.axial_load_kn,
+                speed_rpm=args.speed_rpm,
+                X=args.X,
+                Y=args.Y,
+                V=args.V,
+                kt=args.kt,
+                kd=args.kd,
+                reliability_pct=args.reliability_pct,
+                dynamic_rating_c_kn=args.dynamic_rating_c_kn,
+                target_life_hours=args.target_life_hours,
+            )
+        elif args.command == "gear-design":
+            res = calc_gear_geometry_forces(
+                module_n_mm=args.module_n_mm,
+                z1=args.z1,
+                z2=args.z2,
+                helix_angle_deg=args.helix_angle_deg,
+                pressure_angle_deg=args.pressure_angle_deg,
+                face_width_mm=args.face_width_mm,
+                torque1_nm=args.torque1_nm,
+                power_kw=args.power_kw,
+                speed1_rpm=args.speed1_rpm,
+                x1=args.x1,
+                x2=args.x2,
+            )
+        elif args.command == "vbelt-drive":
+            res = calc_vbelt_drive(
+                profile=args.profile,
+                d1_mm=args.d1_mm,
+                ratio=args.ratio,
+                d2_mm=args.d2_mm,
+                speed1_rpm=args.speed1_rpm,
+                power_kw=args.power_kw,
+                slip_factor=args.slip_factor,
+                target_center_distance_mm=args.target_center_distance_mm,
             )
         elif args.command == "inspect-step":
             from mech_standards.cad import inspect_step_model

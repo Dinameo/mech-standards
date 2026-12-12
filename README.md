@@ -5,7 +5,7 @@
 [![Python 3.13+](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![MCP 2.x](https://img.shields.io/badge/MCP-2.x-111827)](https://modelcontextprotocol.io/)
 [![Standards: TCVN · ISO GPS · ASME Y14.5-2018](https://img.shields.io/badge/Standards-TCVN%20%C2%B7%20ISO%20GPS%20%C2%B7%20ASME%20Y14.5--2018-0B5394)](#supported-standards--high-risk-code-traps)
-[![Tests: 338/338 Passing](https://img.shields.io/badge/Tests-338%2F338%20Passing-16A34A)](#verification--golden-benchmark)
+[![Tests: 427/427 Passing](https://img.shields.io/badge/Tests-427%2F427%20Passing-16A34A)](#verification--golden-benchmark)
 [![Lint: Ruff Clean](https://img.shields.io/badge/Lint-Ruff%20Clean-16A34A)](#verification--golden-benchmark)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4B5563)](pyproject.toml)
 
@@ -49,14 +49,14 @@ flowchart LR
     end
 
     subgraph L2["Layer 2: Protocol & Skill Interface"]
-        MCP["MCP Stdio Server: mech-standards-mcp (22 Tools, 2 Resources, 1 Prompt)"]
+        MCP["MCP Stdio Server: mech-standards-mcp (27 Tools, 2 Resources, 1 Prompt)"]
         SKILL["AI Skill Protocol (SKILL.md + Standards Matrix + ISO vs ASME Rules)"]
     end
 
     subgraph L3["Layer 3: Deterministic Engine, Knowledge Base & Optional CAD"]
         ISO286["iso286.py (Exact ISO 286-1/2 & TCVN 2244-2245 Solver)"]
-        ENGINE["engine.py + p0_solvers.py + p1_solvers.py (20 Deterministic Standards & Design Solvers)"]
-        DB["SQLite + JSON Knowledge Base (66 Standards, 57 Clauses, FTS5 bm25)"]
+        ENGINE["engine.py + p0_solvers.py + p1_solvers.py + p2_solvers.py (25 Deterministic Standards & Design Solvers)"]
+        DB["SQLite + JSON Knowledge Base (66 Standards, 72 Clauses, FTS5 bm25)"]
         CAD["cad/ [optional] (OCP STEP/IGES HLR Projector + TCVN/ISO Layout + DXF/SVG/PDF)"]
     end
 
@@ -95,7 +95,7 @@ The A3 engineering drawing below (`BV-CK-LBR-01`, *Giá đỡ chữ L*, Material
 
 ## Supported Standards & High-Risk Code Traps
 
-The registry stores **66 verified standards** across Vietnam (VSQI / TCVN), ISO TC 10 / TC 213, ASME Y14, and BSI frameworks, paired with **57 curated bilingual clauses** indexed in SQLite FTS5.
+The registry stores **66 verified standards** across Vietnam (VSQI / TCVN), ISO TC 10 / TC 213, ASME Y14, and BSI frameworks, paired with **72 curated bilingual clauses** indexed in SQLite FTS5.
 
 ### Verified Standards Coverage Matrix
 
@@ -157,7 +157,7 @@ uv pip install -e ".[dev]"
 uv pip install -e ".[dev,cad]"
 ```
 
-The `[cad]` extra (`cadquery-ocp>=7.8`, `ezdxf>=1.4.0`, `matplotlib>=3.9.0`) is lazily imported — all 20 core & P0/P1 mechanical design tools, CLI commands, and 325 non-CAD tests remain 100% functional without CAD packages installed.
+The `[cad]` extra (`cadquery-ocp>=7.8`, `ezdxf>=1.4.0`, `matplotlib>=3.9.0`) is lazily imported — all 25 core & P0/P1/P2 mechanical design tools, CLI commands, and 414 non-CAD tests remain 100% functional without CAD packages installed.
 
 Run tests and linter:
 
@@ -314,11 +314,23 @@ mech-standards housing-dims 200 --stages 2
 
 Provides verified gearbox/machine joint fits (`H7/k6`, `H7/m6`, `H7/e8`, `H7/s6`, `Ra`, GD&T controls) from Trịnh Chất Tập 2 Ch. 20, straight-sided splines (`TCVN 2324:1978` / `ISO 14:1982`) across Light/Medium/Heavy series with live ISO 286 limits, cylindrical gear accuracy decoding & tolerance tables (`TCVN 1067:1984` / `ISO 1328-1`: `F_p`, `F_r`, `f_pt`, `f_f`, `F_beta`, `j_nmin`, `±f_a`) from Ninh Đức Tốn, and cast iron gearbox housing sizing (Trịnh Chất Tập 2 Bảng 18-1..18-7).
 
+### 14. Core Mechanical Design & Machine Elements Solvers (`shaft-design`, `bolted-joint`, `bearing-life`, `gear-design`, `vbelt-drive`)
+
+```bash
+mech-standards shaft-design --torque 120 --moment 180 --sut 650 --sy 450 --finish machined --sf 2.0
+mech-standards bolted-joint M12 --class 8.8 --load 15 --stiffness-c 0.25
+mech-standards bearing-life --type ball --fr 5 --rpm 1000 --C 50 --reliability 95
+mech-standards gear-design --module 3 --z1 20 --z2 60 --torque1 100 --rpm1 1450
+mech-standards vbelt-drive A 125 --ratio 3.0 --rpm1 1450 --power 4.0
+```
+
+Provides deterministic Shigley Ch. 6–8, 11, 13, 17 & Trịnh Chất Tập 1 Ch. 2, 4, 6, 10, 11 machine element solvers: rotating shaft preliminary sizing (`d_sb`, `M_td`) & Marin / DE-Goodman / DE-ASME-Elliptic / Langer fatigue sizing, ISO 898-1 bolted tension joint preload/torque/separation analysis, ISO 281 rolling bearing rating life (`L10`, `L10h`, `Lnah`, `a1`) & required dynamic capacity `C_req`, cylindrical spur/helical gear geometry (`ISO 54`, `epsilon_alpha`, `epsilon_beta`) & mesh forces (`Ft`, `Fr`, `Fa`) cross-linked to `TCVN 1067`, and classical V-belt geometry (`ISO 4184`, `Z/O..E`, exact center distance & wrap angle $\alpha_1 \ge 120^\circ$).
+
 ---
 
 ## MCP Server Integration (`mech-standards-mcp`)
 
-The stdio MCP server (`src/mech_standards/mcp_server.py`) exposes **22 deterministic tools** (9 core standards + 7 mechanical design P0 solvers + 4 Vietnamese handbook P1 solvers + 2 optional `[cad]` STEP-to-2D tools), **2 JSON resources**, and **1 structured workflow prompt**. Validation errors propagate cleanly as MCP `ToolError` (`is_error: true`) with diagnostic messages.
+The stdio MCP server (`src/mech_standards/mcp_server.py`) exposes **27 deterministic tools** (9 core standards + 7 mechanical design P0 solvers + 4 Vietnamese handbook P1 solvers + 5 core machine element P2 solvers + 2 optional `[cad]` STEP-to-2D tools), **2 JSON resources**, and **1 structured workflow prompt**. Validation errors propagate cleanly as MCP `ToolError` (`is_error: true`) with diagnostic messages.
 
 ### Exposed MCP Capabilities
 
@@ -344,8 +356,13 @@ The stdio MCP server (`src/mech_standards/mcp_server.py`) exposes **22 determini
 | **Tool 18** | `lookup_spline_fit` | `nominal_d_mm: float`, `series?: str`, `centering?: str`, `fit_type?: str` | Straight-sided splines (`TCVN 2324:1978` / `ISO 14:1982`): Light/Medium/Heavy `z × d × D × b` geometry, callout, and live ISO 286 `μm` limits |
 | **Tool 19** | `lookup_gear_accuracy` | `accuracy_spec?`, `module_mm?`, `pitch_diameter_mm?`, `peripheral_velocity_ms?`, `gear_type?` | Cylindrical gear accuracy (`TCVN 1067:1984` / `ISO 1328-1`): notation decode (`7-7-7-B`, `8-7-7-C`), velocity-based grade recommendation, `F_p`, `F_r`, `f_pt`, `f_f`, `F_beta`, `j_nmin`, and `±f_a` |
 | **Tool 20** | `calc_gearbox_housing_dims` | `center_distance_aw_mm: float`, `stages?: int` | Cast iron gearbox housing sizing (Trinh Chat T2 Table 18-1..18-7): `delta`, `delta1`, ribs `e`, rounded ISO metric bolts `d1..d5` (`M6..M36`), flanges, clearances, inspection cover & drain plug |
-| **Tool 21** | `inspect_step_model` | `step_path: str`, `material?: str` | *(Optional `[cad]`)* Reads 3D `.STEP`/`.STP`/`.IGES` B-Rep models to extract bbox, mass, holes, cylinders, fillets, cones/tapers, and datum planes |
-| **Tool 22** | `export_step_drawing` | `step_path`, `output_dir`, `title?`, `drawing_no?`, `material?`, `sheet_size?`, `scale?`, `system?`, `general_tol_class?`, `general_geo_class?`, `default_ra_um?`, `feature_tolerances?`, `gdt_callouts?`, `formats?` | *(Optional `[cad]`)* Projects 3D STEP/IGES via OpenCASCADE HLR into TCVN/ISO or ASME A3/A4 `.dxf`, `.svg`, and `.pdf` engineering drawings with deterministic tolerance/GD&T integration |
+| **Tool 21** | `calc_shaft_design` | `torque_nm?`, `power_kw?`, `speed_rpm?`, `bending_moment_nm?`, `sut_mpa?`, `sy_mpa?`, `ma_nm?`, `tm_nm?`, `surface_finish?`, `reliability_pct?`, `kf?`, `kfs?`, `diameter_mm?`, `target_safety_factor?`, `criterion?` | Preliminary shaft sizing (Trinh Chat T1 Ch. 10) & Marin / DE-Goodman / DE-ASME-Elliptic / Langer yield fatigue check & exact `kb(d)`-converged minimum diameter (Shigley Ch. 6–7) |
+| **Tool 22** | `calc_bolted_joint` | `thread_size`, `property_class?`, `joint_type?`, `torque_coeff_k?`, `external_load_kn?`, `stiffness_c?`, `kb_kn_mm?`, `km_kn_mm?` | ISO 898-1 / Shigley Ch. 8 metric bolt (`M5`–`M36`, `4.6`–`12.9`) preload `Fi`, torque `T=K*Fi*d`, joint stiffness `C`, bolt/member loads, proof (`np`), overload (`nL`), and separation (`n0`) factors |
+| **Tool 23** | `calc_bearing_life` | `bearing_type?`, `radial_load_kn?`, `axial_load_kn?`, `speed_rpm?`, `X?`, `Y?`, `V?`, `kt?`, `kd?`, `reliability_pct?`, `dynamic_rating_c_kn?`, `target_life_hours?` | ISO 281 / Shigley Ch. 11 / Trinh Chat T1 Ch. 11 rolling bearing equivalent dynamic load `Q`, reliability factor `a1`, rating life `L10/L10h/Lna/Lnah`, and inverse required capacity `C_req` |
+| **Tool 24** | `calc_gear_geometry_forces` | `module_n_mm`, `z1`, `z2`, `helix_angle_deg?`, `pressure_angle_deg?`, `face_width_mm?`, `torque1_nm?`, `power_kw?`, `speed1_rpm?`, `x1?`, `x2?` | Cylindrical spur/helical gear geometry (`ISO 54` module check, `mt`, `alpha_t`, diameters, `aw`, `epsilon_alpha`, `epsilon_beta`), mesh forces (`Ft`, `Fr`, `Fa`), velocity, and `TCVN 1067` grade recommendation |
+| **Tool 25** | `calc_vbelt_drive` | `profile`, `d1_mm`, `ratio?`, `d2_mm?`, `speed1_rpm?`, `power_kw?`, `slip_factor?`, `target_center_distance_mm?` | Classical V-belt geometry (`Z/O..E`, Trinh Chat T1 Ch. 4 / `ISO 4184`): `d1_min` & `v_max` checks, standard `d2` & `L` snapping, exact center distance `a`, wrap angle `alpha1 >= 120 deg`, and `Ft` |
+| **Tool 26** | `inspect_step_model` | `step_path: str`, `material?: str` | *(Optional `[cad]`)* Reads 3D `.STEP`/`.STP`/`.IGES` B-Rep models to extract bbox, mass, holes, cylinders, fillets, cones/tapers, and datum planes |
+| **Tool 27** | `export_step_drawing` | `step_path`, `output_dir`, `title?`, `drawing_no?`, `material?`, `sheet_size?`, `scale?`, `system?`, `general_tol_class?`, `general_geo_class?`, `default_ra_um?`, `feature_tolerances?`, `gdt_callouts?`, `formats?` | *(Optional `[cad]`)* Projects 3D STEP/IGES via OpenCASCADE HLR into TCVN/ISO or ASME A3/A4 `.dxf`, `.svg`, and `.pdf` engineering drawings with deterministic tolerance/GD&T integration |
 | **Resource 1** | `mech-standards://registry/summary` | `application/json` | Complete machine-readable summary of all 66 registered standards and statuses |
 | **Resource 2** | `mech-standards://gdt/iso-vs-asme` | `application/json` | Structured rule comparison between ISO GPS (`ISO 8015` / `ISO 1101`) and `ASME Y14.5-2018 (R2024)` |
 | **Prompt 1** | `review_mechanical_drawing` | `system?: str`, `drawing_context?: str` | Structured neuro-symbolic drawing-review protocol enforcing governing-system confirmation and tool-first verification |
@@ -417,10 +434,10 @@ Copy or symlink `skill/mechanical-drawing-standards/` into your agent's skills d
 
 ## Verification & Golden Benchmark
 
-Every release is verified against a **338-test deterministic benchmark and integration suite** and `ruff` static analysis:
+Every release is verified against a **427-test deterministic benchmark and integration suite** and `ruff` static analysis:
 
 ```bash
-pytest -v          # 338 passed
+pytest -v          # 427 passed
 ruff check .       # All checks passed!
 ```
 
@@ -432,11 +449,12 @@ ruff check .       # All checks passed!
 | **GD&T Frame Verifier (`ISO GPS` vs `ASME Y14.5-2018`)** | 4 | ASME removal of `concentricity` & `symmetry`, ISO retention, datum policies, `Ø` zone legality, `RPR`, `Ⓔ`/`Ⓘ` overrides, zero-tolerance modifiers |
 | **Bonus Tolerance, Taper & Surface Texture** | 3 | `ISO 2692` MMR/LMR & `ASME` MMC/LMC bonus + virtual condition, `ISO 3040` cone solver, `TCVN 5707` / `ISO 21920` cut-off lengths & legacy class mapping |
 | **Hybrid FTS5 BM25 Search & QA Regressions** | 7 | Exact-code boost, system filtering, 5-column `bm25()` weighting, Vietnamese `đ/Đ` folding parity, size-independent `ISO 2768-2` circular run-out (`> 0 mm`) |
-| **CLI Smoke & Live MCP Stdio Integration** | 3 | Subprocess CLI verification, live JSON-RPC stdio MCP handshake (`22 tools`, `2 resources`, `1 prompt`), informative `ToolError` propagation |
+| **CLI Smoke & Live MCP Stdio Integration** | 3 | Subprocess CLI verification, live JSON-RPC stdio MCP handshake (`27 tools`, `2 resources`, `1 prompt`), informative `ToolError` propagation |
 | **3D STEP-to-2D CAD Pipeline (`[cad]`)** | 13 | OpenCASCADE STEP fixtures (L-bracket, 1:10 taper stepped shaft, flanged plate, stepped mounting block, coaxial counterbore), HLR projections, TCVN/ISO & ASME A3/A4 entity-level zero-collision audits (up to 4 stacked GD&T frames), 0-error DXF audit, SVG/PDF verification, invalid GD&T rejection, CLI & live MCP stdio CAD E2E |
 | **Stage 1 (P0) Mechanical Design Solvers** | 90 | Dimension chains (forward worst-case + RSS, inverse equal-IT & equal-tolerance), ISO metric coarse & fine threads (`ISO 965-1`, tap drills, `ISO 273`, `DIN 912`), `DIN 6885-A` parallel keys + live `ISO 286`, `ISO 492` bearing fits, standard tapers, materials, HCMUTE checklist, expanded bilingual FTS5 clauses, CLI & live MCP stdio E2E |
-| **Stage 2 (P1) Vietnamese Handbook Solvers** | 86 | Gearbox/machine joint fits (`H7/k6`, `H7/m6`, `H7/e8`, `H7/s6` + live `ISO 286`), `TCVN 2324` / `ISO 14` straight-sided splines (Light/Medium/Heavy), `TCVN 1067:1984` / `ISO 1328-1` cylindrical gear accuracy & tolerances (`F_p`, `F_r`, `f_pt`, `f_f`, `F_beta`, `j_nmin`, `±f_a`), Trịnh Chất T2 Table 18-1..18-7 cast housing sizing, 42-rule checklist, 57 bilingual FTS5 clauses, CLI & live 22-tool MCP stdio E2E |
-| **Total** | **338** | **338/338 Passing · 0 Ruff Issues** |
+| **Stage 2 (P1) Vietnamese Handbook Solvers** | 86 | Gearbox/machine joint fits (`H7/k6`, `H7/m6`, `H7/e8`, `H7/s6` + live `ISO 286`), `TCVN 2324` / `ISO 14` straight-sided splines (Light/Medium/Heavy), `TCVN 1067:1984` / `ISO 1328-1` cylindrical gear accuracy & tolerances (`F_p`, `F_r`, `f_pt`, `f_f`, `F_beta`, `j_nmin`, `±f_a`), Trịnh Chất T2 Table 18-1..18-7 cast housing sizing, 42-rule checklist, 57 bilingual FTS5 clauses, CLI & live MCP stdio E2E |
+| **Stage 3 (P2) Core Mechanical Design Solvers** | 89 | Shaft preliminary sizing & Shigley Marin/DE-Goodman/DE-ASME-Elliptic/Langer fatigue (incl. Shigley Ex. 6-3, 6-4, 7-1), ISO 898-1 bolted joints (`M5`–`M36`, `4.6`–`12.9`, preload/torque/separation), ISO 281 bearing life & `C_req` (incl. Shigley Ex. 11-1), cylindrical gear geometry/forces (`ISO 54`, Shigley Ex. 13-9, Trịnh Chất T1 profile shift), classical V-belt drives (`ISO 4184`, `Z/O..E`), 72 bilingual FTS5 clauses, CLI & live 27-tool MCP stdio E2E |
+| **Total** | **427** | **427/427 Passing · 0 Ruff Issues** |
 
 ---
 
@@ -458,11 +476,12 @@ mech-standards/
 │       ├── __init__.py                        # Public Python API exports
 │       ├── iso286.py                          # Exact ISO 286-1/2 (TCVN 2244-2245) solver
 │       ├── db.py                              # Deterministic SQLite builder + Hybrid FTS5 BM25 search
-│       ├── engine.py                          # Unified deterministic engine (20 standards & P0/P1 solvers)
+│       ├── engine.py                          # Unified deterministic engine (25 standards & P0/P1/P2 solvers)
 │       ├── p0_solvers.py                      # Dimension chain, thread, keyway, bearing, taper, material & checklist solvers
 │       ├── p1_solvers.py                      # Machine joint fits, TCVN 2324 splines, TCVN 1067 gears & gearbox housing solvers
+│       ├── p2_solvers.py                      # Shaft fatigue, ISO 898-1 bolted joint, ISO 281 bearing life, gear & V-belt solvers
 │       ├── cli.py                             # `mech-standards` CLI entrypoint
-│       ├── mcp_server.py                      # `mech-standards-mcp` MCP stdio server (22 tools)
+│       ├── mcp_server.py                      # `mech-standards-mcp` MCP stdio server (27 tools)
 │       ├── cad/                               # Optional [cad] 3D STEP-to-2D drawing pipeline
 │       │   ├── __init__.py                    # Lazy dependency guard & public CAD entrypoints
 │       │   ├── step_reader.py                 # OpenCASCADE STEP/IGES B-Rep feature extractor
@@ -471,7 +490,7 @@ mech-standards/
 │       │   └── exporters.py                   # DXF R2010 (ezdxf), standalone SVG, vector PDF
 │       └── data/
 │           ├── standards_registry.json        # 66 verified TCVN / ISO / ASME / BS standards
-│           ├── clauses_corpus.json            # 57 bilingual curated standard clauses
+│           ├── clauses_corpus.json            # 72 bilingual curated standard clauses
 │           ├── iso286_tables.json             # ISO 286-1/2 IT grades & fundamental deviation tables
 │           ├── iso2768_tables.json            # ISO 2768-1/2 (TCVN 2263-1/2) general tolerance tables
 │           ├── gdt_rules.json                 # ISO GPS vs ASME Y14.5-2018 GD&T validation rules
@@ -481,13 +500,17 @@ mech-standards/
 │           ├── keys_and_bearings.json         # DIN 6885-A parallel keys & ISO 492 bearing fit matrices
 │           ├── standard_tapers_and_materials.json # Morse/ISO/B&S/Metric tapers & engineering materials
 │           ├── reducer_and_machine_fits.json  # Gearbox joint fits & Table 18-1..18-7 housing datasets
-│           └── splines_and_gears.json         # TCVN 2324 straight splines & TCVN 1067 gear accuracy tables
+│           ├── splines_and_gears.json         # TCVN 2324 straight splines & TCVN 1067 gear accuracy tables
+│           ├── fatigue_and_fasteners.json     # Marin fatigue factors, ISO 898-1 bolts, shaft series & efficiencies
+│           ├── bearings_and_belts.json        # ISO 281 bearing factors & ISO 4184 / Trinh Chat V-belt tables
+│           └── gear_modules_and_design.json   # ISO 54 / TCVN 2257 gear modules, basic rack & ratio tables
 ├── tests/
 │   ├── test_golden_benchmark.py               # 146 deterministic engineering & QA regression tests
-│   ├── test_cli_and_mcp.py                    # 3 CLI smoke & live 22-tool MCP stdio integration tests
+│   ├── test_cli_and_mcp.py                    # 3 CLI smoke & live 27-tool MCP stdio integration tests
 │   ├── test_cad_step_pipeline.py              # 13 3D STEP-to-2D CAD pipeline, QA geometric audit & E2E tests
 │   ├── test_tkck_p0.py                        # 90 Stage 1 (P0) mechanical design solver, CLI & MCP E2E tests
-│   └── test_tkck_p1.py                        # Stage 2 (P1) handbook solver, checklist, FTS5, CLI & 22-tool MCP tests
+│   ├── test_tkck_p1.py                        # 86 Stage 2 (P1) handbook solver, checklist, FTS5, CLI & MCP tests
+│   └── test_tkck_p2.py                        # 89 Stage 3 (P2) shaft, bolt, bearing, gear, V-belt, FTS5, CLI & 27-tool MCP tests
 ├── pyproject.toml
 └── README.md
 ```

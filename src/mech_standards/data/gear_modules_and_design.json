@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "description": "Verified cylindrical gear standard modules (TCVN 2257 / TCVN 7584:2006 / ISO 54:1996), basic rack profile constants (TCVN 1065 / ISO 53), and Trinh Chat Vol. 1 Table 2.4 recommended transmission ratios.",
+    "standards": [
+      "ISO 54:1996",
+      "TCVN 7584:2006",
+      "TCVN 2257:1977",
+      "TCVN 1065:1971",
+      "ISO 53:1998",
+      "TCVN 1067:1984"
+    ],
+    "sources": [
+      "ISO 54:1996 (Cylindrical gears for general engineering and for heavy engineering — Modules)",
+      "Trinh Chat & Le Van Uyen, Tinh toan thiet ke he dan dong co khi (Tap 1), Ch. 2 Table 2.4 (p.21), Ch. 6 Table 6.8 & Table 6.11 (p.99, 104-105), Ch. 10 Eq. (10.1) (p.184)",
+      "Budynas & Nisbett, Shigley's Mechanical Engineering Design, Ch. 13 Sec. 13-10 & 13-16 Eq. (13-39, 13-40)"
+    ]
+  },
+  "standard_modules_mm": {
+    "series_1_preferred": [
+      0.5, 0.6, 0.8, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0,
+      12.0, 16.0, 20.0, 25.0, 32.0, 40.0, 50.0
+    ],
+    "series_2_secondary": [
+      0.55, 0.7, 0.9, 1.125, 1.375, 1.75, 2.25, 2.75, 3.5, 4.5, 5.5, 7.0, 9.0,
+      11.0, 14.0, 18.0, 22.0, 28.0, 36.0, 45.0
+    ],
+    "trinh_chat_table_6_8_series_1": [1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0],
+    "trinh_chat_table_6_8_series_2": [1.375, 1.75, 2.25, 3.5, 4.5, 5.5, 7.0, 9.0, 11.0, 14.0]
+  },
+  "basic_rack_iso53": {
+    "pressure_angle_deg": 20.0,
+    "addendum_coeff_ha_star": 1.0,
+    "bottom_clearance_coeff_c_star": 0.25,
+    "dedendum_coeff_hf_star": 1.25,
+    "min_teeth_no_undercut_20deg": 17,
+    "min_contact_ratio_recommended": 1.2
+  },
+  "recommended_ratios_table_2_4": {
+    "cylindrical_gear_open":         { "u_min": 4,   "u_max": 6,   "name_vi": "Truyền động bánh răng trụ để hở" },
+    "cylindrical_gear_1stage":       { "u_min": 3,   "u_max": 5,   "name_vi": "Hộp giảm tốc bánh răng trụ 1 cấp" },
+    "cylindrical_gear_2stage":       { "u_min": 8,   "u_max": 40,  "name_vi": "Hộp giảm tốc bánh răng trụ 2 cấp" },
+    "bevel_gear_open":               { "u_min": 2,   "u_max": 3,   "name_vi": "Truyền động bánh răng côn để hở" },
+    "bevel_gear_1stage":             { "u_min": 2,   "u_max": 4,   "name_vi": "Hộp giảm tốc bánh răng côn 1 cấp" },
+    "bevel_cylindrical_2stage":      { "u_min": 10,  "u_max": 25,  "name_vi": "Hộp giảm tốc côn - trụ 2 cấp" },
+    "worm_open":                     { "u_min": 15,  "u_max": 60,  "name_vi": "Truyền động trục vít để hở" },
+    "worm_1stage":                   { "u_min": 10,  "u_max": 40,  "name_vi": "Hộp giảm tốc trục vít 1 cấp" },
+    "worm_2stage":                   { "u_min": 300, "u_max": 800, "name_vi": "Hộp giảm tốc 2 cấp trục vít" },
+    "worm_gear_2stage":              { "u_min": 60,  "u_max": 90,  "name_vi": "Hộp giảm tốc 2 cấp trục vít - bánh răng" },
+    "flat_belt_standard":            { "u_min": 2,   "u_max": 4,   "name_vi": "Truyền động đai dẹt thường" },
+    "flat_belt_idler":               { "u_min": 4,   "u_max": 6,   "name_vi": "Truyền động đai dẹt có bánh căng" },
+    "vbelt_drive":                   { "u_min": 3,   "u_max": 5,   "name_vi": "Truyền động đai thang" },
+    "chain_drive":                   { "u_min": 2,   "u_max": 5,   "name_vi": "Truyền động xích" },
+    "friction_drive":                { "u_min": 2,   "u_max": 4,   "name_vi": "Truyền động bánh ma sát" }
+  },
+  "recommended_helix_angles_deg": {
+    "single_helical": [8.0, 20.0],
+    "double_helical_herringbone": [30.0, 40.0]
+  }
+}

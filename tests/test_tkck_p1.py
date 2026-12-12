@@ -523,7 +523,7 @@ def test_p1_mcp_stdio_all_22_tools_end_to_end() -> None:
             }
 
     out = asyncio.run(_exercise_p1_mcp())
-    assert out["tool_count"] == 22
+    assert out["tool_count"] == 27
     assert {
         "lookup_machine_joint_fit",
         "lookup_spline_fit",

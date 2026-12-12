@@ -573,6 +573,156 @@
       "domain": "drawing_review",
       "title": "Gearbox assembly drawing dimensions, primary views, and BOM conventions (Quy tắc bản vẽ lắp hộp giảm tốc: 3 nhóm kích thước, hình chiếu chính và bảng kê)",
       "content": "Per Trinh Chat T2 (Ch. 22, p.172-175): gearbox assembly drawings use 1:1 (or 1:2, 1:2.5) scale on A0/A1 with sectional top view through all coplanar shaft axes as primary view (sectional front view for crossed worm axes). Show 3 actual dimension groups: (a) envelope LxBxH, (b) mating dimensions (center distances ±fa, gear/coupling fits H7/k6 or H7/m6, bearing seats k6/H7), and (c) interface dimensions (shaft ends, shaft height, foundation bolt grid, base thickness). Arrange item balloons vertically/horizontally outside outlines with BOM per TCVN 3824."
+    },
+    {
+      "clause_id": "SHIGLEY-CH6-MARIN-FACTORS",
+      "standard_code": "SHIGLEY-CH6",
+      "iso_code": "ISO 1099:2017",
+      "clause_ref": "Ch. 6 Sec. 6-9 Eqs. (6-18..6-29), Tables 6-2, 6-4, 6-5",
+      "system": "TCVN/ISO",
+      "domain": "fatigue_design",
+      "title": "Marin endurance limit modification factors ka, kb, kc, kd, ke (Các hệ số hiệu chỉnh giới hạn mỏi Marin ka, kb, kc, kd, ke — Shigley Ch. 6)",
+      "content": "Per Shigley Ch. 6 (Eq. 6-18): corrected endurance limit Se = ka*kb*kc*kd*ke*Se', where steel specimen limit Se' = 0.5*Sut for Sut <= 1400 MPa (else 700 MPa). Surface factor ka = a*Sut^b (MPa: ground 1.58/-0.085, machined or cold-drawn 4.51/-0.265, hot-rolled 57.7/-0.718, as-forged 272/-0.995). Size factor kb = 1.24*d^(-0.107) for 2.79<=d<=51 mm and 1.51*d^(-0.157) for 51<d<=254 mm. Load factor kc = 1.0 bending/combined von Mises, 0.85 axial, 0.59 pure torsion. Temperature factor kd follows Table 6-4 (20-600 C). Reliability factor ke = 1 - 0.08*za (50%=1.000, 90%=0.897, 95%=0.868, 99%=0.814, 99.9%=0.753)."
+    },
+    {
+      "clause_id": "SHIGLEY-CH6-FATIGUE-CRITERIA",
+      "standard_code": "SHIGLEY-CH6",
+      "iso_code": "ISO 1099:2017",
+      "clause_ref": "Ch. 6 Sec. 6-12 Eqs. (6-45..6-48)",
+      "system": "TCVN/ISO",
+      "domain": "fatigue_design",
+      "title": "Fluctuating stress fatigue criteria: Modified Goodman, ASME-Elliptic, Gerber, Soderberg, and Langer yield (Tiêu chuẩn bền mỏi Goodman, ASME-Elliptic, Gerber, Soderberg và chảy dẻo Langer)",
+      "content": "Per Shigley Ch. 6 Sec. 6-12: for alternating stress sigma_a' and midrange stress sigma_m', Modified Goodman gives 1/nf = sigma_a'/Se + sigma_m'/Sut (conservative linear locus); ASME-Elliptic gives 1/nf = sqrt((sigma_a'/Se)^2 + (sigma_m'/Sy)^2); Soderberg gives 1/nf = sigma_a'/Se + sigma_m'/Sy (strictly within yield); Gerber is parabolic (sigma_a'*n/Se) + (sigma_m'*n/Sut)^2 = 1. Always check first-cycle yielding via Langer line ny = Sy / sigma_max' (conservatively Sy / (sigma_a' + sigma_m'))."
+    },
+    {
+      "clause_id": "SHIGLEY-CH7-SHAFT-DE-GOODMAN",
+      "standard_code": "SHIGLEY-CH7",
+      "iso_code": "ANSI/ASME B106.1M-1985",
+      "clause_ref": "Ch. 7 Sec. 7-4 Eqs. (7-5..7-16)",
+      "system": "TCVN/ISO",
+      "domain": "shaft_design",
+      "title": "Rotating shaft fatigue sizing via DE-Goodman and DE-ASME-Elliptic equations (Tính đường kính trục chịu uốn xoắn kết hợp theo DE-Goodman và DE-ASME-Elliptic)",
+      "content": "Per Shigley Ch. 7 Sec. 7-4: for a solid rotating shaft under bending (Ma, Mm) and torsion (Ta, Tm) with fatigue notch factors Kf and Kfs, von Mises alternating and midrange stresses are sigma_a' = (16/(pi*d^3))*sqrt(4*(Kf*Ma)^2 + 3*(Kfs*Ta)^2) and sigma_m' = (16/(pi*d^3))*sqrt(4*(Kf*Mm)^2 + 3*(Kfs*Tm)^2). DE-Goodman minimum diameter d = ((16*n/pi)*(A/Se + B/Sut))^(1/3) and DE-ASME-Elliptic d = ((16*n/pi)*sqrt((A/Se)^2 + (B/Sy)^2))^(1/3); iterate on d because Marin size factor kb(d) depends on diameter. Verify first-cycle yielding ny = Sy / sigma_max' >= 1."
+    },
+    {
+      "clause_id": "ISO-898-1-BOLT-PROPERTY-CLASSES",
+      "standard_code": "ISO 898-1:2013",
+      "iso_code": "ISO 898-1:2013",
+      "clause_ref": "Table 3 & Shigley Ch. 8 Table 8-11",
+      "system": "TCVN/ISO",
+      "domain": "fasteners",
+      "title": "ISO 898-1 metric steel bolt property classes 4.6 through 12.9 (Cấp bền bu lông thép hệ mét ISO 898-1 / TCVN 1916 từ 4.6 đến 12.9)",
+      "content": "Per ISO 898-1:2013 (TCVN 1916) and Shigley Table 8-11, metric steel fastener property classes define minimum proof strength Sp, yield strength Sy, and tensile strength Sut (MPa): 4.6 (225/240/400), 4.8 (310/340/420, <=M16), 5.8 (380/420/520, <=M24), 8.8 (d<=16 mm: 580/640/800; 16<d<=36 mm: 600/660/830), 9.8 (650/720/900, <=M16), 10.9 (830/940/1040), and 12.9 (970/1100/1220). Proof load is Fp = At * Sp using ISO coarse tensile stress area At (e.g., M8=36.6, M10=58.0, M12=84.3, M16=157, M20=245, M24=353, M30=561, M36=817 mm^2)."
+    },
+    {
+      "clause_id": "SHIGLEY-CH8-BOLT-PRELOAD-TORQUE",
+      "standard_code": "SHIGLEY-CH8",
+      "iso_code": "ISO 898-1:2013",
+      "clause_ref": "Ch. 8 Sec. 8-8 & 8-9 Eqs. (8-24..8-32), Table 8-15",
+      "system": "TCVN/ISO",
+      "domain": "fasteners",
+      "title": "Bolted tension joint preload Fi, tightening torque T=K*Fi*d, and safety factors np, nL, n0 (Lực xiết ban đầu Fi, mômen xiết T=K*Fi*d và hệ số an toàn tách mối ghép bu lông)",
+      "content": "Per Shigley Ch. 8 (Eqs. 8-27..8-32): recommended bolt preload is Fi = 0.75*Fp for reusable (nonpermanent) joints and Fi = 0.90*Fp for permanent connections, where Fp = At*Sp. Tightening torque is T = K*Fi*d (default K=0.20 zinc-plated/standard, 0.30 nonplated black, 0.18 lubricated, 0.12 anti-seize). With joint stiffness constant C = kb/(kb+km) and external tension load P per bolt, bolt load Fb = Fi + C*P, member clamping load Fm = Fi - (1-C)*P, proof/yield factor np = Sp*At/(Fi + C*P), overload factor nL = (Sp*At - Fi)/(C*P), and joint separation factor n0 = Fi/(P*(1-C)). Both np >= 1 and n0 >= 1 are required for a tight, safe joint."
+    },
+    {
+      "clause_id": "ISO-281-BEARING-LIFE-RELIABILITY",
+      "standard_code": "ISO 281:2007",
+      "iso_code": "ISO 281:2007",
+      "clause_ref": "Sec. 5 & Table 1; Shigley Ch. 11 Sec. 11-3..11-5",
+      "system": "TCVN/ISO",
+      "domain": "bearings",
+      "title": "Rolling bearing basic rating life L10, L10h and ISO 281 reliability factor a1 (Tuổi thọ danh định ổ lăn L10, L10h và hệ số độ tin cậy ISO 281 a1)",
+      "content": "Per ISO 281:2007 and Shigley Ch. 11: basic rating life at 90% reliability is L10 = (C/P)^p million revolutions and L10h = 10^6 * L10 / (60*n) hours, with life exponent p = 3 for ball bearings and p = 10/3 for roller bearings. Adjusted rating life for higher reliability is Lna = a1 * L10 where ISO 281:2007 Table 1 gives a1 = 1.00 (90%), 0.64 (95%), 0.55 (96%), 0.47 (97%), 0.37 (98%), and 0.25 (99%). Required basic dynamic load rating is C_req = P * (L_target / a1)^(1/p)."
+    },
+    {
+      "clause_id": "TRINHCHAT-T1-CH11-BEARING-EQUIV-LOAD",
+      "standard_code": "TRINHCHAT-T1-CH11",
+      "iso_code": "ISO 281:2007",
+      "clause_ref": "Trinh Chat T1 Ch. 11 Eqs. (11.1..11.3), Tables 11.2, 11.3",
+      "system": "TCVN/ISO",
+      "domain": "bearings",
+      "title": "Bearing equivalent dynamic load Q = (X*V*Fr + Y*Fa)*kt*kd and factors V, kt, kd (Tải trọng động quy ước ổ lăn Q và các hệ số V, kt, kd — Trịnh Chất Tập 1 Ch. 11)",
+      "content": "Per Trinh Chat & Le Van Uyen Vol. 1 (Ch. 11, p.213-215): equivalent dynamic bearing load for radial/angular-contact ball and tapered roller bearings is Q = (X*V*Fr + Y*Fa)*kt*kd, where V = 1.0 when the inner ring rotates and V = 1.2 when the outer ring rotates; temperature factor kt = 1.0 for T <= 105 C and kt = (108 + 0.4*T)/150 for 105..250 C; shock/load factor kd (Table 11.3) ranges from 1.0 (static) and 1.0-1.2 (light shock) to 1.3-1.8 (moderate shock, general gearboxes) and 1.8-3.0 (heavy/severe shock). Recommended gearbox bearing life (Table 11.2) is Lh = 10,000-25,000 hours."
+    },
+    {
+      "clause_id": "TRINHCHAT-T1-CH2-DRIVE-EFFICIENCY",
+      "standard_code": "TRINHCHAT-T1-CH2",
+      "iso_code": "ISO 54:1996",
+      "clause_ref": "Trinh Chat T1 Ch. 2 Table 2.3 (p.19)",
+      "system": "TCVN/ISO",
+      "domain": "mechanical_drives",
+      "title": "Mechanical transmission efficiencies Table 2.3 (Hiệu suất các bộ truyền cơ khí và cặp ổ — Trịnh Chất Tập 1 Bảng 2.3)",
+      "content": "Per Trinh Chat T1 Table 2.3 (p.19): overall drive efficiency is eta = eta1*eta2*eta3... Typical efficiencies: enclosed cylindrical gear 0.96-0.98 (open 0.93-0.95), enclosed bevel gear 0.95-0.97 (open 0.92-0.94), worm gear self-locking 0.30-0.40 or non-self-locking 0.70-0.92 (z1=1..4), enclosed chain 0.95-0.97 (open 0.90-0.93), open belt drive 0.95-0.96, one pair of rolling bearings 0.99-0.995, one pair of sliding bearings 0.98-0.99."
+    },
+    {
+      "clause_id": "TRINHCHAT-T1-CH2-TRANSMISSION-RATIOS",
+      "standard_code": "TRINHCHAT-T1-CH2",
+      "iso_code": "ISO 54:1996",
+      "clause_ref": "Trinh Chat T1 Ch. 2 Table 2.4 (p.21)",
+      "system": "TCVN/ISO",
+      "domain": "mechanical_drives",
+      "title": "Recommended transmission ratios for mechanical drives Table 2.4 (Tỷ số truyền nên dùng cho các bộ truyền cơ khí — Trịnh Chất Tập 1 Bảng 2.4)",
+      "content": "Per Trinh Chat T1 Table 2.4 (p.21): recommended single/multi-stage transmission ratios u are: 1-stage cylindrical gear reducer 3-5, 2-stage cylindrical gear reducer 8-40, open cylindrical gear 4-6, 1-stage bevel reducer 2-4, 2-stage bevel-cylindrical reducer 10-25, 1-stage worm reducer 10-40, V-belt drive 3-5, flat belt drive 2-4 (4-6 with idler), chain drive 2-5, friction drive 2-4."
+    },
+    {
+      "clause_id": "TRINHCHAT-T1-CH4-VBELT-GEOMETRY",
+      "standard_code": "ISO 4184:1992",
+      "iso_code": "ISO 4184:1992",
+      "clause_ref": "Trinh Chat T1 Ch. 4 Sec. 4.2, Tables 4.13, 4.14, 4.21 (p.54, 59-63)",
+      "system": "TCVN/ISO",
+      "domain": "belt_drives",
+      "title": "Classical V-belt profiles (Z/O, A, B, C, D, E), pulley diameters, pitch lengths, and wrap angle alpha1 >= 120 deg (Bộ truyền đai thang: tiết diện chuẩn, góc ôm >= 120 độ và chiều dài chuẩn ISO 4184 / TCVN 2332)",
+      "content": "Per Trinh Chat T1 Ch. 4 (Tables 4.13, 4.14, 4.21) and ISO 4184 / TCVN 2332: classical V-belt profiles are Z(O), A, B(GOST Б), C(GOST В), D(GOST Г), and E(GOST Д) with 40 deg groove angle. Classical belt velocity should satisfy v < 25 m/s (absolute max 30 m/s), center distance 0.55*(d1+d2)+h <= a <= 2*(d1+d2), flex frequency i = v/L <= 10 s^-1, and small-pulley wrap angle alpha1 >= 120 deg. After rounding belt length L to the standard R20 series, recalculate exact center distance a = (lambda + sqrt(lambda^2 - 8*Delta^2))/4."
+    },
+    {
+      "clause_id": "TCVN-2257-ISO-54-GEAR-MODULES",
+      "standard_code": "TCVN 7584:2006",
+      "iso_code": "ISO 54:1996",
+      "clause_ref": "ISO 54:1996 Table 1; Trinh Chat T1 Table 6.8 (p.99)",
+      "system": "TCVN/ISO",
+      "domain": "gears",
+      "title": "Standard cylindrical gear modules Series 1 & Series 2 (Môđun tiêu chuẩn bánh răng trụ Dãy 1 ưu tiên và Dãy 2 — TCVN 2257 / TCVN 7584 / ISO 54)",
+      "content": "Per ISO 54:1996 (TCVN 7584:2006, formerly TCVN 2257:1977) and Trinh Chat T1 Table 6.8: normal module mn must be selected from Series 1 (preferred: 0.5, 0.6, 0.8, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 25, 32, 40, 50 mm) before Series 2 (0.55, 0.7, 0.9, 1.125, 1.375, 1.75, 2.25, 2.75, 3.5, 4.5, 5.5, 7, 9, 11, 14, 18, 22, 28, 36, 45 mm). Standard basic rack (ISO 53 / TCVN 1065) uses alpha = 20 deg, ha* = 1.0, c* = 0.25."
+    },
+    {
+      "clause_id": "TRINHCHAT-T1-CH6-GEAR-GEOMETRY-CONTACT",
+      "standard_code": "TRINHCHAT-T1-CH6",
+      "iso_code": "ISO 21771:2007",
+      "clause_ref": "Trinh Chat T1 Table 6.11 & Eqs. (6.37, 6.38a) (p.104-105)",
+      "system": "TCVN/ISO",
+      "domain": "gears",
+      "title": "Cylindrical spur and helical gear geometry and contact ratios epsilon_alpha, epsilon_beta (Thông số hình học và hệ số trùng khớp bánh răng trụ thẳng, nghiêng — Bảng 6.11)",
+      "content": "Per Trinh Chat T1 Table 6.11 & Eqs. (6.37, 6.38a): transverse module mt = mn/cos(beta), transverse pressure angle alpha_t = atan(tan(alpha_n)/cos(beta)), pitch diameters d1 = mt*z1, d2 = mt*z2, base diameters db = d*cos(alpha_t), unshifted tip/root diameters da = d + 2*mn, df = d - 2.5*mn, standard center distance a = 0.5*mt*(z1+z2). Transverse contact ratio epsilon_alpha = (sqrt(da1^2 - db1^2) + sqrt(da2^2 - db2^2) - 2*aw*sin(alpha_tw)) / (2*pi*mt*cos(alpha_t)) should satisfy epsilon_alpha >= 1.2; axial overlap ratio for helical gears is epsilon_beta = bw*sin(beta)/(pi*mn) (typically >= 1.0)."
+    },
+    {
+      "clause_id": "SHIGLEY-CH13-GEAR-MESH-FORCES",
+      "standard_code": "SHIGLEY-CH13",
+      "iso_code": "ISO 6336-1:2019",
+      "clause_ref": "Shigley Ch. 13 Eqs. (13-39, 13-40); Trinh Chat T1 Ch. 10 Eq. (10.1)",
+      "system": "TCVN/ISO",
+      "domain": "gears",
+      "title": "Cylindrical spur and helical gear mesh forces Ft, Fr, Fa (Lực ăn khớp bánh răng trụ thẳng và nghiêng Ft, Fr, Fa — Shigley Ch. 13 & Trịnh Chất Tập 1 Ch. 10)",
+      "content": "Per Shigley Ch. 13 Eq. (13-40) and Trinh Chat T1 Ch. 10 Eq. (10.1): given pinion torque T1 (N*mm) and operating pitch diameter dw1 (mm), tangential force Ft = 2*T1/dw1, radial separating force Fr = Ft*tan(alpha_tw) (equal to Ft*tan(alpha_n)/cos(beta) for unshifted gears), and axial thrust force Fa = Ft*tan(beta) (zero for spur gears, beta=0). Pitch-line velocity v = pi*dw1*n1/60000 (m/s) governs TCVN 1067:1984 accuracy grade selection."
+    },
+    {
+      "clause_id": "TRINHCHAT-T1-CH10-SHAFT-PRELIMINARY-SIZING",
+      "standard_code": "TRINHCHAT-T1-CH10",
+      "iso_code": "ISO 286-2:2010",
+      "clause_ref": "Trinh Chat T1 Ch. 10 Sec. 10.2.2 Eq. (10.9) & Sec. 10.2.4 Eqs. (10.15..10.17), Table 10.5",
+      "system": "TCVN/ISO",
+      "domain": "shaft_design",
+      "title": "Preliminary shaft diameter sizing, equivalent moment Mtd, and standard shaft diameters (Tính sơ bộ đường kính trục, mômen tương đương Mtd và dãy đường kính trục tiêu chuẩn — Trịnh Chất T1 Ch. 10)",
+      "content": "Per Trinh Chat T1 Ch. 10 (p.188, 194-195): preliminary torsion-only shaft diameter is d_sb >= cbrt(T_Nmm / (0.2*[tau])) with allowable shear stress [tau] = 15-20 MPa for input shafts and 25-30 MPa for output shafts (CT5, Steel 45, 40Cr). At critical sections under combined bending M and torsion T, equivalent moment is M_td = sqrt(M^2 + 0.75*T^2) and section diameter d_j = cbrt(M_td / (0.1*[sigma])) using Table 10.5 allowable bending stress [sigma] (45-70 MPa). Round bearing seats to standard bore diameters (15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60... mm)."
+    },
+    {
+      "clause_id": "TRINHCHAT-T1-CH10-SHAFT-FATIGUE-CHECK",
+      "standard_code": "TRINHCHAT-T1-CH10",
+      "iso_code": "ISO 1099:2017",
+      "clause_ref": "Trinh Chat T1 Ch. 10 Sec. 10.3 Eqs. (10.19..10.21)",
+      "system": "TCVN/ISO",
+      "domain": "shaft_design",
+      "title": "Shaft combined fatigue safety factor s = (s_sigma * s_tau) / sqrt(s_sigma^2 + s_tau^2) >= [s] (Kiểm nghiệm trục về độ bền mỏi — Trịnh Chất Tập 1 mục 10.3)",
+      "content": "Per Trinh Chat T1 Sec. 10.3 Eq. (10.19) (p.195): after sizing shaft steps, verify fatigue safety factor at critical shoulder/keyway sections using s_j = s_sigma * s_tau / sqrt(s_sigma^2 + s_tau^2) >= [s], where allowable safety factor [s] = 1.5-2.5 (or 2.5-3.0 when extra stiffness is needed so deflection checks can be omitted)."
     }
   ]
 }

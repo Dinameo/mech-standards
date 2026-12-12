@@ -1,0 +1,262 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "description": "Verified Marin fatigue factors (Shigley Ch. 6), ISO 898-1 / Shigley Table 8-11 metric bolt property classes and Table 8-1 tensile stress areas, standard shaft diameters, and Trinh Chat Vol. 1 Ch. 2 & Ch. 10 design tables.",
+    "standards": [
+      "ISO 898-1:2013",
+      "ISO 261:1998",
+      "TCVN 1916:1995",
+      "ANSI/ASME B106.1M-1985"
+    ],
+    "sources": [
+      "Budynas & Nisbett, Shigley's Mechanical Engineering Design (Ch. 6 Tables 6-2, 6-4, 6-5; Ch. 7 Sec. 7-4; Ch. 8 Tables 8-1, 8-11, 8-15)",
+      "Trinh Chat & Le Van Uyen, Tinh toan thiet ke he dan dong co khi (Tap 1), Ch. 2 Table 2.3 (p.19) & Ch. 10 Sec. 10.2 (p.188, 194-195)"
+    ]
+  },
+  "marin_fatigue": {
+    "endurance_limit_steel": {
+      "ratio_below_threshold": 0.5,
+      "sut_threshold_mpa": 1400.0,
+      "se_prime_cap_mpa": 700.0,
+      "source": "Shigley Eq. (6-8): Se' = 0.5*Sut for Sut <= 1400 MPa, else 700 MPa"
+    },
+    "surface_factor_ka": {
+      "ground": {
+        "a_mpa": 1.58,
+        "b": -0.085,
+        "label_en": "Ground",
+        "label_vi": "Mài tinh (Ground)"
+      },
+      "machined": {
+        "a_mpa": 4.51,
+        "b": -0.265,
+        "label_en": "Machined",
+        "label_vi": "Gia công cắt gọt (Machined)"
+      },
+      "cold_drawn": {
+        "a_mpa": 4.51,
+        "b": -0.265,
+        "label_en": "Cold-drawn",
+        "label_vi": "Kéo nguội (Cold-drawn)"
+      },
+      "hot_rolled": {
+        "a_mpa": 57.7,
+        "b": -0.718,
+        "label_en": "Hot-rolled",
+        "label_vi": "Cán nóng (Hot-rolled)"
+      },
+      "as_forged": {
+        "a_mpa": 272.0,
+        "b": -0.995,
+        "label_en": "As-forged",
+        "label_vi": "Rèn thô (As-forged)"
+      }
+    },
+    "size_factor_kb_metric": {
+      "small_range_mm": [2.79, 51.0],
+      "small_coeff": 1.24,
+      "small_exp": -0.107,
+      "large_range_mm": [51.0, 254.0],
+      "large_coeff": 1.51,
+      "large_exp": -0.157,
+      "reference_dia_mm": 7.62,
+      "source": "Shigley Eq. (6-20): kb = (d/7.62)^(-0.107) = 1.24*d^(-0.107) for 2.79 <= d <= 51 mm; 1.51*d^(-0.157) for 51 < d <= 254 mm"
+    },
+    "loading_factor_kc": {
+      "bending": 1.0,
+      "axial": 0.85,
+      "torsion": 0.59,
+      "combined": 1.0,
+      "note": "Use kc=1.0 for combined bending and torsion evaluated via von Mises stress (Shigley Sec. 6-9 & 7-4)."
+    },
+    "temperature_factor_kd_c": [
+      { "temp_c": 20.0,  "kd": 1.000 },
+      { "temp_c": 50.0,  "kd": 1.010 },
+      { "temp_c": 100.0, "kd": 1.020 },
+      { "temp_c": 150.0, "kd": 1.025 },
+      { "temp_c": 200.0, "kd": 1.020 },
+      { "temp_c": 250.0, "kd": 1.000 },
+      { "temp_c": 300.0, "kd": 0.975 },
+      { "temp_c": 350.0, "kd": 0.943 },
+      { "temp_c": 400.0, "kd": 0.900 },
+      { "temp_c": 450.0, "kd": 0.843 },
+      { "temp_c": 500.0, "kd": 0.768 },
+      { "temp_c": 550.0, "kd": 0.672 },
+      { "temp_c": 600.0, "kd": 0.549 }
+    ],
+    "temperature_poly_f": {
+      "c0": 0.975,
+      "c1": 0.432e-3,
+      "c2": -0.115e-5,
+      "c3": 0.104e-8,
+      "c4": -0.595e-12,
+      "valid_range_f": [70.0, 1000.0],
+      "source": "Shigley Eq. (6-27) & Table 6-4"
+    },
+    "reliability_factor_ke": [
+      { "reliability_pct": 50.0,    "za": 0.000, "ke": 1.000 },
+      { "reliability_pct": 90.0,    "za": 1.288, "ke": 0.897 },
+      { "reliability_pct": 95.0,    "za": 1.645, "ke": 0.868 },
+      { "reliability_pct": 99.0,    "za": 2.326, "ke": 0.814 },
+      { "reliability_pct": 99.9,    "za": 3.091, "ke": 0.753 },
+      { "reliability_pct": 99.99,   "za": 3.719, "ke": 0.702 },
+      { "reliability_pct": 99.999,  "za": 4.265, "ke": 0.659 },
+      { "reliability_pct": 99.9999, "za": 4.753, "ke": 0.620 }
+    ]
+  },
+  "iso898_1_bolt_classes": {
+    "4.6": {
+      "property_class": "4.6",
+      "size_range": "M5-M36",
+      "min_d_mm": 5.0,
+      "max_d_mm": 36.0,
+      "proof_strength_sp_mpa": 225.0,
+      "yield_strength_sy_mpa": 240.0,
+      "tensile_strength_sut_mpa": 400.0,
+      "material": "Low or medium carbon steel",
+      "source": "ISO 898-1:2013 & Shigley Table 8-11"
+    },
+    "4.8": {
+      "property_class": "4.8",
+      "size_range": "M1.6-M16",
+      "min_d_mm": 1.6,
+      "max_d_mm": 16.0,
+      "proof_strength_sp_mpa": 310.0,
+      "yield_strength_sy_mpa": 340.0,
+      "tensile_strength_sut_mpa": 420.0,
+      "material": "Low or medium carbon steel",
+      "source": "ISO 898-1:2013 & Shigley Table 8-11"
+    },
+    "5.8": {
+      "property_class": "5.8",
+      "size_range": "M5-M24",
+      "min_d_mm": 5.0,
+      "max_d_mm": 24.0,
+      "proof_strength_sp_mpa": 380.0,
+      "yield_strength_sy_mpa": 420.0,
+      "tensile_strength_sut_mpa": 520.0,
+      "material": "Low or medium carbon steel",
+      "source": "ISO 898-1:2013 & Shigley Table 8-11"
+    },
+    "8.8": {
+      "property_class": "8.8",
+      "size_range": "M5-M36 (ISO 898-1: d<=16 vs d>16 mm; Shigley Table 8-11: M16-M36)",
+      "min_d_mm": 5.0,
+      "max_d_mm": 36.0,
+      "proof_strength_sp_mpa": 600.0,
+      "yield_strength_sy_mpa": 660.0,
+      "tensile_strength_sut_mpa": 830.0,
+      "size_bands": [
+        {
+          "label": "d <= 16 mm (ISO 898-1:2013 Table 3)",
+          "max_d_mm": 16.0,
+          "proof_strength_sp_mpa": 580.0,
+          "yield_strength_sy_mpa": 640.0,
+          "tensile_strength_sut_mpa": 800.0
+        },
+        {
+          "label": "16 < d <= 36 mm (ISO 898-1:2013 & Shigley Table 8-11)",
+          "max_d_mm": 36.0,
+          "proof_strength_sp_mpa": 600.0,
+          "yield_strength_sy_mpa": 660.0,
+          "tensile_strength_sut_mpa": 830.0
+        }
+      ],
+      "material": "Medium carbon steel, quenched and tempered (Q&T)",
+      "source": "ISO 898-1:2013 Table 3 & Shigley Table 8-11"
+    },
+    "9.8": {
+      "property_class": "9.8",
+      "size_range": "M1.6-M16",
+      "min_d_mm": 1.6,
+      "max_d_mm": 16.0,
+      "proof_strength_sp_mpa": 650.0,
+      "yield_strength_sy_mpa": 720.0,
+      "tensile_strength_sut_mpa": 900.0,
+      "material": "Medium carbon steel, quenched and tempered (Q&T)",
+      "source": "ISO 898-1:2013 & Shigley Table 8-11"
+    },
+    "10.9": {
+      "property_class": "10.9",
+      "size_range": "M5-M36",
+      "min_d_mm": 5.0,
+      "max_d_mm": 36.0,
+      "proof_strength_sp_mpa": 830.0,
+      "yield_strength_sy_mpa": 940.0,
+      "tensile_strength_sut_mpa": 1040.0,
+      "material": "Low-carbon martensite / alloy steel, Q&T",
+      "source": "ISO 898-1:2013 & Shigley Table 8-11"
+    },
+    "12.9": {
+      "property_class": "12.9",
+      "size_range": "M1.6-M36",
+      "min_d_mm": 1.6,
+      "max_d_mm": 36.0,
+      "proof_strength_sp_mpa": 970.0,
+      "yield_strength_sy_mpa": 1100.0,
+      "tensile_strength_sut_mpa": 1220.0,
+      "material": "Alloy steel, quenched and tempered (Q&T)",
+      "source": "ISO 898-1:2013 & Shigley Table 8-11"
+    }
+  },
+  "metric_coarse_tensile_stress_area": {
+    "M5":  { "d_mm": 5.0,  "pitch_mm": 0.80, "At_mm2": 14.2,  "Ar_mm2": 12.7 },
+    "M6":  { "d_mm": 6.0,  "pitch_mm": 1.00, "At_mm2": 20.1,  "Ar_mm2": 17.9 },
+    "M7":  { "d_mm": 7.0,  "pitch_mm": 1.00, "At_mm2": 28.9,  "Ar_mm2": 26.2 },
+    "M8":  { "d_mm": 8.0,  "pitch_mm": 1.25, "At_mm2": 36.6,  "Ar_mm2": 32.8 },
+    "M10": { "d_mm": 10.0, "pitch_mm": 1.50, "At_mm2": 58.0,  "Ar_mm2": 52.3 },
+    "M12": { "d_mm": 12.0, "pitch_mm": 1.75, "At_mm2": 84.3,  "Ar_mm2": 76.3 },
+    "M14": { "d_mm": 14.0, "pitch_mm": 2.00, "At_mm2": 115.0, "Ar_mm2": 104.0 },
+    "M16": { "d_mm": 16.0, "pitch_mm": 2.00, "At_mm2": 157.0, "Ar_mm2": 144.0 },
+    "M18": { "d_mm": 18.0, "pitch_mm": 2.50, "At_mm2": 192.0, "Ar_mm2": 175.0 },
+    "M20": { "d_mm": 20.0, "pitch_mm": 2.50, "At_mm2": 245.0, "Ar_mm2": 225.0 },
+    "M22": { "d_mm": 22.0, "pitch_mm": 2.50, "At_mm2": 303.0, "Ar_mm2": 282.0 },
+    "M24": { "d_mm": 24.0, "pitch_mm": 3.00, "At_mm2": 353.0, "Ar_mm2": 324.0 },
+    "M27": { "d_mm": 27.0, "pitch_mm": 3.00, "At_mm2": 459.0, "Ar_mm2": 427.0 },
+    "M30": { "d_mm": 30.0, "pitch_mm": 3.50, "At_mm2": 561.0, "Ar_mm2": 519.0 },
+    "M33": { "d_mm": 33.0, "pitch_mm": 3.50, "At_mm2": 694.0, "Ar_mm2": 647.0 },
+    "M36": { "d_mm": 36.0, "pitch_mm": 4.00, "At_mm2": 817.0, "Ar_mm2": 759.0 }
+  },
+  "bolt_torque_factors_k": {
+    "nonplated_black": 0.30,
+    "zinc_plated": 0.20,
+    "default": 0.20,
+    "lubricated": 0.18,
+    "cadmium_plated": 0.16,
+    "anti_seize": 0.12
+  },
+  "standard_shaft_diameters_mm": [
+    10, 12, 14, 15, 17, 20, 22, 25, 28, 30, 32, 35, 38, 40, 42, 45, 48, 50,
+    55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 160, 180, 200
+  ],
+  "trinh_chat_shaft_allowable_stresses": {
+    "preliminary_tau_mpa": {
+      "input_shaft_range_mpa": [15.0, 20.0],
+      "output_shaft_range_mpa": [25.0, 30.0],
+      "overall_range_mpa": [15.0, 30.0],
+      "default_mpa": 20.0,
+      "materials": "CT5, Steel 45 (C45), 40X (40Cr)",
+      "formula": "d >= cbrt(T_Nmm / (0.2 * [tau]))",
+      "source": "Trinh Chat T1 Ch. 10 Sec. 10.2.2 Eq. (10.9), p.188"
+    },
+    "bending_sigma_table_10_5_mpa": {
+      "steel_35_ct5_sut500":     { "d30": 58, "d50": 48, "d100": 45 },
+      "steel_45_ct6_sut600":     { "d30": 63, "d50": 50, "d100": 48 },
+      "steel_45_qt_sut850":      { "d30": 67, "d50": 55, "d100": 50 },
+      "alloy_carburized_sut1000": { "d30": 70, "d50": 60, "d100": 55 }
+    }
+  },
+  "transmission_efficiencies_table_2_3": {
+    "cylindrical_gear":   { "enclosed": [0.96, 0.98], "open": [0.93, 0.95], "name_vi": "Bộ truyền bánh răng trụ" },
+    "bevel_gear":         { "enclosed": [0.95, 0.97], "open": [0.92, 0.94], "name_vi": "Bộ truyền bánh răng côn" },
+    "worm_self_locking":  { "enclosed": [0.30, 0.40], "open": [0.20, 0.30], "name_vi": "Bộ truyền trục vít tự hãm" },
+    "worm_z1_1":          { "enclosed": [0.70, 0.75], "open": null,         "name_vi": "Bộ truyền trục vít không tự hãm (z1=1)" },
+    "worm_z1_2":          { "enclosed": [0.75, 0.82], "open": null,         "name_vi": "Bộ truyền trục vít không tự hãm (z1=2)" },
+    "worm_z1_4":          { "enclosed": [0.87, 0.92], "open": null,         "name_vi": "Bộ truyền trục vít không tự hãm (z1=4)" },
+    "chain_drive":        { "enclosed": [0.95, 0.97], "open": [0.90, 0.93], "name_vi": "Bộ truyền xích" },
+    "friction_wheel":     { "enclosed": [0.90, 0.96], "open": [0.70, 0.88], "name_vi": "Bộ truyền bánh ma sát" },
+    "belt_drive":         { "enclosed": null,         "open": [0.95, 0.96], "name_vi": "Bộ truyền đai" },
+    "rolling_bearing_pair": { "enclosed": [0.99, 0.995], "open": null,      "name_vi": "Một cặp ổ lăn" },
+    "sliding_bearing_pair": { "enclosed": [0.98, 0.99],  "open": null,      "name_vi": "Một cặp ổ trượt" }
+  }
+}

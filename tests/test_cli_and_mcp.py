@@ -108,9 +108,14 @@ def test_mcp_stdio_live_end_to_end() -> None:
     out = asyncio.run(_exercise_mcp())
     assert out["server_name"] == "mech-standards"
     assert out["tool_names"] == [
+        "calc_bearing_life",
+        "calc_bolted_joint",
         "calc_bonus_tolerance",
+        "calc_gear_geometry_forces",
         "calc_gearbox_housing_dims",
+        "calc_shaft_design",
         "calc_taper",
+        "calc_vbelt_drive",
         "export_step_drawing",
         "get_drawing_review_checklist",
         "inspect_step_model",

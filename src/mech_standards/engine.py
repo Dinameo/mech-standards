@@ -28,6 +28,13 @@ from mech_standards.p1_solvers import (
     lookup_machine_joint_fit,
     lookup_spline_fit,
 )
+from mech_standards.p2_solvers import (
+    calc_bearing_life,
+    calc_bolted_joint,
+    calc_gear_geometry_forces,
+    calc_shaft_design,
+    calc_vbelt_drive,
+)
 
 
 @lru_cache(maxsize=4)
@@ -673,9 +680,14 @@ def search_standards_clauses(
 
 
 __all__ = [
+    "calc_bearing_life",
+    "calc_bolted_joint",
     "calc_bonus_tolerance",
+    "calc_gear_geometry_forces",
     "calc_gearbox_housing_dims",
+    "calc_shaft_design",
     "calc_taper",
+    "calc_vbelt_drive",
     "get_drawing_review_checklist",
     "lookup_bearing_fit",
     "lookup_fit",

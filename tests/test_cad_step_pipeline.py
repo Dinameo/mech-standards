@@ -545,7 +545,7 @@ def test_mcp_stdio_cad_tools_end_to_end(cad_fixtures: dict[str, Path], tmp_path:
             }
 
     out = asyncio.run(_exercise_mcp_cad())
-    assert out["tool_count"] == 22
+    assert out["tool_count"] == 27
     assert "inspect_step_model" in out["tool_names"]
     assert "export_step_drawing" in out["tool_names"]
     assert out["insp_err"] is False

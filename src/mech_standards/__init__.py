@@ -1,9 +1,14 @@
 """mech-standards: Neuro-Symbolic Mechanical Drawing Standards Core."""
 
 from mech_standards.engine import (
+    calc_bearing_life,
+    calc_bolted_joint,
     calc_bonus_tolerance,
+    calc_gear_geometry_forces,
     calc_gearbox_housing_dims,
+    calc_shaft_design,
     calc_taper,
+    calc_vbelt_drive,
     get_drawing_review_checklist,
     lookup_bearing_fit,
     lookup_fit,
@@ -27,9 +32,14 @@ __version__ = "0.1.0"
 
 __all__ = [
     "__version__",
+    "calc_bearing_life",
+    "calc_bolted_joint",
     "calc_bonus_tolerance",
+    "calc_gear_geometry_forces",
     "calc_gearbox_housing_dims",
+    "calc_shaft_design",
     "calc_taper",
+    "calc_vbelt_drive",
     "get_drawing_review_checklist",
     "lookup_bearing_fit",
     "lookup_fit",

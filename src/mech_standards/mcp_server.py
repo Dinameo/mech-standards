@@ -1,4 +1,4 @@
-"""MCP stdio server (`mech-standards-mcp`) exposing all 22 deterministic mechanical standards & CAD tools."""
+"""MCP stdio server (`mech-standards-mcp`) exposing all 27 deterministic mechanical standards, design & CAD tools."""
 
 from __future__ import annotations
 
@@ -23,13 +23,28 @@ def _invoke_tool(fn: Any, *args: Any, **kwargs: Any) -> Any:
 
 from mech_standards import __version__
 from mech_standards.engine import (
+    calc_bearing_life as _calc_bearing_life,
+)
+from mech_standards.engine import (
+    calc_bolted_joint as _calc_bolted_joint,
+)
+from mech_standards.engine import (
     calc_bonus_tolerance as _calc_bonus_tolerance,
+)
+from mech_standards.engine import (
+    calc_gear_geometry_forces as _calc_gear_geometry_forces,
 )
 from mech_standards.engine import (
     calc_gearbox_housing_dims as _calc_gearbox_housing_dims,
 )
 from mech_standards.engine import (
+    calc_shaft_design as _calc_shaft_design,
+)
+from mech_standards.engine import (
     calc_taper as _calc_taper,
+)
+from mech_standards.engine import (
+    calc_vbelt_drive as _calc_vbelt_drive,
 )
 from mech_standards.engine import (
     get_drawing_review_checklist as _get_drawing_review_checklist,
@@ -92,7 +107,7 @@ SERVER_INSTRUCTIONS = (
 
 
 def create_server() -> Any:
-    """Create and configure the mech-standards MCP server with all 22 tools, resources, and prompts."""
+    """Create and configure the mech-standards MCP server with all 27 tools, resources, and prompts."""
     server = _BaseMCPServer(
         name="mech-standards",
         version=__version__,
@@ -370,6 +385,164 @@ def create_server() -> Any:
             _calc_gearbox_housing_dims,
             center_distance_aw_mm=center_distance_aw_mm,
             stages=stages,
+        )
+
+    @server.tool()
+    def calc_shaft_design(
+        torque_nm: float | None = None,
+        power_kw: float | None = None,
+        speed_rpm: float | None = None,
+        bending_moment_nm: float | None = None,
+        allowable_tau_mpa: float = 20.0,
+        allowable_sigma_mpa: float | None = None,
+        sut_mpa: float | None = None,
+        sy_mpa: float | None = None,
+        ma_nm: float | None = None,
+        mm_nm: float = 0.0,
+        ta_nm: float = 0.0,
+        tm_nm: float | None = None,
+        surface_finish: str = "machined",
+        reliability_pct: float = 99.0,
+        temperature_c: float = 20.0,
+        kf: float = 1.0,
+        kfs: float = 1.0,
+        diameter_mm: float | None = None,
+        target_safety_factor: float = 2.0,
+        criterion: str = "goodman",
+    ) -> dict[str, Any]:
+        """Deterministically size and verify rotating shafts per Trinh Chat T1 Ch. 10 (preliminary d_sb, equivalent moment M_td, standard diameters) and Shigley Ch. 6-7 (Marin factors ka..ke, DE-Goodman / DE-ASME-Elliptic / Gerber / Soderberg fatigue, Langer first-cycle yield, and exact kb(d)-converged minimum diameter)."""
+        return _invoke_tool(
+            _calc_shaft_design,
+            torque_nm=torque_nm,
+            power_kw=power_kw,
+            speed_rpm=speed_rpm,
+            bending_moment_nm=bending_moment_nm,
+            allowable_tau_mpa=allowable_tau_mpa,
+            allowable_sigma_mpa=allowable_sigma_mpa,
+            sut_mpa=sut_mpa,
+            sy_mpa=sy_mpa,
+            ma_nm=ma_nm,
+            mm_nm=mm_nm,
+            ta_nm=ta_nm,
+            tm_nm=tm_nm,
+            surface_finish=surface_finish,
+            reliability_pct=reliability_pct,
+            temperature_c=temperature_c,
+            kf=kf,
+            kfs=kfs,
+            diameter_mm=diameter_mm,
+            target_safety_factor=target_safety_factor,
+            criterion=criterion,
+        )
+
+    @server.tool()
+    def calc_bolted_joint(
+        thread_size: str,
+        property_class: str = "8.8",
+        joint_type: str = "reusable",
+        torque_coeff_k: float = 0.20,
+        external_load_kn: float | None = None,
+        stiffness_c: float | None = None,
+        kb_kn_mm: float | None = None,
+        km_kn_mm: float | None = None,
+    ) -> dict[str, Any]:
+        """Deterministically calculate ISO 898-1 / Shigley Ch. 8 metric bolted tension joint properties (M5-M36, classes 4.6-12.9): tensile stress area At, Sp/Sy/Sut, proof load Fp, preload Fi (0.75*Fp reusable or 0.90*Fp permanent), tightening torque T=K*Fi*d, and service-load bolt/member forces plus proof (np), load (nL), and joint separation (n0) factors."""
+        return _invoke_tool(
+            _calc_bolted_joint,
+            thread_size=thread_size,
+            property_class=property_class,
+            joint_type=joint_type,
+            torque_coeff_k=torque_coeff_k,
+            external_load_kn=external_load_kn,
+            stiffness_c=stiffness_c,
+            kb_kn_mm=kb_kn_mm,
+            km_kn_mm=km_kn_mm,
+        )
+
+    @server.tool()
+    def calc_bearing_life(
+        bearing_type: str = "ball",
+        radial_load_kn: float = 0.0,
+        axial_load_kn: float = 0.0,
+        speed_rpm: float = 1000.0,
+        X: float = 1.0,
+        Y: float = 0.0,
+        V: float = 1.0,
+        kt: float = 1.0,
+        kd: float = 1.0,
+        reliability_pct: float = 90.0,
+        dynamic_rating_c_kn: float | None = None,
+        target_life_hours: float | None = None,
+    ) -> dict[str, Any]:
+        """Deterministically compute rolling bearing equivalent dynamic load Q=(X*V*Fr+Y*Fa)*kt*kd, ISO 281 reliability factor a1 (90-99.9%), rating life L10/L10h/Lna/Lnah, and/or inverse required basic dynamic capacity C_req (ball p=3, roller p=10/3)."""
+        return _invoke_tool(
+            _calc_bearing_life,
+            bearing_type=bearing_type,
+            radial_load_kn=radial_load_kn,
+            axial_load_kn=axial_load_kn,
+            speed_rpm=speed_rpm,
+            X=X,
+            Y=Y,
+            V=V,
+            kt=kt,
+            kd=kd,
+            reliability_pct=reliability_pct,
+            dynamic_rating_c_kn=dynamic_rating_c_kn,
+            target_life_hours=target_life_hours,
+        )
+
+    @server.tool()
+    def calc_gear_geometry_forces(
+        module_n_mm: float,
+        z1: int,
+        z2: int,
+        helix_angle_deg: float = 0.0,
+        pressure_angle_deg: float = 20.0,
+        face_width_mm: float | None = None,
+        torque1_nm: float | None = None,
+        power_kw: float | None = None,
+        speed1_rpm: float | None = None,
+        x1: float = 0.0,
+        x2: float = 0.0,
+    ) -> dict[str, Any]:
+        """Deterministically calculate cylindrical spur/helical gear pair geometry (ISO 54 / TCVN 2257 module verification, mt, alpha_t, pitch/tip/root/base diameters, working center distance aw, contact ratios epsilon_alpha/epsilon_beta), mesh forces (Ft, Fr, Fa), pitch-line velocity, and TCVN 1067:1984 accuracy grade recommendation."""
+        return _invoke_tool(
+            _calc_gear_geometry_forces,
+            module_n_mm=module_n_mm,
+            z1=z1,
+            z2=z2,
+            helix_angle_deg=helix_angle_deg,
+            pressure_angle_deg=pressure_angle_deg,
+            face_width_mm=face_width_mm,
+            torque1_nm=torque1_nm,
+            power_kw=power_kw,
+            speed1_rpm=speed1_rpm,
+            x1=x1,
+            x2=x2,
+        )
+
+    @server.tool()
+    def calc_vbelt_drive(
+        profile: str,
+        d1_mm: float,
+        ratio: float | None = None,
+        d2_mm: float | None = None,
+        speed1_rpm: float = 1450.0,
+        power_kw: float | None = None,
+        slip_factor: float = 0.015,
+        target_center_distance_mm: float | None = None,
+    ) -> dict[str, Any]:
+        """Deterministically size and validate classical V-belt drives (Z/O, A, B, C, D, E) per Trinh Chat T1 Ch. 4 & ISO 4184: validates d1 >= d1_min and v <= v_max, snaps d2 and pitch length L to standard series, solves exact center distance a, checks wrap angle alpha1 >= 120 deg and flex frequency i <= 10 Hz, and computes circumferential force Ft."""
+        return _invoke_tool(
+            _calc_vbelt_drive,
+            profile=profile,
+            d1_mm=d1_mm,
+            ratio=ratio,
+            d2_mm=d2_mm,
+            speed1_rpm=speed1_rpm,
+            power_kw=power_kw,
+            slip_factor=slip_factor,
+            target_center_distance_mm=target_center_distance_mm,
         )
 
     @server.tool()
